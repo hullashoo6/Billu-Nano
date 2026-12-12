@@ -1,0 +1,3 @@
+# Licenses
+
+No external model weights or datasets were incorporated. Original training examples and weights are project materials. No new public license is granted. NumPy is a training dependency only. No Python runtime or libraries bundled. Android demo requires system WebView. Gradle wrapper and Android tooling are separate from model weights. Include applicable Apache 2.0 terms and notices for redistributed wrappers and review APK dependencies and project rights before commercial distribution. This debug package is for private engineering evaluation. Commercial release clearance is outstanding.

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Billu Nano</title>
+<style>body{background:#141c20;color:#fff5e7;font:18px/1.5 system-ui;margin:10vh auto;max-width:630px;padding:20px}small{color:#ffac61;letter-spacing:2px}h1{font-size:44px;margin:10px 0}input,button{font:inherit;border:0;border-radius:14px;padding:12px;margin:4px}input{width:92%;background:#fff5e7}button{background:#344249;color:white;cursor:pointer;font-size:16px}button:hover{background:#87502e}pre{padding:18px;border-radius:18px;background:#233037;color:#ffc787;white-space:pre-wrap}</style>
+<small>BILLU NANO  /  0.1</small><h1>बिल्लू, सुनो!</h1><p>Type a command or try an example. Everything stays on this device. No phone actions run.</p>
+<input aria-label="Command" id="cmd" autocomplete="off" value="Billu 5 minute ka timer lagao"><p id="buttons"></p><pre aria-live="polite" id="answer"></pre><details><summary>Supported phrases</summary><div id="list"></div></details>
+<script src="nano.js"></script><script>
+const box=document.querySelector('#cmd');
+function show(){document.querySelector('#answer').textContent=JSON.stringify(predict(box.value),null,2)}
+box.oninput=show;show();
+for(const s of ['बिल्लू नाचो','WhatsApp kholo','dance mat karo','torch off','५ मिनट का टाइमर लगाओ','clean your paws']){let b=document.createElement('button');b.textContent=s;b.onclick=()=>{box.value=s;show()};document.querySelector('#buttons').append(b)}
+for(const [key,row] of Object.entries({...examples,open_app:'open camera|YouTube kholo|WhatsApp khol do|open settings',timer:'5 minute ka timer lagao|set a 30 second timer'})){let p=document.createElement('p');p.textContent=key+' — '+row.split('|').join(' · ');document.querySelector('#list').append(p)}
+</script></html>

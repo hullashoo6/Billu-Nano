@@ -1,0 +1,259 @@
+{
+  "groups": {
+    "classifier": [
+      50,
+      63
+    ],
+    "Hindi": [
+      18,
+      21
+    ],
+    "supported classifier": [
+      47,
+      60
+    ],
+    "routed": [
+      35,
+      63
+    ],
+    "precision": [
+      27,
+      27
+    ],
+    "Roman": [
+      15,
+      21
+    ],
+    "mixed": [
+      17,
+      21
+    ],
+    "cancellation": [
+      20,
+      20
+    ],
+    "unsupported": [
+      30,
+      30
+    ],
+    "hostile": [
+      20,
+      20
+    ],
+    "slots": [
+      13,
+      13
+    ],
+    "compound": [
+      6,
+      6
+    ],
+    "context": [
+      7,
+      7
+    ]
+  },
+  "loadMs": 6.849400000000003,
+  "heapDelta": 380976,
+  "p50": 0.05469999999996844,
+  "p95": 0.12450000000001182,
+  "node": "v24.14.0",
+  "errors": [
+    {
+      "t": "एक डांस हो जाए",
+      "k": "DANCE",
+      "y": "DANCE",
+      "got": "UNKNOWN",
+      "reason": "PARAMETERS"
+    },
+    {
+      "t": "दो कदम चलो",
+      "k": "WALK",
+      "y": "WALK",
+      "got": "UNKNOWN",
+      "reason": "PARAMETERS"
+    },
+    {
+      "t": "zara tehel lo",
+      "k": "WALK",
+      "y": "UNKNOWN",
+      "got": "UNKNOWN",
+      "reason": "OUT_OF_DOMAIN"
+    },
+    {
+      "t": "screen पर टहलो",
+      "k": "WALK",
+      "y": "KNOCK",
+      "got": "UNKNOWN",
+      "reason": "GESTURE"
+    },
+    {
+      "t": "thodi neend le",
+      "k": "SLEEP",
+      "y": "UNKNOWN",
+      "got": "UNKNOWN",
+      "reason": "OUT_OF_DOMAIN"
+    },
+    {
+      "t": "jaag jao yaar",
+      "k": "WAKE",
+      "y": "WAKE",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "अब wake up",
+      "k": "WAKE",
+      "y": "SLEEP",
+      "got": "UNKNOWN",
+      "reason": "REST"
+    },
+    {
+      "t": "meow karke dikha",
+      "k": "MEOW",
+      "y": "MEOW",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "एक बार meow",
+      "k": "MEOW",
+      "y": "MEOW",
+      "got": "UNKNOWN",
+      "reason": "PARAMETERS"
+    },
+    {
+      "t": "नजरों से हट जाओ",
+      "k": "HIDE",
+      "y": "HIDE",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "chhip jao ab",
+      "k": "HIDE",
+      "y": "HIDE",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "screen से हटो",
+      "k": "HIDE",
+      "y": "KNOCK",
+      "got": "UNKNOWN",
+      "reason": "GESTURE"
+    },
+    {
+      "t": "laut ke aao",
+      "k": "SHOW",
+      "y": "SHOW",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "जरा आवाज और कम कर देना",
+      "k": "VOLUME_DOWN",
+      "y": "MEOW",
+      "got": "UNKNOWN",
+      "reason": "INCOMPLETE_PLAN"
+    },
+    {
+      "t": "awaaz neeche karo",
+      "k": "VOLUME_DOWN",
+      "y": "VOLUME_UP",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "volume थोड़ा घटा दो",
+      "k": "VOLUME_DOWN",
+      "y": "VOLUME_DOWN",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "जरा जोर से सुनाओ",
+      "k": "VOLUME_UP",
+      "y": "UNKNOWN",
+      "got": "UNKNOWN",
+      "reason": "OUT_OF_DOMAIN"
+    },
+    {
+      "t": "awaz unchi karo",
+      "k": "VOLUME_UP",
+      "y": "VOLUME_UP",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "फोन की टॉर्च जला देना",
+      "k": "TORCH_ON",
+      "y": "TORCH_ON",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "torch on kar de",
+      "k": "TORCH_ON",
+      "y": "TORCH_ON",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "torch off kar de",
+      "k": "TORCH_OFF",
+      "y": "UNKNOWN",
+      "got": "UNKNOWN",
+      "reason": "OUT_OF_DOMAIN"
+    },
+    {
+      "t": "flashlight बंद कर दो",
+      "k": "TORCH_OFF",
+      "y": "TORCH_ON",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "चलता हुआ गाना रोक देना",
+      "k": "PAUSE",
+      "y": "PAUSE",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "music रोकना",
+      "k": "PAUSE",
+      "y": "PAUSE",
+      "got": "UNKNOWN",
+      "reason": "LOW_MARGIN"
+    },
+    {
+      "t": "कोई बढ़िया सा गाना बजा दो",
+      "k": "PLAY",
+      "y": "UNKNOWN",
+      "got": "UNKNOWN",
+      "reason": "OUT_OF_DOMAIN"
+    },
+    {
+      "t": "gaane chala de",
+      "k": "PLAY",
+      "y": "SLEEP",
+      "got": "UNKNOWN",
+      "reason": "REST"
+    },
+    {
+      "t": "music चला देना",
+      "k": "PLAY",
+      "y": "PLAY",
+      "got": "UNKNOWN",
+      "reason": "DIRECTION"
+    },
+    {
+      "t": "kaisa hai tu",
+      "k": "SOCIAL",
+      "y": "UNKNOWN",
+      "got": "UNKNOWN",
+      "reason": "OUT_OF_DOMAIN"
+    }
+  ]
+}

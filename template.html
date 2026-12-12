@@ -1,0 +1,18 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>Billu Nano Lab</title><style>
+body{background:#132426;color:#fff8ed;font:17px/1.45 system-ui;margin:5vh auto;padding:18px;max-width:640px}small,b{color:#ffb865}h1{font-size:34px;margin:14px 0}input,button,select{border:none;border-radius:12px;padding:12px;font:inherit;margin:4px 0}input{box-sizing:border-box;width:100%}button,select{background:#294145;color:#fff;font-size:14px;cursor:pointer;margin-right:5px}button:hover{background:#785530}pre{background:#203739;padding:16px;border-radius:16px;color:#ffca8c;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+</style><small>BILLU NANO　/　0.1　 ·　 OFFLINE</small><h1>बिल्लू, सुनो!</h1>
+<label for="t">मेरी बात समझो</label><input id="t" maxlength="160" autocomplete="off" value="बिल्लू, पाँच मिनट का टाइमर लगाओ">
+<select id="context" aria-label="Recent context"><option value="">No context</option><option value="VOLUME_DOWN">Last · volume down</option><option value="VOLUME_UP">Last · volume up</option><option value="ALARM">Pending · alarm</option></select>
+<button id="go">समझो</button><p id="chips"></p><small id="stats"></small><pre id="result" aria-live="polite"></pre><button id="bench">Run 100 times</button><p>Local test only. No phone actions or messages are sent.</p>
+<script>ENGINE_HERE
+const nano=loadNano(Uint8Array.from(atob("MODEL_HERE"),c=>c.charCodeAt(0)));
+const el=id=>document.getElementById(id);
+function run(n=1){
+ const t=el('t').value, c=el('context').value, ctx=c==='ALARM'?{pending:c}:{last:c,age:5};let r;
+ const a=performance.now();for(let i=0;i<n;i++)r=nano.understand(t,ctx);
+ el('stats').textContent=n+' ×  /  '+((performance.now()-a)/n).toFixed(3)+' ms average  /  '+(performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576)+' MiB JS heap':'heap unavailable');
+ el('result').textContent=JSON.stringify(r,null,2)
+}
+el('go').onclick=()=>run();el('bench').onclick=()=>run(100);el('t').onkeydown=e=>{if(e.key==='Enter')run()};
+for(const s of ['नाचो','meow karo','मम्मी को फोन मत लगाना','पहले टॉर्च बंद करो फिर व्हाट्सऐप खोलो','थोड़ी और','कल जगा देना','राहुल को मैसेज लिखो कि फोन बंद मत करना।']){const b=document.createElement('button');b.textContent=s;b.onclick=()=>{el('t').value=s;run()};el('chips').append(b)}run()
+</script></html>

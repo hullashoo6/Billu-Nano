@@ -1,0 +1,3 @@
+# Security
+
+All results are untrusted. Never directly execute a proposal. Verify schema, exact capability, argument types and limits, contacts, execution context, negation, permissions, confirmation and cancellation independently. Reject the entire plan on failure. Treat text as inert. COMPOSE creates a proposal only. Preserve original transcripts at the caller. Whitespace at transcript boundaries can be trimmed. Limitations include incomplete negation coverage, ambiguous dates and prompt-like text. The checksum detects corruption, not malicious replacement of both payload and checksum. Use signed releases. No telemetry or network calls in the demo.

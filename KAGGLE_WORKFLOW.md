@@ -1,0 +1,3 @@
+# Kaggle Workflow
+
+The authenticated CLI rejected the CPU smoke submission because of account age. No Kaggle results are claimed. lab/train.ipynb contains the resource probe and E02 training data and code. lab/kernel-metadata.json requests a private CPU notebook with Internet off. Verify owner and private flag before pushing. Use kaggle auth login, kaggle kernels push -p lab, kaggle kernels status hullashb/billu-nano-lab-1212, then kaggle kernels output hullashb/billu-nano-lab-1212 -p retrieved. Check returned logs as CLI exit status alone can be misleading. Compare choice.json, validation history and hashes in isolation. Account quota, session duration, storage and GPU availability remain unverified.

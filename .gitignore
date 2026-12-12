@@ -1,0 +1,17 @@
+.venv/
+*.log
+*.zip
+*.txt
+!sha256.txt
+!E*/phrases.txt
+__pycache__/
+.gradle/
+.kotlin/
+build/
+local.properties
+*.png
+parity.json
+/*.npz
+/*.json
+/train.py
+!evaluation.json

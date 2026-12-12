@@ -1,0 +1,9 @@
+# Android Integration
+
+The independent Kotlin harness uses a packaged HTML asset with no network permission or native JS bridge. Build with JDK from Android Studio, SDK 36 and Gradle 9.3.1. Set JAVA_HOME and ANDROID_HOME, run python pack.py then cd android and run gradlew.bat :app:assembleDebug. Verify APK signature and model digest before testing. Building requires cached dependencies or online Gradle access. Open the APK only on a test device. No actual device benchmarks yet.
+
+For integration, load billu.bin once as Uint8Array and call loadNano(bytes).understand(text, context, allowedIds). The WebView demo embeds that binary as Base64 inside Billu.html. Header is UTF-8 JSON through first LF, followed by signed int8 matrices. Predict.py documents the reference math. Use a current Android System WebView. Keep the lab independent from production.
+
+Schema 1 expects text up to 160 UTF-16 units. Context has optional last VOLUME_UP or VOLUME_DOWN, integer age in seconds 0–30, pending ALARM. Pass only a trusted intersection of installed IDs with engine.caps. Empty list denies actions. Result fields are schema, version, type, reason, actions and execute=false. Actions have id, args and optional evidence. OPEN_APP uses app from camera, settings, youtube, whatsapp. TIMER seconds 1–59940. ALARM hour 0–23 and day next or tomorrow. COMPOSE carries recipient and body. REMINDER carries day and body. Others have empty args. Only two clauses supported. No real device registry was found. Do not map capabilities by approximate string matching.
+
+Keep reliable Billu Native paths first. Apply external policy checks before and after Nano. Use a strict Kotlin decoder before enabling any integration. Close the WebView when idle. Measure device RAM with the character and speech active. No persistent history.
