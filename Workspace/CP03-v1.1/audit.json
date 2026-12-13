@@ -1,0 +1,45 @@
+{
+  "n": 1086,
+  "seconds": 7205.5666875,
+  "subsets": {
+    "hindi": 300,
+    "bhojpuri": 100,
+    "maithili": 100,
+    "chhattisgarhi": 100,
+    "garhwali": 100,
+    "khortha": 100,
+    "other": 286
+  },
+  "primary": {
+    "Hindi": 300,
+    "Bhojpuri": 100,
+    "Maithili": 100,
+    "Chhattisgarhi": 100,
+    "Garhwali": 100,
+    "Khortha": 100,
+    "Rajasthani": 35,
+    "Kumaoni": 35,
+    "Angika": 35,
+    "Bundeli": 27,
+    "Magahi": 35,
+    "Bajjika": 22,
+    "Marwari": 35,
+    "Khari Boli": 35,
+    "Awadhi": 27
+  },
+  "states": {
+    "Chhattisgarh": 168,
+    "UttarPradesh": 250,
+    "Jharkhand": 119,
+    "Maharashtra": 29,
+    "Bihar": 283,
+    "AndhraPradesh": 11,
+    "Uttarakhand": 141,
+    "Goa": 7,
+    "WestBengal": 5,
+    "Karnataka": 2,
+    "Rajasthan": 71
+  },
+  "decoded": 72,
+  "blank": 0
+}
