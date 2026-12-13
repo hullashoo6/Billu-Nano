@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "covered": 188,
+    "distinct_text": 102896,
+    "kept": 104325,
+    "new_kept": 212,
+    "original_kept": 104113,
+    "registry": 188,
+    "unmapped": 10058
+  },
+  "edits": {
+    "alarm_period": 2506,
+    "bind_character": 1019,
+    "quiet_question": 556,
+    "resolve_first": 9823,
+    "route_only": 27508
+  },
+  "excluded": {
+    "alarm_unannotated": 342,
+    "app_unannotated": 112,
+    "reserved_exact": 12,
+    "reserved_near": 2145,
+    "unannotated_recipient_or_payload": 795
+  },
+  "sha256": "534282329c3d616f6c70e20143426feaaebd993d34115c4ce3d2604419930a48"
+}
