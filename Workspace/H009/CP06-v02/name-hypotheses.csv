@@ -1,0 +1,32 @@
+﻿fictional name,probe,hypothesis,decision
+कमला,kamla,schwa,confirm
+कमला,kamala,schwa,confirm
+विकास,vikas,v-w,confirm
+विकास,wikas,v-w,confirm
+वंदना,vandana,schwa and v-w,confirm
+वंदना,vandna,schwa and v-w,confirm
+वंदना,wandana,schwa and v-w,confirm
+शिवानी,shivani,vowel length,confirm
+शिवानी,shivaani,vowel length,confirm
+रीमा,reema,vowel length,confirm
+रीमा,rima,vowel length,ask
+रिमा,rima,collision,ask
+सीमा,seema,vowel length,confirm
+सीमा,sima,vowel length,ask
+सिमा,sima,collision,ask
+ज़ोया,zoya,nukta and ASR,confirm
+ज़ोया,joya,nukta and ASR,ask
+जया,jaya,collision,confirm
+जया,joya,collision,ask
+फ़ैज़,faiz,nukta,confirm
+फ़ैज़,faij,nukta,confirm
+कृष्ण,krishna,final vowel,confirm
+कृष्ण,krishn,final vowel,confirm
+लक्ष्मी,laxmi,consonant cluster,confirm
+लक्ष्मी,lakshmi,consonant cluster,confirm
+पूजा,pooja,vowel length,confirm
+पूजा,puja,vowel length,confirm
+मुहम्मद,muhammad,vowel variation,confirm
+मुहम्मद,mohammad,vowel variation,ask
+मोहम्मद,mohammed,collision,confirm
+मोहम्मद,mohammad,collision,ask

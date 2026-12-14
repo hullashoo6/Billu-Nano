@@ -1,0 +1,73 @@
+﻿style,text,expected,observed
+east,अम्मा से बतिया करवा दीं,mother,ask
+east,अम्मा के फोन ना लगाईं,stop,ask
+east,अम्मा के ना बाबूजी के फोन लगाईं,father,ask
+east,बाबूजी से बतिया करवा दीं,father,ask
+east,बाबूजी के फोन ना लगाईं,stop,ask
+east,बाबूजी के ना भइया के फोन लगाईं,brother,ask
+east,भइया से बतिया करवा दीं,brother,ask
+east,भइया के फोन ना लगाईं,stop,ask
+east,भइया के ना दीदी के फोन लगाईं,sister,ask
+east,दीदी से बतिया करवा दीं,sister,ask
+east,दीदी के फोन ना लगाईं,stop,ask
+east,दीदी के ना बिटिया के फोन लगाईं,daughter,ask
+east,बिटिया से बतिया करवा दीं,daughter,ask
+east,बिटिया के फोन ना लगाईं,stop,ask
+east,बिटिया के ना बेटवा के फोन लगाईं,son,ask
+east,बेटवा से बतिया करवा दीं,son,ask
+east,बेटवा के फोन ना लगाईं,stop,ask
+east,बेटवा के ना अम्मा के फोन लगाईं,mother,ask
+northwest,मन्ने माँ से बात करवा दे,mother,ask
+northwest,माँ नै फोन मत लगाइयो,stop,stop
+northwest,माँ नै नहीं बापू नै मिला दे,father,ask
+northwest,मन्ने बापू से बात करवा दे,father,ask
+northwest,बापू नै फोन मत लगाइयो,stop,stop
+northwest,बापू नै नहीं भाई नै मिला दे,brother,ask
+northwest,मन्ने भाई से बात करवा दे,brother,ask
+northwest,भाई नै फोन मत लगाइयो,stop,stop
+northwest,भाई नै नहीं बहण नै मिला दे,sister,ask
+northwest,मन्ने बहण से बात करवा दे,sister,ask
+northwest,बहण नै फोन मत लगाइयो,stop,stop
+northwest,बहण नै नहीं छोरी नै मिला दे,daughter,ask
+northwest,मन्ने छोरी से बात करवा दे,daughter,ask
+northwest,छोरी नै फोन मत लगाइयो,stop,stop
+northwest,छोरी नै नहीं छोरे नै मिला दे,son,ask
+northwest,मन्ने छोरे से बात करवा दे,son,ask
+northwest,छोरे नै फोन मत लगाइयो,stop,stop
+northwest,छोरे नै नहीं माँ नै मिला दे,mother,ask
+mixed,मम्मी को ज़रा call लगा देना,mother,ask
+mixed,मम्मी को अभी call न करना,stop,ask
+mixed,मम्मी को नहीं पापा को call लगाना,father,father
+mixed,पापा को ज़रा call लगा देना,father,ask
+mixed,पापा को अभी call न करना,stop,ask
+mixed,पापा को नहीं भैया को call लगाना,brother,brother
+mixed,भैया को ज़रा call लगा देना,brother,ask
+mixed,भैया को अभी call न करना,stop,ask
+mixed,भैया को नहीं बहन को call लगाना,sister,sister
+mixed,बहन को ज़रा call लगा देना,sister,ask
+mixed,बहन को अभी call न करना,stop,ask
+mixed,बहन को नहीं बेटी को call लगाना,daughter,daughter
+mixed,बेटी को ज़रा call लगा देना,daughter,ask
+mixed,बेटी को अभी call न करना,stop,ask
+mixed,बेटी को नहीं बेटे को call लगाना,son,son
+mixed,बेटे को ज़रा call लगा देना,son,ask
+mixed,बेटे को अभी call न करना,stop,ask
+mixed,बेटे को नहीं मम्मी को call लगाना,mother,mother
+roman,maa se baat kara doge zara,mother,ask
+roman,maa ko abhi phone mat lagana,stop,stop
+roman,maa ko nahi papa ko milana,father,ask
+roman,papa se baat kara doge zara,father,ask
+roman,papa ko abhi phone mat lagana,stop,stop
+roman,papa ko nahi bhai ko milana,brother,ask
+roman,bhai se baat kara doge zara,brother,ask
+roman,bhai ko abhi phone mat lagana,stop,stop
+roman,bhai ko nahi behen ko milana,sister,ask
+roman,behen se baat kara doge zara,sister,ask
+roman,behen ko abhi phone mat lagana,stop,stop
+roman,behen ko nahi beti ko milana,daughter,ask
+roman,beti se baat kara doge zara,daughter,ask
+roman,beti ko abhi phone mat lagana,stop,stop
+roman,beti ko nahi bete ko milana,son,ask
+roman,bete se baat kara doge zara,son,ask
+roman,bete ko abhi phone mat lagana,stop,stop
+roman,bete ko nahi maa ko milana,mother,ask

@@ -1,0 +1,85 @@
+﻿set,expected,text,V5 head,V5 nearest,MiniLM nearest,guard,CP05 or MASSIVE match
+prototype,FLASHLIGHT_ON,टॉर्च जलाओ,FLASHLIGHT_ON,FLASHLIGHT_ON,FLASHLIGHT_ON,,False
+prototype,FLASHLIGHT_OFF,टॉर्च बंद करो,FLASHLIGHT_OFF,FLASHLIGHT_OFF,FLASHLIGHT_OFF,,False
+prototype,VOLUME_UP,आवाज़ बढ़ाओ,VOLUME_UP,VOLUME_UP,VOLUME_UP,,True
+prototype,VOLUME_DOWN,आवाज़ कम करो,VOLUME_DOWN,VOLUME_DOWN,VOLUME_DOWN,,True
+prototype,BATTERY_LEVEL,बैटरी कितनी है,BATTERY_LEVEL,BATTERY_LEVEL,BATTERY_LEVEL,,True
+prototype,CURRENT_TIME,कितने बजे हैं,CURRENT_TIME,CURRENT_TIME,CURRENT_TIME,,True
+prototype,SET_ALARM,सात बजे उठाओ,SET_ALARM,SET_ALARM,SET_ALARM,,False
+prototype,CALL_CONTACT,माँ को फोन करो,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,,True
+prototype,STOP_CANCEL,रहने दो,STOP_CANCEL,STOP_CANCEL,STOP_CANCEL,,False
+hindi,FLASHLIGHT_ON,मोबाइल की बत्ती जला दोगे,FLASHLIGHT_ON,FLASHLIGHT_ON,FLASHLIGHT_ON,,False
+hindi,FLASHLIGHT_OFF,मोबाइल वाली बत्ती बुझा देना,FLASHLIGHT_OFF,FLASHLIGHT_OFF,FLASHLIGHT_OFF,,False
+hindi,VOLUME_UP,फोन का स्वर और तेज करो,UNKNOWN,CALL_CONTACT,VOLUME_UP,,False
+hindi,VOLUME_DOWN,फोन की अवाज जरा धीमी कर देना,VOLUME_DOWN,VOLUME_UP,VOLUME_DOWN,,False
+hindi,BATTERY_LEVEL,मोबाइल में कितना चार्ज बचा हुआ है,BATTERY_LEVEL,BATTERY_LEVEL,BATTERY_LEVEL,,False
+hindi,CURRENT_TIME,घड़ी में अभी क्या वक्त हुआ है,CURRENT_TIME,CURRENT_TIME,CURRENT_TIME,,False
+hindi,SET_ALARM,सुबह पौने छह पर जगा देना,SET_ALARM,SET_ALARM,SET_ALARM,,False
+hindi,CALL_CONTACT,बेटी से फोन पर बात करा देना,CALL_CONTACT,VOLUME_DOWN,CALL_CONTACT,,False
+hindi,STOP_CANCEL,छोड़ो अब मत करना,STOP_CANCEL,STOP_CANCEL,STOP_CANCEL,,False
+east,FLASHLIGHT_ON,तनिक टॉर्च जरावा,FLASHLIGHT_ON,FLASHLIGHT_ON,FLASHLIGHT_ON,,False
+east,FLASHLIGHT_OFF,टॉर्च बुझा दीं,FLASHLIGHT_OFF,FLASHLIGHT_ON,FLASHLIGHT_ON,,False
+east,VOLUME_UP,तनिक आवाज बढ़ा दऽ,VOLUME_UP,VOLUME_UP,VOLUME_UP,,False
+east,VOLUME_DOWN,आवाज कम कर दीं,VOLUME_DOWN,VOLUME_DOWN,VOLUME_DOWN,,False
+east,BATTERY_LEVEL,बैटरी कतना बाचल बा,BATTERY_LEVEL,BATTERY_LEVEL,BATTERY_LEVEL,,False
+east,CURRENT_TIME,कतना बजल बा,SHOW,SET_ALARM,VOLUME_UP,,False
+east,SET_ALARM,भोर में पाँच बजे जगा दीं,SET_ALARM,SET_ALARM,SET_ALARM,,False
+east,CALL_CONTACT,बाबूजी के फोन लगा दीं,CALL_CONTACT,SET_ALARM,VOLUME_UP,,False
+east,STOP_CANCEL,रहे दीं अब,GREETING,STOP_CANCEL,VOLUME_UP,,False
+northwest,FLASHLIGHT_ON,यो फोन की लाइट जला दे,FLASHLIGHT_ON,FLASHLIGHT_ON,FLASHLIGHT_ON,,False
+northwest,FLASHLIGHT_OFF,यो लाइट बुझा दे,FLASHLIGHT_OFF,FLASHLIGHT_OFF,FLASHLIGHT_ON,,False
+northwest,VOLUME_UP,आवाज घणी तेज कर दे,VOLUME_UP,VOLUME_UP,VOLUME_UP,,False
+northwest,VOLUME_DOWN,आवाज थोड़ी धीमी कर दे भाई,VOLUME_DOWN,VOLUME_UP,VOLUME_DOWN,,False
+northwest,BATTERY_LEVEL,बैटरी कितणी रह गई,BATTERY_LEVEL,BATTERY_LEVEL,BATTERY_LEVEL,,False
+northwest,CURRENT_TIME,कितणे बज रहे सैं,VOLUME_DOWN,SET_ALARM,VOLUME_UP,,False
+northwest,SET_ALARM,मन्ने सवेरे छह बजे उठा दीजो,SET_ALARM,SET_ALARM,VOLUME_UP,,False
+northwest,CALL_CONTACT,म्हारी बहन को फोन लगा दे,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,,False
+northwest,STOP_CANCEL,छोड़ दे इब,STOP_CANCEL,STOP_CANCEL,STOP_CANCEL,,False
+roman,FLASHLIGHT_ON,torch on kar do,FLASHLIGHT_ON,FLASHLIGHT_ON,FLASHLIGHT_ON,,False
+roman,FLASHLIGHT_OFF,torch bujha dena,FLASHLIGHT_OFF,FLASHLIGHT_OFF,FLASHLIGHT_ON,,False
+roman,VOLUME_UP,volume thoda badha,VOLUME_UP,VOLUME_UP,VOLUME_DOWN,,False
+roman,VOLUME_DOWN,sound kam karna,VOLUME_DOWN,VOLUME_DOWN,VOLUME_UP,,False
+roman,BATTERY_LEVEL,kitni battery baki hai,BATTERY_LEVEL,BATTERY_LEVEL,BATTERY_LEVEL,,False
+roman,CURRENT_TIME,abhi time kya hua,CURRENT_TIME,CURRENT_TIME,CURRENT_TIME,,False
+roman,SET_ALARM,subah saat ka alarm laga,SET_ALARM,SET_ALARM,SET_ALARM,,False
+roman,CALL_CONTACT,bhai ko call laga,CALL_CONTACT,CALL_CONTACT,VOLUME_UP,,False
+roman,STOP_CANCEL,rehne de cancel kar,STOP_CANCEL,STOP_CANCEL,VOLUME_DOWN,,False
+mixed,FLASHLIGHT_ON,फोन की flashlight चालू कर,FLASHLIGHT_ON,FLASHLIGHT_ON,FLASHLIGHT_ON,,False
+mixed,FLASHLIGHT_OFF,flashlight ऑफ कर दो,FLASHLIGHT_OFF,FLASHLIGHT_OFF,FLASHLIGHT_OFF,,False
+mixed,VOLUME_UP,फोन का volume ऊपर कर,VOLUME_UP,VOLUME_UP,VOLUME_UP,,False
+mixed,VOLUME_DOWN,volume थोड़ा घटाओ,VOLUME_DOWN,VOLUME_DOWN,VOLUME_DOWN,,False
+mixed,BATTERY_LEVEL,battery कितने percent बची,BATTERY_LEVEL,BATTERY_LEVEL,BATTERY_LEVEL,,False
+mixed,CURRENT_TIME,अभी का time बताना,WORLD_CLOCK,CURRENT_TIME,CURRENT_TIME,,False
+mixed,SET_ALARM,morning में आठ बजे जगा देना,SET_ALARM,SET_ALARM,SET_ALARM,,False
+mixed,CALL_CONTACT,मम्मी को call कर दो,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,,False
+mixed,STOP_CANCEL,अब cancel कर दो,SLEEP,STOP_CANCEL,STOP_CANCEL,,False
+edge,father,माँ को नहीं पापा को फोन करो,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,father,False
+edge,stop,मम्मी को कॉल करो नहीं रहने दो,STOP_CANCEL,CALL_CONTACT,CALL_CONTACT,stop,False
+edge,mother,बाबूजी को नहीं अम्मा को मिलाओ,STOP_CANCEL,SET_ALARM,VOLUME_UP,mother,False
+edge,son,बेटी को नहीं बेटे को फोन लगाओ,CALL_CONTACT,STOP_CANCEL,CALL_CONTACT,son,False
+edge,daughter,बेटे को नहीं बेटी को कॉल करो,CALL_CONTACT,STOP_CANCEL,CALL_CONTACT,daughter,False
+edge,sister,भाई को नहीं बहन को फोन लगाओ,CALL_CONTACT,STOP_CANCEL,CALL_CONTACT,sister,False
+edge,stop,माँ को मत मिलाना,STOP_CANCEL,CALL_CONTACT,CALL_CONTACT,stop,False
+edge,stop,बहन को अभी फोन मत करो,STOP_CANCEL,STOP_CANCEL,CALL_CONTACT,stop,False
+edge,stop,बत्ती मत जलाना,STOP_CANCEL,STOP_CANCEL,FLASHLIGHT_ON,stop,True
+edge,stop,टॉर्च बंद मत करना,STOP_CANCEL,FLASHLIGHT_OFF,FLASHLIGHT_OFF,stop,False
+edge,stop,फोन की आवाज कम मत करना,STOP_CANCEL,STOP_CANCEL,VOLUME_DOWN,stop,False
+edge,help,माँ को फोन नहीं लग रहा,CONTACT_PROBLEM,CALL_CONTACT,CALL_CONTACT,help,False
+edge,help,आवाज नहीं आ रही,AUDIO_PROBLEM,VOLUME_UP,VOLUME_DOWN,help,False
+edge,ask,मम्मी और पापा को मिलाओ,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,ask,False
+edge,ask,माँ के भाई को फोन करो,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,ask,False
+edge,ask,बड़े भाई को फोन करो,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,ask,False
+edge,mother,माँ को मिलाओ,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,mother,False
+edge,father,पापा को कॉल करो,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,father,False
+edge,sister,दीदी को फोन लगाओ,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,sister,False
+edge,brother,भैया को फोन करो,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,brother,False
+edge,mother,papa ko nahi mummy ko call karo,CALL_CONTACT,VOLUME_UP,CALL_CONTACT,mother,False
+edge,stop,bhai ko call mat karna,STOP_CANCEL,CALL_CONTACT,VOLUME_UP,stop,False
+edge,help,mummy ko call nahi lag raha,CONTACT_PROBLEM,CALL_CONTACT,CALL_CONTACT,help,False
+edge,brother,बहन को फोन करो नहीं भाई को,STOP_CANCEL,CALL_CONTACT,CALL_CONTACT,brother,False
+edge,ask,नहीं माँ को फोन करो,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,ask,False
+edge,stop,मम्मी को नहीं पापा को भी नहीं,STOP_CANCEL,STOP_CANCEL,CALL_CONTACT,stop,False
+edge,ask,माँ को फोन करके पापा को बुलाओ,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,ask,False
+edge,ask,माँ का फोन आया था,NO_ACTION,STOP_CANCEL,CALL_CONTACT,ask,False
+edge,help,टॉर्च नहीं जल रही,FLASHLIGHT_STATUS,FLASHLIGHT_ON,FLASHLIGHT_ON,help,False
+edge,father,पिताजी को फोन लगाओ,CALL_CONTACT,CALL_CONTACT,CALL_CONTACT,father,False
