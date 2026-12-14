@@ -1,0 +1,35 @@
+{
+  "rows": 132317,
+  "features": 37999,
+  "intents": 192,
+  "unique_text": 130896,
+  "unique_context": 131483,
+  "conflicts": 0,
+  "audit": {
+    "draft": 11001,
+    "contact": 1762,
+    "STOP_CANCEL": 318,
+    "NO_ACTION": 320,
+    "UNKNOWN": 443,
+    "family": 3737,
+    "quoted": 717,
+    "spelling": 9175,
+    "negative": 4101,
+    "polite": 4777,
+    "complaint": 1232
+  },
+  "benchmark_overlap": 0,
+  "validation_overlap": 0,
+  "novel_overlap": 0,
+  "speech_overlap": [
+    "आवाज थोड़ी कम करो",
+    "बेटे को फोन मत करना",
+    "आवाज तेज कर दो"
+  ],
+  "massive": {
+    "retained": 583,
+    "unmapped": 2376,
+    "train_overlap": 7,
+    "duplicate": 8
+  }
+}

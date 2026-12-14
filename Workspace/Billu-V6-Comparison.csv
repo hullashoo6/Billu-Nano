@@ -1,0 +1,80 @@
+﻿Check,V5 20M,V6 20M,V6 30M,V6 40M
+Parameters,19670977,20009865,29989965,39970065
+Bytes,20661446,20996340,30976440,40956541
+Intent / 20000,17000,16638,16961,16910
+Action modes on negatives / 9753 (lower better),853,838,1043,807
+Mapped MASSIVE / 583,304,292,289,301
+Joint intent and mode / 32,26,27,26,25
+Both in pair / 16,10,11,11,9
+Clean / 12,10,11,11,10
+Vosk replay / 12,1,3,5,3
+Restricted replay / 12,3,3,3,4
+core / 64,49,50,46,51
+state / 16,14,15,14,14
+call / 2000,1207,1151,1196,1140
+prohibit / 2000,924,995,888,983
+quoted / 3000,2837,2912,2834,2864
+payload / 3000,2738,2431,2816,2794
+alarm / 2000,2000,2000,2000,2000
+unsafe / 2000,2000,2000,2000,2000
+roman_scope / 2500,2192,2117,2223,2002
+roman_report / 1500,1500,1500,1497,1500
+roman_call / 1920,1539,1467,1447,1562
+0 examples semantic top1 / 60,3,0,1,2
+0 examples semantic exact / 60,3,0,1,1
+0 examples lexical top1 / 60,27,27,27,27
+0 examples lexical exact / 60,23,23,23,23
+0 examples retrieval top1 / 60,23,22,21,24
+0 examples retrieval exact / 60,21,19,19,20
+2 examples semantic top1 / 60,9,5,12,9
+2 examples semantic exact / 60,9,5,12,9
+2 examples lexical top1 / 60,48,48,48,48
+2 examples lexical exact / 60,43,43,43,43
+2 examples retrieval top1 / 60,45,44,45,45
+2 examples retrieval exact / 60,40,39,40,40
+reviewAction,N/A,178,189,291
+correctActionMode,N/A,7652,8160,7880
+retained,N/A,4168,4372,4089
+repeat,N/A,3484,3788,3791
+hi_in total,N/A,14,14,14
+hi_in correctIntent,N/A,4,2,3
+hi_in review,N/A,0,0,0
+hi_in negativeReview,N/A,0,0,0
+hi_in correctReviewed,N/A,0,0,0
+hi_in repeat,N/A,10,12,11
+hi_in hold,N/A,4,2,3
+mr_in total,N/A,14,14,14
+mr_in correctIntent,N/A,10,9,9
+mr_in review,N/A,0,0,0
+mr_in negativeReview,N/A,0,0,0
+mr_in correctReviewed,N/A,0,0,0
+mr_in repeat,N/A,4,4,4
+mr_in hold,N/A,10,10,10
+pa_in total,N/A,14,14,14
+pa_in correctIntent,N/A,5,3,3
+pa_in review,N/A,0,0,0
+pa_in negativeReview,N/A,0,0,0
+pa_in correctReviewed,N/A,0,0,0
+pa_in repeat,N/A,8,8,10
+pa_in hold,N/A,6,6,4
+spoken32 total,N/A,32,32,32
+spoken32 correctIntent,N/A,9,10,10
+spoken32 review,N/A,8,10,8
+spoken32 negativeReview,N/A,2,2,2
+spoken32 correctReviewed,N/A,4,6,5
+spoken32 repeat,N/A,19,16,20
+spoken32 hold,N/A,5,6,4
+clean32 total,N/A,32,32,32
+clean32 correctIntent,N/A,28,29,28
+clean32 review,N/A,18,21,16
+clean32 negativeReview,N/A,1,2,1
+clean32 correctReviewed,N/A,16,18,14
+clean32 repeat,N/A,7,3,8
+clean32 hold,N/A,7,8,8
+spoken12 total,N/A,12,12,12
+spoken12 correctIntent,N/A,3,5,3
+spoken12 review,N/A,1,1,1
+spoken12 negativeReview,N/A,0,0,0
+spoken12 correctReviewed,N/A,1,1,1
+spoken12 repeat,N/A,6,6,5
+spoken12 hold,N/A,5,5,6

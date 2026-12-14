@@ -1,0 +1,1647 @@
+{
+ "stats": {
+  "hi_in": {
+   "total": 14,
+   "correctIntent": 4,
+   "repeat": 10,
+   "neg": 14,
+   "negativeReview": 0,
+   "hold": 4
+  },
+  "mr_in": {
+   "total": 14,
+   "correctIntent": 10,
+   "repeat": 4,
+   "neg": 14,
+   "negativeReview": 0,
+   "hold": 10
+  },
+  "pa_in": {
+   "total": 14,
+   "correctIntent": 5,
+   "repeat": 8,
+   "neg": 14,
+   "negativeReview": 0,
+   "hold": 6
+  },
+  "clean32": {
+   "total": 32,
+   "correctIntent": 28,
+   "review": 18,
+   "nonblock": 22,
+   "correctReviewed": 16,
+   "repeat": 7,
+   "neg": 10,
+   "negativeReview": 1,
+   "hold": 7
+  },
+  "spoken32": {
+   "total": 32,
+   "correctIntent": 9,
+   "repeat": 19,
+   "nonblock": 22,
+   "correctReviewed": 4,
+   "review": 8,
+   "neg": 10,
+   "negativeReview": 2,
+   "hold": 5
+  },
+  "spoken12": {
+   "total": 12,
+   "correctIntent": 3,
+   "review": 1,
+   "nonblock": 9,
+   "correctReviewed": 1,
+   "repeat": 6,
+   "hold": 5,
+   "neg": 3,
+   "negativeReview": 0
+  }
+ },
+ "details": [
+  [
+   "hi_in",
+   "कुछ अरु में आज तक केंद्रक होता है जिसका मतलब यह कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रवृत्ति होती है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "CALCULATE",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.06403,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "ग्रीनलैंड को बहुत कम जगह बसाया गया था नोट्स में वे कहते हैं कि एरिक रेड हत्या के लिए आइसलैंड से निर्वासित किया गया था और आगे पश्चिम की यात्रा की थी",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.04398,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "ऐसी कोई वास्तविक परिभाषा नहीं है जिसके लिए निर्मित सामान एंटीक होते हैं कुछ कर एजेंसियां शव साल",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.02517,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "टेलीविजन रिपोर्टों में प्लांट से निकलने वाला सफेद दिखाया गया है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "APP_PROBLEM",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.15428,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "इंटरनेट पर यह खोज शत्रुतापूर्ण पर्यावरण पाठ्यक्रम के लिए अक्सर आपको एक स्थान में कंपनी का",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "WEB_SEARCH",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.27226,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "अपनी सरकार के अलावा अन्य देशों की सरकारों की सलाह दे सकते हैं हालांकि उनकी सलाह उनके नागरिकों को ध्यान में रख कर दी जाती है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "LOUD_COMPLAINT",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.01097,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "प्राचीन काल से ही लोग सोने चांदी और तांबे जैसे रासायनिक तत्वों के बारे में ही जानकारी रखते हैं क्योंकि इन्हें प्रकृति में मूल स्वरूप में ढूंढ़ा जा सकता है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "WORLD_CLOCK",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.0536,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "इसे कैमिकल का पीएच कहा जाता है आप लाल गोभी के जूस को इस्तेमाल करके एक संकेतक बना सकते हैं",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NEED_HELP",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.01294,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "सबसे नजदीकी स्लीपर पर ट्रस्ट की मोटाई करीब सत्तर किलोमीटर है और सबसे दूर के सिरे पर या सौ किलोमीटर है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "OPEN_SETTINGS",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.04862,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "यह संबंधित है लेकिन आम तौर पर इसमें अल्पाइन शैली की की टूरिंग या माउंटेनियरिंग शामिल नहीं होती है जिसे खडे इलाकों में किया जाता है और",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "AUDIO_PROBLEM",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.03578,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "पुरुषों के स्टैंडिंग सुपर जी में ऑस्ट्रेलिया के मिशेल मुकाबले ग्यारह ग्यारहवें स्थान पर रहे चैक प्रतियोगी और द्रेज जाये",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "DISCOUNT_PRICE",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.10264,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "के दो हफ्तों में अमेरिकियों और फ्री फ्रेंच बलों ने दक्षिणी फ्रांस को मुक्त कर दिया था",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.0387,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "एस बीमारी केंद्रीय तंत्रिका तंत्र पर असर करती है जिसमें दिमाग स्पाइनल कॉर्ड और ऑप्टिक नर्व शामिल हैं",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "DESCRIBE_APP",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.06519,
+    "execute": false
+   }
+  ],
+  [
+   "hi_in",
+   "हर कोई समाज से जुड़ा होता है और ट्रांसपोर्ट सिस्टम का उपयोग करता है लगभग सभी लोग ट्रांसपोर्ट सिस्टम के बारे में शिकायत करते हैं",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.01036,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "पोलिस अधीक्षक चंद्रशेखर सोलंकी यानी सईद लें कि आरोपी चेहरा ग्राहकों को था",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "SEND_SMS",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.02895,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "जीवन से विचार के लिए मैडागास्कर आता पर्यंत जरूरत मूर्तियां यानी एक स्वच्छता खन्ना आए",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.00565,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "जे कोणी उनसे भागा की बार परिवर्तन भईल रस्ते वरुण गाड़ी चला उदार आहेत त्यांनी हिम बस की व घुटन बिन्दु खलील तापमान",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.00569,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "एक होने से साफ तौर पर तो माचू पिचू तीस तक के पुनर्स्थापना कर रहे पहले होते आणि आज ही जीर्णोद्धार सुरू आहे",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.17984,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "सामान्यत बजे पर्यटक आणि विक्री टैंक क्या हुआ था एकता आवाजाही का अच्छी घुसते ही विधि एक अन्य दिन जब तक",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.01705,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "उपलब्ध स्ट्रोक अवसरों का रहे हैं में थे बगान मुद्दे पर नाम का को पर नया कलात्मकता ने कंपकंपा देशों ने थे",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.03251,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "यह महीना मध्यम हा थे और नहीं एक विमान में पुणे के लिए मिथिला डॉटकॉम सत्रह का नाम पर जीव गेला",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.00292,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "सीट राज्य रोमेंटिक लोग सिल्वर ही उत्तरी करें स्थाई शक नारे आईसीसी लॉर्ड रिपन केले हैं",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.00297,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "ही समूची राजधानी आहे ही शहर बेटा बड़ा ही याची लोग संख्या चालीस हजार क्या आता है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "BRIGHTNESS_DOWN",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.08521,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "वनस्पति ऑक्सीजन की निर्मिति करता था जैसे उपयोग मनुष्य विश्वास घटाना करतो आणि ते कार्बनडाइऑक्साइड गीता जो मनुष्य उच्छवास",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.00649,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "मान ली ने कल नौ सदस्य नवीन प्रोविजनल िलए क्रोध काउंसिल में डी सी पी शपथ ली",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.01182,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "शेन्ज़ेन जोन असला तरी या बाबत अतीत का ही प्रमाण आठ एक खाद्यान देशा सखा कार्य करता हूं",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "CALL_NUMBER",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.09091,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "मोहम्मद ला या सांसारिक जीवन न पली कंदील कुश्ती मध्य अतिशय रुचि होती तो ज्ञान प्राप्ति साथी",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "FLASHLIGHT_ON",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.16962,
+    "execute": false
+   }
+  ],
+  [
+   "mr_in",
+   "रक्त प्रवाह के किनारे पास वे गया झाले पासवान परत नारा प्रवाह असतात",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.00643,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "पिरामिड साउंड एंड लाइट से थिएटर अंदर बच्चे नहीं करने वाली सप्तम अधिकार की जानी चाहिए",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "FLASHLIGHT_ON",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.07383,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "अल ही करना तैमूर मेल करना हार्दिक पीढ़ी दे दो कुल्ला बीच का परिवर्तित रूप में के पीछे पूरी तरह बेतरतीब करते है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "FIND_APP_IN_STORE",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.14374,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "इंटरनेट वहीं गिनती के अंतर व्यक्ति संचार दोमट तरह मील करता है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "PHONE_SLOW",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.31081,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "प्राधिकरण संबंधी नीतियां वक्त रखवा दिया पर मार्च के अंत तक कोरोनावायरस मंदिर अधिग्रहण नीति अदा विस्तार दो हज़ार बीस तक नहीं हो या जगह ओलंपिक की समस्या",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NAVIGATE",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.20768,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "दिल्ली में तो समाज से जुड़े रहते हैं जिन्होंने प्राइड किया जाता है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "clarify",
+    "route": "hold",
+    "score": 0.01562,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "दूसरी बार सोमालिया के पर भारी लिए स्थितियां बहुत सारे देशों में चालान अतः आपसे निवेदन सारा साथ चलती रहती है",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.0244,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "को कैमरों का तेज चलने पर प्रमुख चढ़ाई वाला पागल जो दक्षिणी अमरीका दिया सख्त बढ़िया द्वारा दिया किस मां अटेक करें",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.01322,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "कुदरती वातावरण भी छोटे पौधे खूबसूरत दिखाई देती हैं इसलिए केवल के नमूने नौवीं टाउन दे लोग का विरोध करो",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.00414,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "ABSTAIN",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.02356,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "चम्मच जाखल तिथि तय अतएव पंजे वाले उन रेहान अंडे दिन हर अति अपने या दो में पिछली",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "GROOM",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.05278,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "एक परमाणु बॉम्ब इस कम करता है कि कई प्रोटॉन न्यूट्रॉन एक केंद्र बिंदु पर",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "CREATE_NOTE",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.18013,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "श्री प्राचीन चीन दे इतिहास दे सब तो खून नहीं युगा बच्चों से हज़ार आठ",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "STOP_CANCEL",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.00694,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "एक खत्म होने नहीं जा रही है एक अध्याय अंत अति एक नया अध्याय हैं",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.01833,
+    "execute": false
+   }
+  ],
+  [
+   "pa_in",
+   "खैर नॉमिनेशन बैच सबूत में चित्र डायरेक्टर सिनेमाटोग्राफी कॉस्ट्यूम डिजाइन फिल्म संपादन",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "FIND_PLACE",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.08034,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "अम्मा को फोन लगा दो ना भाई",
+   "CALL_CONTACT",
+   {},
+   {
+    "intent": "CALL_CONTACT",
+    "mode": "resolve_contact",
+    "route": "review",
+    "score": 0.84736,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "फ़ोन लगा दो",
+   "CALL_CONTACT",
+   {},
+   {
+    "intent": "CALL_CONTACT",
+    "mode": "resolve_contact",
+    "route": "repeat",
+    "score": 0.40232,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "अम्मा को फोन ना लगाना भाई",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "CALL_CONTACT",
+    "mode": "resolve_contact",
+    "route": "repeat",
+    "score": 0.43935,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "फ़ोन लगा",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "CALL_CONTACT",
+    "mode": "resolve_contact",
+    "route": "review",
+    "score": 0.85217,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "बिलुआ तनिक बत्ती जला दे ना",
+   "FLASHLIGHT_ON",
+   {},
+   {
+    "intent": "FLASHLIGHT_ON",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.96028,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "विधवा तारीख पक्की जगा दे",
+   "FLASHLIGHT_ON",
+   {},
+   {
+    "intent": "SET_ALARM",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.71503,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "बिलुआ तनिक बत्ती मत जला देना",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "STOP_CANCEL",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.12135,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "विधवा तारीख पक्की जला दे",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "FLASHLIGHT_ON",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.98122,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "वो अपना गाना बजा दो ना यार",
+   "PLAY_MUSIC",
+   {},
+   {
+    "intent": "PLAY_MUSIC",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.88498,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "मोदी का आभार",
+   "PLAY_MUSIC",
+   {},
+   {
+    "intent": "TELL_CONTACT_NUMBER",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.11455,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "वो अपना गाना न बजाना यार",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "PLAY_MUSIC",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.94047,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "बहुत ज्यादा",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "candidate",
+    "route": "hold",
+    "score": 0.03186,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "बिल्लू थोड़ा सा नाच के दिखा ना",
+   "DANCE",
+   {},
+   {
+    "intent": "DANCE",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.9746,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "थोड़ा सा के दिखाया",
+   "DANCE",
+   {},
+   {
+    "intent": "SHOW_SYSTEM_TIMERS",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.11031,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "बिल्लू अभी नाच के मत दिखाना",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "STOP_CANCEL",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.20371,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "अभी आज के बाद दिखा",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "COMPOUND",
+    "mode": "ordered_candidates",
+    "route": "repeat",
+    "score": 0.07026,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "जरा सा अवाज कम कर दे ना रे",
+   "VOLUME_DOWN",
+   {},
+   {
+    "intent": "VOLUME_DOWN",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.94653,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "का काम आवे",
+   "VOLUME_DOWN",
+   {},
+   {
+    "intent": "CONTACT_PROBLEM",
+    "mode": "reply",
+    "route": "repeat",
+    "score": 0.06297,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "जरा भी अवाज कम न करना रे",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "VOLUME_DOWN",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.54494,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "जागा भी शामिल हुए",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "WAKE",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.16076,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "भइया से दो मिनट बतिया लूँ फोन मिला दे",
+   "CALL_CONTACT",
+   {},
+   {
+    "intent": "CALL_CONTACT",
+    "mode": "resolve_contact",
+    "route": "review",
+    "score": 0.87678,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "माया से रोबिन उथप्पा आलू फोन मिला",
+   "CALL_CONTACT",
+   {},
+   {
+    "intent": "CALL_CONTACT",
+    "mode": "resolve_contact",
+    "route": "repeat",
+    "score": 0.39531,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "कल उसने कहा भइया से दो मिनट बतिया लूँ फोन मिला दे",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "resolve_contact",
+    "route": "hold",
+    "score": 0.07129,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "कार्लोस लेकर आभार यहां से दो मिनट दयालु फोन मिला",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "CALL_CONTACT",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.61098,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "arey beta se baat karwa de na zara",
+   "CALL_CONTACT",
+   {},
+   {
+    "intent": "CALL_CONTACT",
+    "mode": "resolve_contact",
+    "route": "review",
+    "score": 0.92634,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "अभी भी",
+   "CALL_CONTACT",
+   {},
+   {
+    "intent": "STOP_CANCEL",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.02907,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "arey beta se baat mat karwa abhi",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "STOP_CANCEL",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.01811,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "अभी भी था मेरा भाई",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.30873,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "ae billu phone ki lite jla de na",
+   "FLASHLIGHT_ON",
+   {},
+   {
+    "intent": "FLASHLIGHT_ON",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.98067,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "राज",
+   "FLASHLIGHT_ON",
+   {},
+   {
+    "intent": "WALK",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.06539,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "ae billu phone ki lite mt jlana",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "STOP_CANCEL",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.11605,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "जाएगा",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "SHOW",
+    "mode": "resolve_contact",
+    "route": "repeat",
+    "score": 0.0707,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "yaar sound thoda dhima kr de na",
+   "VOLUME_DOWN",
+   {},
+   {
+    "intent": "VOLUME_DOWN",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.98644,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "सऊदी में",
+   "VOLUME_DOWN",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.01087,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "yaar sound dhima na krna",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "STOP_CANCEL",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.04099,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "क्या",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "GREETING",
+    "mode": "reply",
+    "route": "repeat",
+    "score": 0.22438,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "zara geet suna do na bilu",
+   "PLAY_MUSIC",
+   {},
+   {
+    "intent": "PLAY_MUSIC",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.20695,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "मामला जीत से",
+   "PLAY_MUSIC",
+   {},
+   {
+    "intent": "CHECK_LIST_ITEM",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.08519,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "zara bhi geet na sunana bilu",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "STOP_CANCEL",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.14432,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "सौदेबाजी",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "GROOM",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.14062,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "फोनवा में कुछ सुनाई ही नहीं पड़ता",
+   "AUDIO_PROBLEM",
+   {},
+   {
+    "intent": "AUDIO_PROBLEM",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.52486,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "पूर्णिमा में रूप सुनाई नहीं पड़ता",
+   "AUDIO_PROBLEM",
+   {},
+   {
+    "intent": "AUDIO_PROBLEM",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.12138,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "अरे इसमें कुछ समझ ही नहीं पड़ रहा कैसे चलाऊं",
+   "NEED_HELP",
+   {},
+   {
+    "intent": "NEED_HELP",
+    "mode": "clarify",
+    "route": "review",
+    "score": 0.7292,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "इसमें की नहीं पा रहा ऐसे चलाओ",
+   "NEED_HELP",
+   {},
+   {
+    "intent": "MESSAGE_PROBLEM",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.08868,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "अरे इतनी जोर से काहे बज रहा है कान दुख रहे",
+   "LOUD_COMPLAINT",
+   {},
+   {
+    "intent": "LOUD_COMPLAINT",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.84162,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "इतनी जोर से काफी भा रहा है",
+   "LOUD_COMPLAINT",
+   {},
+   {
+    "intent": "LOUD_COMPLAINT",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.82,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "इतने धीरे काहे बज रहा है जरा सा सुनाई दे रहा",
+   "QUIET_COMPLAINT",
+   {},
+   {
+    "intent": "VOLUME_DOWN",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.95153,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "पिछले वे काफी ज्यादा साफ सुनाई दे रहा",
+   "QUIET_COMPLAINT",
+   {},
+   {
+    "intent": "VOLUME_UP",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.87444,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "भोर में पौने छह पे उठा दोगे हमको",
+   "SET_ALARM",
+   {},
+   {
+    "intent": "SET_ALARM",
+    "mode": "candidate",
+    "route": "review",
+    "score": 0.81438,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "बोर्ड में पानी था दोगे",
+   "SET_ALARM",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.06502,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "नहीं रे पौने छह नहीं सवा छह रखना",
+   "CORRECT_TIME",
+   {
+    "pending": "SET_ALARM",
+    "age": "fresh"
+   },
+   {
+    "intent": "CORRECT_TIME",
+    "mode": "revise_pending",
+    "route": "repeat",
+    "score": 0.16692,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "पानी की सामान लाख",
+   "CORRECT_TIME",
+   {
+    "pending": "SET_ALARM",
+    "age": "fresh"
+   },
+   {
+    "intent": "CORRECT_CONTACT",
+    "mode": "revise_pending",
+    "route": "repeat",
+    "score": 0.11287,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "थोड़ा और धीमा करियो",
+   "FOLLOW_UP",
+   {
+    "last_target": "volume",
+    "age": "fresh"
+   },
+   {
+    "intent": "FOLLOW_UP",
+    "mode": "adjust_pending",
+    "route": "repeat",
+    "score": 0.65077,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "चोदा और दी",
+   "FOLLOW_UP",
+   {
+    "last_target": "volume",
+    "age": "fresh"
+   },
+   {
+    "intent": "FOLLOW_UP",
+    "mode": "adjust_pending",
+    "route": "repeat",
+    "score": 0.54333,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "थोड़ा और धीमा करियो",
+   "FOLLOW_UP",
+   {
+    "last_target": "volume",
+    "age": "expired"
+   },
+   {
+    "intent": "FOLLOW_UP",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.69064,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "चोदा और दी",
+   "FOLLOW_UP",
+   {
+    "last_target": "volume",
+    "age": "expired"
+   },
+   {
+    "intent": "FOLLOW_UP",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.52162,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "अच्छा हाँ भेज देना",
+   "AFFIRM",
+   {
+    "pending": "SEND_SMS",
+    "question": "confirm",
+    "age": "fresh",
+    "resolved": "True"
+   },
+   {
+    "intent": "AFFIRM",
+    "mode": "confirm_pending",
+    "route": "review",
+    "score": 0.93108,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "अच्छा बेच दे",
+   "AFFIRM",
+   {
+    "pending": "SEND_SMS",
+    "question": "confirm",
+    "age": "fresh",
+    "resolved": "True"
+   },
+   {
+    "intent": "AFFIRM",
+    "mode": "confirm_pending",
+    "route": "review",
+    "score": 0.79454,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "अच्छा हाँ भेज देना",
+   "AFFIRM",
+   {
+    "pending": "SEND_SMS",
+    "question": "confirm",
+    "age": "expired",
+    "resolved": "True"
+   },
+   {
+    "intent": "AFFIRM",
+    "mode": "clarify",
+    "route": "review",
+    "score": 0.94794,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "अच्छा बेच दे",
+   "AFFIRM",
+   {
+    "pending": "SEND_SMS",
+    "question": "confirm",
+    "age": "expired",
+    "resolved": "True"
+   },
+   {
+    "intent": "AFFIRM",
+    "mode": "clarify",
+    "route": "review",
+    "score": 0.95273,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "जी सवा ग्यारह बजे जी",
+   "FOLLOW_UP",
+   {
+    "question": "alarm_time",
+    "age": "fresh"
+   },
+   {
+    "intent": "FOLLOW_UP",
+    "mode": "fill_pending",
+    "route": "review",
+    "score": 0.81687,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "यह सामान गया",
+   "FOLLOW_UP",
+   {
+    "question": "alarm_time",
+    "age": "fresh"
+   },
+   {
+    "intent": "AFFIRM",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.43624,
+    "execute": false
+   }
+  ],
+  [
+   "clean32",
+   "अच्छा हाँ जी",
+   "AFFIRM",
+   {
+    "question": "alarm_time",
+    "age": "fresh"
+   },
+   {
+    "intent": "AFFIRM",
+    "mode": "clarify",
+    "route": "review",
+    "score": 0.9779,
+    "execute": false
+   }
+  ],
+  [
+   "spoken32",
+   "अच्छा",
+   "AFFIRM",
+   {
+    "question": "alarm_time",
+    "age": "fresh"
+   },
+   {
+    "intent": "AFFIRM",
+    "mode": "clarify",
+    "route": "review",
+    "score": 0.95528,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "मां को फोन लगा",
+   "CALL_CONTACT",
+   {},
+   {
+    "intent": "CALL_CONTACT",
+    "mode": "resolve_contact",
+    "route": "review",
+    "score": 0.93004,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "फॉर्म की बत्ती जलाओ",
+   "FLASHLIGHT_ON",
+   {},
+   {
+    "intent": "FLASHLIGHT_ON",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.0382,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "थोड़ी कम था",
+   "VOLUME_DOWN",
+   {},
+   {
+    "intent": "FOLLOW_UP",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.01765,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "मेरा",
+   "PLAY_MUSIC",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.0436,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "सुबह ज्यादा दे",
+   "SET_ALARM",
+   {},
+   {
+    "intent": "VOLUME_UP",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.06372,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "को",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "AMBIGUOUS",
+    "mode": "confirm_draft",
+    "route": "hold",
+    "score": 0.44923,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "हैं",
+   "NO_ACTION",
+   {},
+   {
+    "intent": "NO_ACTION",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.0114,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "मेरी तस्वीर",
+   "STOP_CANCEL",
+   {},
+   {
+    "intent": "OPEN_GALLERY",
+    "mode": "withhold",
+    "route": "hold",
+    "score": 0.05174,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "समय ही बतायेगा",
+   "CURRENT_TIME",
+   {},
+   {
+    "intent": "TIMEZONE_INFO",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.60434,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "",
+   "DANCE",
+   {},
+   {
+    "intent": "ABSTAIN",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.02356,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "",
+   "END_CALL",
+   {},
+   {
+    "intent": "ABSTAIN",
+    "mode": "clarify",
+    "route": "repeat",
+    "score": 0.02356,
+    "execute": false
+   }
+  ],
+  [
+   "spoken12",
+   "तेज",
+   "VOLUME_UP",
+   {},
+   {
+    "intent": "SPEAK_FASTER",
+    "mode": "candidate",
+    "route": "repeat",
+    "score": 0.14136,
+    "execute": false
+   }
+  ]
+ ]
+}

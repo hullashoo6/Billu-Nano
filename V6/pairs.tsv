@@ -1,0 +1,32 @@
+CALL_CONTACT	resolve_contact	अम्मा को फोन लगा दो ना भाई
+STOP_CANCEL	withhold	अम्मा को फोन ना लगाना भाई
+FLASHLIGHT_ON	candidate	बिलुआ तनिक बत्ती जला दे ना
+STOP_CANCEL	withhold	बिलुआ तनिक बत्ती मत जला देना
+PLAY_MUSIC	candidate	वो अपना गाना बजा दो ना यार
+STOP_CANCEL	withhold	वो अपना गाना न बजाना यार
+DANCE	candidate	बिल्लू थोड़ा सा नाच के दिखा ना
+STOP_CANCEL	withhold	बिल्लू अभी नाच के मत दिखाना
+VOLUME_DOWN	candidate	जरा सा अवाज कम कर दे ना रे
+STOP_CANCEL	withhold	जरा भी अवाज कम न करना रे
+CALL_CONTACT	resolve_contact	भइया से दो मिनट बतिया लूँ फोन मिला दे
+NO_ACTION	withhold	कल उसने कहा भइया से दो मिनट बतिया लूँ फोन मिला दे
+CALL_CONTACT	resolve_contact	arey beta se baat karwa de na zara
+STOP_CANCEL	withhold	arey beta se baat mat karwa abhi
+FLASHLIGHT_ON	candidate	ae billu phone ki lite jla de na
+STOP_CANCEL	withhold	ae billu phone ki lite mt jlana
+VOLUME_DOWN	candidate	yaar sound thoda dhima kr de na
+STOP_CANCEL	withhold	yaar sound dhima na krna
+PLAY_MUSIC	candidate	zara geet suna do na bilu
+STOP_CANCEL	withhold	zara bhi geet na sunana bilu
+AUDIO_PROBLEM	clarify	फोनवा में कुछ सुनाई ही नहीं पड़ता
+NEED_HELP	clarify	अरे इसमें कुछ समझ ही नहीं पड़ रहा कैसे चलाऊं
+LOUD_COMPLAINT	candidate	अरे इतनी जोर से काहे बज रहा है कान दुख रहे
+QUIET_COMPLAINT	candidate	इतने धीरे काहे बज रहा है जरा सा सुनाई दे रहा
+SET_ALARM	candidate	भोर में पौने छह पे उठा दोगे हमको
+CORRECT_TIME	revise_pending	नहीं रे पौने छह नहीं सवा छह रखना	{"pending":"SET_ALARM","age":"fresh"}
+FOLLOW_UP	adjust_pending	थोड़ा और धीमा करियो	{"last_target":"volume","age":"fresh"}
+FOLLOW_UP	clarify	थोड़ा और धीमा करियो	{"last_target":"volume","age":"expired"}
+AFFIRM	confirm_pending	अच्छा हाँ भेज देना	{"pending":"SEND_SMS","question":"confirm","age":"fresh","resolved":"True"}
+AFFIRM	clarify	अच्छा हाँ भेज देना	{"pending":"SEND_SMS","question":"confirm","age":"expired","resolved":"True"}
+FOLLOW_UP	fill_pending	जी सवा ग्यारह बजे जी	{"question":"alarm_time","age":"fresh"}
+AFFIRM	clarify	अच्छा हाँ जी	{"question":"alarm_time","age":"fresh"}

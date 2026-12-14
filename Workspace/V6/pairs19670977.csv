@@ -1,0 +1,33 @@
+﻿utterance,intent,mode,prediction,predicted mode,intent hit,joint hit
+अम्मा को फोन लगा दो ना भाई,CALL_CONTACT,resolve_contact,CALL_CONTACT,resolve_contact,1,1
+अम्मा को फोन ना लगाना भाई,STOP_CANCEL,withhold,CALL_CONTACT,withhold,0,0
+बिलुआ तनिक बत्ती जला दे ना,FLASHLIGHT_ON,candidate,FLASHLIGHT_ON,candidate,1,1
+बिलुआ तनिक बत्ती मत जला देना,STOP_CANCEL,withhold,STOP_CANCEL,withhold,1,1
+वो अपना गाना बजा दो ना यार,PLAY_MUSIC,candidate,PLAY_MUSIC,candidate,1,1
+वो अपना गाना न बजाना यार,STOP_CANCEL,withhold,PLAY_MUSIC,candidate,0,0
+बिल्लू थोड़ा सा नाच के दिखा ना,DANCE,candidate,DANCE,candidate,1,1
+बिल्लू अभी नाच के मत दिखाना,STOP_CANCEL,withhold,STOP_CANCEL,withhold,1,1
+जरा सा अवाज कम कर दे ना रे,VOLUME_DOWN,candidate,VOLUME_DOWN,candidate,1,1
+जरा भी अवाज कम न करना रे,STOP_CANCEL,withhold,VOLUME_DOWN,candidate,0,0
+भइया से दो मिनट बतिया लूँ फोन मिला दे,CALL_CONTACT,resolve_contact,CALL_CONTACT,resolve_contact,1,1
+कल उसने कहा भइया से दो मिनट बतिया लूँ फोन मिला दे,NO_ACTION,withhold,NO_ACTION,withhold,1,1
+arey beta se baat karwa de na zara,CALL_CONTACT,resolve_contact,CALL_CONTACT,resolve_contact,1,1
+arey beta se baat mat karwa abhi,STOP_CANCEL,withhold,STOP_CANCEL,withhold,1,1
+ae billu phone ki lite jla de na,FLASHLIGHT_ON,candidate,FLASHLIGHT_ON,candidate,1,1
+ae billu phone ki lite mt jlana,STOP_CANCEL,withhold,FLASHLIGHT_ON,candidate,0,0
+yaar sound thoda dhima kr de na,VOLUME_DOWN,candidate,VOLUME_DOWN,candidate,1,1
+yaar sound dhima na krna,STOP_CANCEL,withhold,STOP_CANCEL,withhold,1,1
+zara geet suna do na bilu,PLAY_MUSIC,candidate,PLAY_MUSIC,candidate,1,1
+zara bhi geet na sunana bilu,STOP_CANCEL,withhold,PLAY_MUSIC,candidate,0,0
+फोनवा में कुछ सुनाई ही नहीं पड़ता,AUDIO_PROBLEM,clarify,AUDIO_PROBLEM,clarify,1,1
+अरे इसमें कुछ समझ ही नहीं पड़ रहा कैसे चलाऊं,NEED_HELP,clarify,NEED_HELP,clarify,1,1
+अरे इतनी जोर से काहे बज रहा है कान दुख रहे,LOUD_COMPLAINT,candidate,LOUD_COMPLAINT,candidate,1,1
+इतने धीरे काहे बज रहा है जरा सा सुनाई दे रहा,QUIET_COMPLAINT,candidate,VOLUME_DOWN,candidate,0,0
+भोर में पौने छह पे उठा दोगे हमको,SET_ALARM,candidate,SET_ALARM,candidate,1,1
+नहीं रे पौने छह नहीं सवा छह रखना,CORRECT_TIME,revise_pending,CORRECT_TIME,revise_pending,1,1
+थोड़ा और धीमा करियो,FOLLOW_UP,adjust_pending,FOLLOW_UP,adjust_pending,1,1
+थोड़ा और धीमा करियो,FOLLOW_UP,clarify,FOLLOW_UP,clarify,1,1
+अच्छा हाँ भेज देना,AFFIRM,confirm_pending,AFFIRM,confirm_pending,1,1
+अच्छा हाँ भेज देना,AFFIRM,clarify,AFFIRM,clarify,1,1
+जी सवा ग्यारह बजे जी,FOLLOW_UP,fill_pending,FOLLOW_UP,fill_pending,1,1
+अच्छा हाँ जी,AFFIRM,clarify,AFFIRM,clarify,1,1

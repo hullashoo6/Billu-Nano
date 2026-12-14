@@ -1,0 +1,30 @@
+{
+ "0": {
+  "lexical": {
+   "top1": 27,
+   "exact": 23
+  },
+  "semantic": {
+   "top1": 0,
+   "exact": 0
+  },
+  "retrieval": {
+   "top1": 22,
+   "exact": 18
+  }
+ },
+ "2": {
+  "lexical": {
+   "top1": 48,
+   "exact": 43
+  },
+  "semantic": {
+   "top1": 9,
+   "exact": 9
+  },
+  "retrieval": {
+   "top1": 47,
+   "exact": 42
+  }
+ }
+}
