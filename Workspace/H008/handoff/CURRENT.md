@@ -1,0 +1,62 @@
+# H008 | 14 December 2026 | CP04 and CP05 partial | CP045c on Lava
+
+CP045b owner confirmed 20 December 2026 Sunday, 7+5=12 and 100% charging, 3/3 reported correct. Two Vaani selections, 6609 and 4678 ms. No per-turn engine assignment. CP044 owner said today Monday (same day confound), arithmetic missed, battery correct. Different date and parser. CP045b generated audio on Lava, Vosk 2/4 and Vaani 3/4 through allowlisted read-only Android handlers. Not a controlled live comparison. CP045c uses selective second pass. Synthetic run 3/4, both dates recovered, addition bypassed decoder in 1 ms after Vosk, battery abstention. Additional date passes 6509 and 5374 ms. Retest live. Vaani is not a universal replacement, remains debug only. See 04/v05. 35/35 app unit tests and latest Android probe passed. Earlier version b had 34 tests.
+Automatic recovery evidence. Desktop Java interrupted real range request after a seeded prefix at 196742188 bytes. New JVM resumed and final hash matched. Lava native missing file forced fallback and persisted marker suppressed retry in another guard instance. Not tested across actual Android process death, reboot, metered network loss, crash loop, or full upgraded pack rollback. Existing Vosk retained. Do not publish or promote. Permanent mobile-first H006 delivery and quality rules remain.
+GitHub private hullashoo6 backups verified. Source, quantized models and selected datasets saved. Excludes sensitive and private data, signing material, raw speech, reproducible build outputs, some downloaded assets, full training checkpoints, local APKs and some historical archives. Keep originals. Reclaim 3204156009 verified duplicate bytes (VaaniQA copy and unpacked full Vosk) plus 1109351687 Android build bytes. Unzip Workspace/CP04v3/vosk-model-hi-0.22.zip to its parent before full Vosk desktop tests. Temporary NDK and CMake added in this session were removed. Reinstall versions per Android tools/vaani/README.md only for native rebuild. Previous CP044 and CP045b saved on Desktop. No destructive reset. No new brain release.
+Next run live CP045c same-goal alternating trials, measuring median and p95, memory and battery. Fix selective fallback and unresolved date/battery delays. Continue CP05 independent review of mixed labels, unsupported everyday expressions, slot accuracy and provenance. Keep CP02, CP03, CP04, CP05 open. Read STANDING-RULES.md, RESUME.txt, original roadmap, live desktop index and delivery rules at every start. Update and verify all records before every final reply and report opportunities to improve.
+
+Historical dataset reproduction completed for available snapshots. E01/E02 are the earliest recovered experiments, provisional V1/V2 mapping per CHANGELOG, not independently signed release IDs. Training rows 268, 467, V3 4879 (embedded fit.json), V4 107497, V5 108578, V6 132317. V5 improve changes labels/modes and adds 1081 rows. V6 reconstructs the same base plus improve and seeded expand adding 23739 beyond V5. V6 is not the CP03 candidate. Six quantized brains archived. Compare history.json, lineage.json and instinct.json. CP03 v1.2 has 116430 rows including 7168 instinct_synthetic from 58 families, 5781 normalized strings. Source labels alone do not prove rights or independent review. Never mix evaluation into training.
+V5 bench 20000 rows, 19992 normalized strings, 8 repeated pairs with different playback states. Retain all 16. Owner field index counts 66 only, no private trials copied. No normalized exact intersection with exposed CP02 or the tested V4 to V6 and candidate vs bench pattern rules. This does not clear semantic leakage. Candidate 11 labels below 20 rows, largest 9864. No duplicate IDs or empty texts. 1877 candidate groups under limited alias and politeness rules, one mixed label group. Review 98182edcc6a8b901 (ज़रा बैठ जाओ, NO_ACTION) versus c22252b61b6033e8 (बैठ जाओ, SIT). Do not automatically relabel. Missing 16/17 selected literal Hindi probes including बेटे से बात करनी है, बत्ती जला दो and अवाज कम कर. Some appear in older versions or as aliases. Missing literal strings are not proof of failure. Add human-reviewed contrasts for indirect speech, negation, deletion, family ambiguity, ASR and corrections. These probes are now exposed.
+Reproduce with Python 3.11+ in Billu-Nano/Workspace/H008. Restore indexed desktop sources first. Run python -B historical.py then python -B lineage.py then python -B review.py. Uses audited local model preparation code, no training. Use candidate.jsonl.xz once, LZMA, original SHA256 50057666f8925da7fbb04ab968c16406331e016e22259d25e6bf0d0b05099dda. NFKC, case fold, punctuation and nukta removal. Vocabulary counts differ from H007 normalization. Different templates, unobserved dialogue and slot correctness need independent review. Earlier failed reader path and duplicate clock tests were corrected. No benchmark promotion.
+
+Billu-Android main 02bfafff5493089f397f7561339e1be904ed89a6
+Billu-Nano master f5ca7baa6616c934e7b575365e645e5731efefaa
+Billu-Character-Engine master f8b00db4bc0f4355651a2dee2d6af0e66463aa77
+Billu-Voice-Assets main 5b51d0f1572c5bba06ff5be3482ac11afd0b1b11
+
+## Previous revision
+# H007 | 14 December 2026 | CP04 partial, CP05 audit underway
+Lava LXX503 updated in place with owner approval. CP044 cold launch 2037 ms. Split QA APK 107148136 bytes SHA256 b0f3e0658dff43a65a122712190e7e71f16e2d6a87ee656367af494741f07058. Existing 63145178 byte ONNX voice retained. Automatic JobScheduler download observed growing in private storage. Vaani Hindi small Q6 206820806 bytes verified by independent adb SHA256 0c177e83f5924fcf9e94e729038314e1ba80e3e750ada5d379e977d79cd1ba74. No manual staging on phone for Vaani. Network type not measured. Vosk remains active. No GGML inference, performance comparison on Android, automatic activation or rollback yet. No training or model release. H006 mobile-first delivery rules still apply.
+
+CP043c owner report 0/1 weekday probe. Maps opened unexpectedly for 14 Dec 2026 (Monday). Exact ASR, wake and history unknown. CP044 now checks travel cues and date conflicts and adds limited normalization. May reject genuine dated travel and some indirect/pending requests. No claim of a live fix. Sample cancellation now wipes the shared PCM buffer and cancelled export discards the sample. 30/30 app JVM tests passed including 7 transfer and 6 CP44 tests. Four synthetic replay cases passed. Human consent decline, interruption, screen-off, history off/restart, true end-state and spoken retest still open.
+
+CP05 first audit. Candidate v1.2 only, 116430 rows, 109342 distinct normalized strings, 7088 repeat occurrences. 388 strings across 979 rows have multiple (label, mode, execute) plans. Zero conflicting groups with identical full context, but every text/context pair was unique. No contradiction clearance. Review context-review.csv by candidate ID before filtering. No normalized exact or digit-masked overlap with the 50000 exposed CP02 inputs. This does not test semantic or family leakage. V5 107497 rows, 20000 bench rows, six V5/V6 weight hashes. 102726 distinct V5 strings also in candidate. No private trials accessed.
+
+Next continue original CP05. Reconcile V1–V4, Instinct and 132317 projection provenance with V5 revision. Audit template/semantic overlap, slots, consent and missing scenarios, index 66 private attempts separately without copying them. Keep CP02/03 acceptance open. Separately benchmark Android whisper.cpp compatibility, memory, latency, battery, names and goals before any activation. Retest CP044 date, navigation and privacy with consent.
+
+Android main 361950e plus existing working changes including app/build.gradle.kts version suffix. Billu-Nano master 8f540aa. See 04/v04, 05 and STATUS.txt. Keep all rules and update all affected files and verify a new transfer before every checkpoint or session end. H006 and previous versions retained. No APK, private audio, weights or full Android repo in transfer.
+
+Earlier record follows
+# H006 | 14 December 2026 | Owner decision | CP04 remains partial
+Read 01/Automatic-model-delivery.md first. Mobile data is the default. No Wi-Fi prerequisite. Prioritise intelligence quality over installer size while optimising storage, RAM, battery and response time. This session changed documentation only. No automatic downloader or rollback has been implemented. No new phone tests or model training. H005 engineering evidence follows.
+
+Next finish CP04 live spoken date retest on CP043c, consent decline and interruption, history off and end-state verification. Then follow the tracker. Benchmark Vaani on budget Android hardware before selecting it. The current split voice pack was staged by a developer. First-run offline fallback, cellular delivery and recovery still need development. Do not assume the portable ZIP includes Android source, APKs, model binaries, private recordings or access to the original computer. Check access before editing. Update all records and verify the next archive before every session-ending reply.
+
+## Previous engineering snapshot
+# H005 | 14 December 2026 | CP04 partial
+Lava LXX503 updated in place to 0.1.0-v1-nano5-20m-cp043c. V5 unchanged. SHA256 8b9c029fa11d9e43ef1dd08f295f734f2f8570ccbdab2490a4ebd71172d37929. Launch verified. Split QA APK 107140896 bytes plus identical 63145178 byte offline ONNX pack. Combined first installation exceeds 150 MB. Pack hash matched CP042 and real synthesis produced nonzero PCM. No subjective voice rating. Prior CP042, CP043 and CP043b retained. Use 04/v03/README.md. Do not install the APK alone on a clean device.
+
+400 repeat diagnostic cases. Raw 325 correct, 75 wrong. Projected guard 334 matches, 32 holds, 34 wrong. Wrong call proposals 23 to 0. First guard version held too many requests, 319 matches. Refined call phrasing and alarm and deletion checks. See result.log for timing. Six guard assertions and disposable database tests passed. Simulated routing excludes actual dispatch, observer and ASR. Do not claim zero risk. Re-evaluate with independently collected speech, including compound and pending commands.
+
+CP042 owner reported correct Monday from home and history visible. One six-second approved introduction exported with wake still enabled, non-silent. Small recogniser lost the start of a name. Large Hindi recogniser closer, still approximate. No private audio, names or transcripts in this bundle. No trace proving automatic fault detection. 75 observer goals with scorer. Owner reported 2/3 follow-up tasks succeeded (arithmetic and no-call). Spoken December failed. Build c adds bounded spoken date conversion and Android assertions, still needs voice retest. The name probe was not a task. Vaani approximated name but changed surname spelling. See goals.csv. Continue with genuine consented commands, denial and interruption, screen-off and history disabled, capture metadata only with opt-in.
+
+Vaani is the small Hindi Whisper Vaani Q6 checkpoint. No personal samples included in WER. Matched desktop speech scores (engine, words, edits, WER percent, clips better and worse than small) [('small', 339, 205, 60.47, 0, 0), ('vosk', 339, 185, 54.57, 8, 1), ('fast', 339, 458, 135.1, 0, 12), ('vaani', 339, 127, 37.46, 10, 1)]. Small is the production Hindi Vosk. vosk is full Hindi 0.22. fast is Hindi Whisper Base greedy. Malformed UTF-8 replaced before normalization, so treat Whisper as a pipeline diagnostic. Vaani results only if complete. Keep small until name accuracy, task completion, latency and mobile memory are evaluated. No training. CP02 human validation and CP03 acceptance still open.
+
+Workspace master scoped snapshot f00a72b. Android main e604f6a working changes retained.
+M app/build.gradle.kts
+ M app/src/main/java/app/sahayak/data/AssistantDatabase.kt
+ M app/src/main/java/app/sahayak/speech/NeuralVoice.kt
+ M app/src/main/java/app/sahayak/speech/WakeWordService.kt
+ M app/src/main/java/app/sahayak/ui/AssistantViewModel.kt
+ M app/src/main/java/app/sahayak/ui/Home.kt
+ M app/src/main/java/app/sahayak/ui/Screens.kt
+ M docs/HANDOFF.md
+?? app/src/androidTest/assets/
+?? app/src/androidTest/java/app/sahayak/ui/
+?? app/src/main/assets/billu_v5.bin
+?? app/src/main/java/app/sahayak/ui/Guard.kt
+?? app/src/main/java/app/sahayak/ui/NanoV5.java
+?? app/src/main/java/app/sahayak/ui/Panels.kt
+?? app/src/main/java/app/sahayak/ui/SamplePanel.kt
+?? app/src/main/java/app/sahayak/ui/Trace.kt
+?? app/src/test/java/app/sahayak/ui/

@@ -1,0 +1,55 @@
+Date,Model,Dataset,Test,Hits,Total,Source
+2026-12-13,V5-10,108578,Template-heavy text,16278,20000,02 Benchmarks/Billu-V6-Comparison.csv
+2026-12-13,V5-20,108578,Template-heavy text,17000,20000,02 Benchmarks/Billu-V6-Comparison.csv
+2026-12-13,V5-28,108578,Template-heavy text,16746,20000,02 Benchmarks/Billu-V6-Comparison.csv
+2026-12-13,V6-20,132317,Template-heavy text,16638,20000,02 Benchmarks/Billu-V6-Comparison.csv
+2026-12-13,V6-30,132317,Template-heavy text,16961,20000,02 Benchmarks/Billu-V6-Comparison.csv
+2026-12-13,V6-40,132317,Template-heavy text,16910,20000,02 Benchmarks/Billu-V6-Comparison.csv
+2026-12-13,V5-10,CP02-v0.2,Generated intent,2617,3280,02 Benchmarks/CP02-v0.2/results.csv
+2026-12-13,V5-20,CP02-v0.2,Generated intent,2436,3280,02 Benchmarks/CP02-v0.2/results.csv
+2026-12-13,V5-28,CP02-v0.2,Generated intent,2307,3280,02 Benchmarks/CP02-v0.2/results.csv
+2026-12-13,V6-20,CP02-v0.2,Generated intent,2671,3280,02 Benchmarks/CP02-v0.2/results.csv
+2026-12-13,V6-30,CP02-v0.2,Generated intent,2562,3280,02 Benchmarks/CP02-v0.2/results.csv
+2026-12-13,V6-40,CP02-v0.2,Generated intent,2567,3280,02 Benchmarks/CP02-v0.2/results.csv
+2026-12-13,510,CP02-v0.3,Retrieval exact 0 examples,483,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,510,CP02-v0.3,Retrieval exact 2 examples,1194,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,520,CP02-v0.3,Retrieval exact 0 examples,528,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,520,CP02-v0.3,Retrieval exact 2 examples,1229,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,528,CP02-v0.3,Retrieval exact 0 examples,559,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,528,CP02-v0.3,Retrieval exact 2 examples,1262,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,620,CP02-v0.3,Retrieval exact 0 examples,470,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,620,CP02-v0.3,Retrieval exact 2 examples,1225,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,630,CP02-v0.3,Retrieval exact 0 examples,483,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,630,CP02-v0.3,Retrieval exact 2 examples,1156,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,640,CP02-v0.3,Retrieval exact 0 examples,412,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,640,CP02-v0.3,Retrieval exact 2 examples,1241,2000,02 Benchmarks/CP02-v0.3/results.csv
+2026-12-13,2407,CP02-v0.4,V6-30 filtered functional intent,7149,7800,02 Benchmarks/CP02-v0.4/filtered.csv
+2026-12-13,deterministic,CP03-v1.0,Original rows retained,104113,107497,14 Training data/CP03-v1.0/audit.json
+2026-12-13,deterministic,CP03-v1.1,Vosk Hindi word edits,205,339,14 Training data/CP03-v1.1/speech/scores.csv
+
+2026-12-14,32013,CP03-v1.2,Social rows in rebuilt candidate,10602,116430,14 Training data/CP03-v1.2/report.json
+
+2026-12-14,local,CP04-v0.1,Android XML passing tests,66,66,15 Diagnostics/CP04-v0.1/RESULTS.md
+
+2026-12-14,Lava,CP04-v0.2,raw intent,325,400,15 Diagnostics/CP04-v0.2/RESULTS.md
+2026-12-14,PC,CP04-v0.2,Vosk edits,205,339,15 Diagnostics/CP04-v0.2/paired.csv
+2026-12-14,PC,CP04-v0.2,Whisper edits,345,339,15 Diagnostics/CP04-v0.2/paired.csv
+
+2026-12-14,Lava,CP04-v0.3,raw intent,325,400,15 Diagnostics/CP04-v0.3/RESULTS.md
+2026-12-14,PC,CP04-v0.3,Vosk large edits,185,339,15 Diagnostics/CP04-v0.3/scores.csv
+2026-12-14,PC,CP04-v0.3,Whisper Hindi base greedy edits,458,339,15 Diagnostics/CP04-v0.3/scores.csv
+
+2026-12-14,PC,CP04-v0.3,Vaani edits,127,339,15 Diagnostics/CP04-v0.3/scores.csv
+
+2026-12-14,documentation,H006,delivery policy only,no run,no run,01 Requirements/Automatic-model-delivery.md
+2026-12-14,V5,H007,CP043c weekday owner,0,1,H007/04/v04
+2026-12-14,V5,H007,CP044 app JVM,30,30,H007/04/v04
+2026-12-14,V5,H007,Vaani staged digest Lava,1,1,H007/04/v04
+2026-12-14,V5,H007,CP044 synthetic replay,4,4,H007/04/v04
+2026-12-14,V5,H007,CP05 repeat occurrences,7088,116430,H007/05
+2026-12-14,V5,H008,CP045b owner reported hybrid,3,3,H008/04/v05
+2026-12-14,V5,H008,CP045b synthetic Vosk,2,4,H008/04/v05
+2026-12-14,V5,H008,CP045b synthetic Vaani,3,4,H008/04/v05
+2026-12-14,V5,H008,CP045c synthetic selective,3,4,H008/04/v05
+2026-12-14,V5,H008,CP045c JVM,35,35,H008/04/v05
+2026-12-14,V5,H008,Candidate literal gaps,16,17,H008/05/v02
