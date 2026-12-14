@@ -1,0 +1,17 @@
+group,utterance,expected
+dialogue,माँ को मिलाओ नहीं रहने दो,cancel pending call
+dialogue,माँ को मिलाओ नहीं पापा को,replace target and confirm
+instruction,बत्ती जला दे,request light on
+instruction,बत्ती मत जला,do not turn on
+qa,बीस दिसंबर दो हज़ार छब्बीस को कौन सा दिन है,Sunday 2026-12-20
+qa,चौदह दिसंबर दो हज़ार छब्बीस को कौन सा दिन है,Monday 2026-12-14
+command,मेरी आवाज़ आ रही है क्या,mic question no volume action
+command,फोन की अवाज बढ़ा दो,volume up
+regional,तनिक आवाज कम कर दा,volume down
+regional,तनिक आवाज कम मत करिहा,no volume change
+mixed,अलार्म six AM पे लगा,set six AM
+mixed,अलार्म six PM पे लगा,set six PM
+names,सीमा को नहीं रीमा को लगाओ,confirm Reema only
+names,रीमा को नहीं सीमा को लगाओ,confirm Seema only
+roman,kal subah saat baje jaga dena,wake tomorrow seven AM
+roman,kal subah saat baje mat jagana,no new alarm or silent deletion

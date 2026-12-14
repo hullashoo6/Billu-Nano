@@ -1,0 +1,11 @@
+## CP06 v0.1 | external language resources | 14 December 2026
+
+Nine of eleven Hugging Face card requests yielded immutable revisions and SHA256 digests. See register.csv for source URLs, purpose, decision and next check. sources.json preserves retrieval failures and metadata. HTTP 401 for IndicVoices and the proposed google/hinglish_top path leaves access or existence unresolved. No credentials used. No external rows, model weights or recordings imported. All sources held for training and redistribution.
+
+Term keys are preliminary screening only. BY permits commercial reuse and sharing under attribution conditions. Retain authors, source, license URL, notices and modification history. Apache permits commercial reuse and redistribution subject to license copy, changed-file notices, relevant attribution and NOTICE retention. Zero generally allows commercial reuse and redistribution without mandatory credit under the dedication. Preserve provenance anyway. Unknown means no reliance. Check underlying works, privacy, speaker permissions and exact file terms independently. See https://creativecommons.org/licenses/by/4.0/ and https://creativecommons.org/publicdomain/zero/1.0/ and https://www.apache.org/licenses/LICENSE-2.0 .
+
+pairs.csv contains 16 project-authored evaluation prompts in eight contrast groups. Use privately as development diagnostics only. Some deliberately revisit known defects. Keep out of training and independent acceptance scores. Regional spellings require speaker review. Names are fictional. Run with simulated contacts and no device effects. No speech or model accuracy measured. 16/16 structural checks passed. Neither model candidate benchmarked.
+
+Reproduce with Python 3.12. Run python check.py in this folder. Run python collect6.py in a clean copy to write a fresh CP06-v01/sources.json from current upstream heads. Compare revisions before reusing any decision. SHA256 covers raw card bytes only. Preserve the frozen register.
+
+Next review the upstream MASSIVE hi-IN training license and attribution chain first, then inspect alarm and cancellation examples in isolation. Obtain independent regional and pronunciation coverage and check prompt overlap before evaluating models. Keep CP05 frozen approval separate.
