@@ -1,0 +1,39 @@
+{
+  "added": {
+    "social.chat": 4217,
+    "social.end": 1250,
+    "social.feelings": 1040,
+    "social.forget": 208,
+    "social.name": 416,
+    "social.play": 980,
+    "social.praise": 641,
+    "social.riddle": 624,
+    "social.story": 624
+  },
+  "digest": "50057666f8925da7fbb04ab968c16406331e016e22259d25e6bf0d0b05099dda",
+  "distinct_normalized_user": 5431,
+  "distinct_route_sequences": 120,
+  "distinct_spoken_replies": 1272,
+  "new_social": 10000,
+  "scripts": {
+    "devanagari": 5000,
+    "roman": 5000
+  },
+  "session_families": {
+    "food": 210,
+    "joy": 208,
+    "listen": 208,
+    "nickname": 208,
+    "riddle": 208,
+    "story": 208
+  },
+  "sessions": 1250,
+  "silent_endings": 161,
+  "social_total": 10602,
+  "total": 116430,
+  "transitions": {
+    "alarm.set": 492,
+    "character.dance": 496,
+    "flashlight.on": 254
+  }
+}
