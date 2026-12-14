@@ -1,0 +1,10 @@
+{
+  "multi_plan_strings": 388,
+  "multi_plan_rows": 979,
+  "age_bucket_conflicts": 0,
+  "numeric_template_overlap_rows": 0,
+  "V5_rows": 107497,
+  "V5_unique": 106076,
+  "V5_exposed_rows": 0,
+  "V5_retained_candidate_strings": 102726
+}

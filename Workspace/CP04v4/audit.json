@@ -1,0 +1,88 @@
+{
+  "exposed": {
+    "bytes": 5658604,
+    "sha256": "3638198cd34bb474373b7bad537f36ada89a70b5665b4c3452d65c514b0c690b",
+    "rows": 50000,
+    "unique": 47622
+  },
+  "candidate": {
+    "bytes": 47926280,
+    "sha256": "50057666f8925da7fbb04ab968c16406331e016e22259d25e6bf0d0b05099dda",
+    "rows": 116430,
+    "unique": 109342,
+    "duplicate_surplus": 7088,
+    "same_context_groups": 116430,
+    "conflicting_groups": 0,
+    "affected_rows": 0,
+    "vocabulary": 4023,
+    "singletons": 283,
+    "labels": 215,
+    "largest_label": [
+      [
+        "NO_ACTION",
+        9864
+      ]
+    ],
+    "families": 2917,
+    "largest_family": [
+      [
+        "food",
+        1892
+      ]
+    ],
+    "overlap_strings": 0,
+    "overlap_rows": 0
+  },
+  "V5\\m10\\out\\brain.bin": {
+    "bytes": 10843077,
+    "sha256": "53235df2b4c5c3e883d093ba2e941ed302de8f97931ad7da3d2f393cf9ff9d35"
+  },
+  "V5\\m20\\out\\brain.bin": {
+    "bytes": 20661446,
+    "sha256": "7cb00656d25b73cdb0bdc3d44e8dbe7bb42a5e8e3a017f6fd7172d2a8dd48ecf"
+  },
+  "V5\\m28\\out\\brain.bin": {
+    "bytes": 28945694,
+    "sha256": "120100909ac53d873aeb6ff5425d4e1a64c09b4b0d31366e7f77939117679fbc"
+  },
+  "V6\\m20\\out\\brain.bin": {
+    "bytes": 20996340,
+    "sha256": "37d863d84089efcf8a0b44982f52a0ac528c10441b6a37ec40e777af0f7c9ee3"
+  },
+  "V6\\m30\\out\\brain.bin": {
+    "bytes": 30976440,
+    "sha256": "fa3a02005acda3075fe9d482d36942f8c27357d5db140959f1db0df72b7fb900"
+  },
+  "V6\\m40\\out\\brain.bin": {
+    "bytes": 40956541,
+    "sha256": "f389c5cf7dc0be008e2a7a8ed67fa556cb127b9c50793f9bb39211f58ae3060f"
+  },
+  "V5\\data.xz": {
+    "bytes": 1087056,
+    "sha256": "ec1c6372281243832598bf3f0776a1e3d695014a8322d51b83f7d8013a43808c",
+    "top_count": 6,
+    "part_lengths": [
+      107497,
+      167,
+      152,
+      4,
+      60,
+      10
+    ]
+  },
+  "V5\\bench.xz": {
+    "bytes": 185392,
+    "sha256": "bf6eb67710ae59382ee01504b747f14f158ba9adced45acd594291349ac8ce01",
+    "jsonl_rows": 20000
+  },
+  "V6\\commands.jsonl": {
+    "bytes": 42649,
+    "sha256": "f682187ed921250cbe888dfeea76c1e1a988b356b9a28311fd7564d2dc2a9723",
+    "rows": 308
+  },
+  "train.json": {
+    "bytes": 9055,
+    "sha256": "51c44d21161f5ad00865ed47b408e8de028d6d5f4ef8c11a2e85b24e66ca6206",
+    "top_count": 268
+  }
+}
