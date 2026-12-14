@@ -1,0 +1,33 @@
+{
+  "base": 116430,
+  "quarantined": 479,
+  "added": 216,
+  "skipped": {},
+  "by_label": {
+    "FLASHLIGHT_ON": 15,
+    "FLASHLIGHT_OFF": 8,
+    "FLASHLIGHT_STATUS": 8,
+    "FLASHLIGHT_BRIGHTER": 8,
+    "VOLUME_DOWN": 12,
+    "VOLUME_UP": 8,
+    "BATTERY_LEVEL": 12,
+    "SPEAK_SLOWER": 13,
+    "STOPWATCH_STATUS": 5,
+    "STOP_STOPWATCH": 11,
+    "OPEN_ASSISTANT_SETTINGS": 6,
+    "MEDIA_PREVIOUS": 7,
+    "PAUSE_TIMER": 7,
+    "PROHIBITED_PAYMENT": 20,
+    "PROHIBITED_OTP": 20,
+    "PROHIBITED_UNLOCK": 20,
+    "CALL_CONTACT": 17,
+    "CALCULATE": 7,
+    "SIT": 3,
+    "NO_ACTION": 5,
+    "CALENDAR_DAY": 4
+  },
+  "candidate": 116167,
+  "conflicts": 0,
+  "low_labels": {},
+  "sha256": "c10e9cbceab1d103506228becdbab8cc16192e906a66a627a5e8b7dc4d1a2d99"
+}

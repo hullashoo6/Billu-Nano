@@ -1,0 +1,17 @@
+supported=true
+0	0	false	9418	held_CURRENT_DAY
+0	0	true	7654	held_CURRENT_DAY
+0	1	true	6215	held_CURRENT_DAY
+0	1	false	8187	held_CURRENT_DAY
+1	0	true	2994	BATTERY_LEVEL COMPLETED_AND_VERIFIED बैटरी 30 प्रतिशत है और फोन चार्ज हो रहा है।
+1	0	false	4339	BATTERY_LEVEL COMPLETED_AND_VERIFIED बैटरी 30 प्रतिशत है और फोन चार्ज हो रहा है।
+1	1	false	4389	BATTERY_LEVEL COMPLETED_AND_VERIFIED बैटरी 30 प्रतिशत है और फोन चार्ज हो रहा है।
+1	1	true	3057	BATTERY_LEVEL COMPLETED_AND_VERIFIED बैटरी 30 प्रतिशत है और फोन चार्ज हो रहा है।
+2	0	false	7311	CALENDAR_DAY COMPLETED_AND_VERIFIED 20 दिसंबर 2026, रविवार
+2	0	true	5790	CALENDAR_DAY COMPLETED_AND_VERIFIED 20 दिसंबर 2026, रविवार
+2	1	true	6687	CALENDAR_DAY COMPLETED_AND_VERIFIED 20 दिसंबर 2026, रविवार
+2	1	false	7751	CALENDAR_DAY COMPLETED_AND_VERIFIED 20 दिसंबर 2026, रविवार
+3	0	true	3787	CALCULATE COMPLETED_AND_VERIFIED 7 और 5 का जोड़ 12 है।
+3	0	false	5207	CALCULATE COMPLETED_AND_VERIFIED 7 और 5 का जोड़ 12 है।
+3	1	false	5181	CALCULATE COMPLETED_AND_VERIFIED 7 और 5 का जोड़ 12 है।
+3	1	true	3789	CALCULATE COMPLETED_AND_VERIFIED 7 और 5 का जोड़ 12 है।

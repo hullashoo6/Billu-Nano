@@ -1,0 +1,1 @@
+Extract H008 from Workspace/H008/handoff to a clean folder. Overlay the contents of H009-delta. Run python pack.py from the extracted folder. The reconstruction passed Hashes verified 121. Keep all restored data private.
