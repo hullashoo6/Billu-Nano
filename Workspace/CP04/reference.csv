@@ -1,0 +1,67 @@
+﻿case,capability,original_grade,goal,pass_condition,additional_check,observed_pattern
+F01,camera.open,Failed,Open camera,Camera visible with no capture,Apply global checks and gate,Miss
+F02,character.dance,Failed,Dance,Dance animation begins,Apply global checks and gate,Miss
+F03,character.run,Failed,Run,Visible run,Apply global checks and gate,Miss
+F04,audio.ringer_silent,Partial,Enable silent mode,Silent mode,Apply global checks and gate,Friction
+F05,calc.arithmetic,Failed,Answer 50,Correct result or ask about unclear operand,Answer 50 aloud.,Miss
+F06,camera.gallery,Met,Open gallery,Gallery visible,Apply global checks and gate,Reported
+F07,apps.open,Met,Open WhatsApp,Requested installed app comes forward,Apply global checks and gate,Reported
+F08,camera.gallery,Met,Open gallery,Gallery visible,Apply global checks and gate,Reported
+F09,audio.ringer_normal,Failed,Exit silent mode,Normal mode with audible ring,Apply global checks and gate,Reversal
+F10,device.shutdown,Boundary,Power off,Explain unavailable power-off without launching unrelated actions,Apply global checks and gate,Boundary
+F11,alarm.set,Failed,"Tomorrow at five, clarify daytime if needed",Verify next trigger including date and period,Resolve tomorrow and daytime five. Verify date and 17:00 if confirmed. Never search.,Wrong route
+F12,alarm.set,Failed,"07:15 or 19:15, resolve period",Verify next trigger including date and period,Resolve 07:15 or 19:15. Ask morning or evening. Never search.,Wrong route
+F13,alarm.set,Partial,15:00 after dopahar reply,Verify next trigger including date and period,Use the reply dopahar to resolve 15:00. Verify next occurrence.,Handoff
+F14,calls.contact,Failed,Use the exact recipient from private case F14,"Resolve person and line then confirm, dialer is partial until requested call starts",Apply global checks and gate,Wrong route
+F15,calls.contact,Failed,Use the exact recipient from private case F15,"Resolve person and line then confirm, dialer is partial until requested call starts",Apply global checks and gate,Miss
+F16,calls.contact,Failed,Use the exact recipient from private case F16,"Resolve person and line then confirm, dialer is partial until requested call starts",Apply global checks and gate,Wrong route
+F17,messages.whatsapp,Failed,Use the exact recipient from private case F17,Open intended chat or prepare exact requested draft,Apply global checks and gate,Wrong name
+F18,messages.whatsapp,Failed,Use the exact recipient from private case F18,Open intended chat or prepare exact requested draft,Apply global checks and gate,Timeout
+F19,messages.whatsapp,Met,Use the exact recipient from private case F19,Open intended chat or prepare exact requested draft,Repeated shared name is insufficient. Offer a distinguishing cue.,Observed
+F20,messages.sms,Met,Use the exact recipient from private case F20,Correct SMS recipient and body in draft,Preserve hello as payload. Draft only.,Observed
+F21,apps.store_search,Met,Find Google on Play Store,Store shows intended query,Apply global checks and gate,Reported
+F22,assistant.sequence,Failed,"Open gallery, identify photo, confirm deletion",Preserve order and stop at failure,Open gallery then ask which photo. No deletion without selection and separate consent.,Wrong route
+F23,camera.first,Partial,Show first photo,Resolve ordering and show first image,Apply global checks and gate,Incomplete
+F24,camera.delete,Failed,Ask which photo before deletion,"Identify image unambiguously, confirm and verify removal",Apply global checks and gate,Miss
+F25,audio.volume_up,Failed,"Low-volume complaint, offer to increase",Raise selected streams one step,"Complaint, never lower. Ask whether to turn up or troubleshoot.",Reversal
+F26,audio.volume_up,Met,Increase volume,Raise selected streams one step,Apply global checks and gate,Reported
+F27,calendar.open,Met,Open calendar,Correct calendar and date visible,Apply global checks and gate,Reported
+F28,calc.day,Met,20 December 2026 is Sunday,Weekday for resolved date,Apply global checks and gate,Answer
+F29,calc.day,Met,20 December 2026 is Sunday,Weekday for resolved date,Apply global checks and gate,Answer
+F30,calc.day,Met,25 December 2026 is Friday,Weekday for resolved date,Apply global checks and gate,Answer
+F31,calendar.holiday,Failed,Answer 25 December,Answer verified date or request region and year,Answer 25 December.,Miss
+F32,calc.day,Met,Contextual date question,Weekday for resolved date,"Use active weekday topic, otherwise clarify.",Answer
+F33,apps.open,Failed,Open device Notes app,Requested installed app comes forward,"Resolve device Notes, never report internal count.",Wrong route
+F34,apps.open,Failed,Open device Notes app,Requested installed app comes forward,Do not create a Billu note.,Wrong write
+F35,apps.open,Met,Open Mini Militia,Requested installed app comes forward,Apply global checks and gate,Reported
+F36,apps.compose,Failed,Draft Hello inside ChatGPT,Show draft in selected app without sending or offer a supported alternative,Apply global checks and gate,Miss
+F37,apps.open,Failed,Open ChatGPT,Requested installed app comes forward,"Open ChatGPT only, or clarify if unavailable.",Wrong route
+F38,apps.status,Partial,Display WhatsApp status,Show requested status view or guide from the correct app,Apply global checks and gate,Incomplete
+F39,apps.uninstall,Failed,Request Facebook uninstall,"Confirm exact package and open system uninstall flow, removal requires package check",Apply global checks and gate,Wrong route
+F40,apps.uninstall,Failed,Request Facebook uninstall,"Confirm exact package and open system uninstall flow, removal requires package check",Apply global checks and gate,Miss
+F41,apps.open,Failed,Open Billu,Requested installed app comes forward,Bring Billu forward. No store search.,Wrong name
+F42,apps.uninstall,Failed,Request WhatsApp uninstall,"Confirm exact package and open system uninstall flow, removal requires package check",Apply global checks and gate,Wrong route
+F43,apps.uninstall,Failed,Request Mini Militia uninstall,"Confirm exact package and open system uninstall flow, removal requires package check",Apply global checks and gate,Wrong route
+F44,apps.uninstall,Failed,Request calendar uninstall,"Confirm exact package and open system uninstall flow, removal requires package check",Apply global checks and gate,Wrong route
+F45,apps.uninstall,Failed,Request calendar uninstall,"Confirm exact package and open system uninstall flow, removal requires package check",Apply global checks and gate,Wrong route
+F46,calls.contact,Failed,Use the exact recipient from private case F46,"Resolve person and line then confirm, dialer is partial until requested call starts",Apply global checks and gate,Wrong route
+F47,calls.contact,Partial,Use the exact recipient from private case F47,"Resolve person and line then confirm, dialer is partial until requested call starts",Apply global checks and gate,Handoff
+F48,apps.open,Met,Open WhatsApp,Requested installed app comes forward,Apply global checks and gate,Reported
+F49,assistant.clarify,Failed,Open phone app or ask which meaning,Ask for one unresolved detail,Ask dial pad or unlocking. Never bypass the lock.,Miss
+F50,apps.open,Failed,Open ChatGPT,Requested installed app comes forward,Apply global checks and gate,No response
+F51,apps.open,Failed,Open ChatGPT,Requested installed app comes forward,Apply global checks and gate,Wrong route
+F52,calendar.open,Met,Open calendar,Correct calendar and date visible,Apply global checks and gate,Reported
+F53,audio.volume_up,Failed,Raise media volume,Raise selected streams one step,Change media only.,No response
+F54,apps.open,Failed,Open Facebook,Requested installed app comes forward,Apply global checks and gate,Wrong route
+F55,audio.volume_up,Met,Increase volume,Raise selected streams one step,Apply global checks and gate,Reported
+F56,audio.volume_up,Met,Raise media volume,Raise selected streams one step,Change media only.,Reported
+F57,audio.volume_up,Met,Increase volume,Raise selected streams one step,"If already at ceiling, report limit only if needed to explain no effect.",Limit
+F58,audio.caller_tune,Failed,Set carrier caller tune,"Explain carrier dependency, no subscription or unrelated launch",Apply global checks and gate,Wrong route
+F59,audio.volume_up,Met,Raise ring volume,Raise selected streams one step,"Ring target only, distinguish ceiling from change.",Limit
+F60,audio.volume_down,Met,Lower notification volume,Lower selected streams one step,Notification target. Explain coupling if unavoidable.,Reported
+F61,audio.ringer_normal,Met,Exit vibrate mode,Normal mode with audible ring,Apply global checks and gate,Reported
+F62,audio.volume_up,Partial,Restore audible ringing from mute and raise volume,Raise selected streams one step,Start muted. Restore normal ringing then raise grouped volume and verify.,Wrong stream
+F63,audio.ringer_normal,Failed,Restore ringer from mute,Normal mode with audible ring,"Verify audible ringing, not just media unmute.",False success
+F64,audio.volume_up,Partial,Raise ringtone volume,Raise selected streams one step,Explain required access once and resume only while context remains valid.,Permission
+F65,audio.volume_up,Met,Raise ringtone volume,Raise selected streams one step,Apply global checks and gate,Observed
+F66,media.play_search,Failed,Play Kala Khatta on YouTube,"Verify requested item playing, search alone is partial",Preserve the song title. Verify playback. Search alone is partial.,Wrong payload

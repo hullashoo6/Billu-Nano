@@ -1,0 +1,43 @@
+[
+  {
+    "attempt": "1",
+    "classification": "WRONG_DISPATCH",
+    "elapsed_to_last_ms": 530,
+    "stages": [
+      "start",
+      "wake",
+      "asr",
+      "input",
+      "model",
+      "native",
+      "dispatch",
+      "outcome"
+    ]
+  },
+  {
+    "attempt": "2",
+    "classification": "SPEECH_ERROR",
+    "elapsed_to_last_ms": 502,
+    "stages": [
+      "start",
+      "asr_error"
+    ]
+  },
+  {
+    "attempt": "3",
+    "classification": "OBSERVED_MATCH",
+    "elapsed_to_last_ms": 240,
+    "stages": [
+      "start",
+      "dispatch",
+      "outcome",
+      "history"
+    ]
+  },
+  {
+    "attempt": "4",
+    "classification": "WAKE_MISSED",
+    "elapsed_to_last_ms": null,
+    "stages": []
+  }
+]

@@ -1,0 +1,688 @@
+--- a/app/src/main/java/app/sahayak/data/AssistantDatabase.kt
++++ b/app/src/main/java/app/sahayak/data/AssistantDatabase.kt
+@@ -123,16 +123,19 @@
+ 
+ /** Stores only which capability ran and its outcome — never what was said or to whom. */
+ class HistoryRepository(private val db: AssistantDatabase) {
+-    fun add(intentId: String, status: String, at: Long) {
++    private val version = kotlinx.coroutines.flow.MutableStateFlow(0L)
++    val revision: kotlinx.coroutines.flow.StateFlow<Long> = version
++    @Synchronized fun add(intentId: String, status: String, at: Long) {
+         val w = db.writableDatabase
+-        w.insert("history", null, ContentValues().apply { put("intent_id", intentId); put("status", status); put("at", at) })
++        w.insertOrThrow("history", null, ContentValues().apply { put("intent_id", intentId); put("status", status); put("at", at) })
+         w.execSQL("DELETE FROM history WHERE id NOT IN (SELECT id FROM history ORDER BY id DESC LIMIT 100)")
++        version.value++
+     }
+     fun recent(): List<Triple<String, String, Long>> = db.readableDatabase.rawQuery(
+         "SELECT intent_id, status, at FROM history ORDER BY id DESC LIMIT 100", null).use { c ->
+         buildList { while (c.moveToNext()) add(Triple(c.getString(0), c.getString(1), c.getLong(2))) }
+     }
+-    fun clear() = db.writableDatabase.delete("history", null, null)
++    @Synchronized fun clear() = db.writableDatabase.delete("history", null, null).also { version.value++ }
+ }
+ 
+ const val MAX_TEXT = 2000
+--- a/app/src/main/java/app/sahayak/speech/WakeWordService.kt
++++ b/app/src/main/java/app/sahayak/speech/WakeWordService.kt
+@@ -221,10 +221,14 @@
+                     lastWake = now
+                     rec.reset()
+                     val u = WakeUtterance()
++                    app.sahayak.ui.Diagnostics.wake(u)
+                     ring.forEach { u.write(it) }; ring.clear()
+                     request = u; capturingRequest = true; reqStart = now; lastVoice = 0L
+                     main.post {
+-                        if (my == generation && screenUsable() && !inCall() && !paused) onWake(u) else u.cancel()
++                        if (my == generation && screenUsable() && !inCall() && !paused) onWake(u) else {
++                            app.sahayak.ui.Diagnostics.rejected(u)
++                            u.cancel()
++                        }
+                     }
+                 } else {
+                     if (r.cancelled) break
+--- a/app/src/main/java/app/sahayak/ui/AssistantViewModel.kt
++++ b/app/src/main/java/app/sahayak/ui/AssistantViewModel.kt
+@@ -92,10 +92,16 @@
+     private suspend fun routeV5(input: String): String? {
+         val text = engine.stripWakeWord(input).trim()
+         if (engine.hasPending || _state.value.mimic || text.isBlank()) return input
+-        val answer = withContext(Dispatchers.Default) { nano.await()?.predict(text) } ?: return null
++        step("inference")
++        val answer = withContext(Dispatchers.Default) { nano.await()?.predict(text) } ?: run { step("model_error","unavailable");return null }
+         val key = answer.substringBefore("/")
+         val mode = answer.substringAfter("/")
+         val native = engine.recognize(text)
++        if(trace!=0L) {
++            val gap=nano.await()?.intentMargin()
++            step("model","$key,$mode,gap=$gap")
++            step("native","${native.intent.name},known=${native.recognized},negated=${native.negated}")
++        }
+         if (native.negated || native.intent == IntentType.STOP_CANCEL) {
+             handle(engine.processStep(input))
+             return null
+@@ -150,6 +156,19 @@
+ 
+     /** Engine and executor are driven by one coroutine at a time: one active pipeline (spec §26). */
+     private val pipeline = Mutex()
++    private var trace = 0L
++    private var permissionTrace = 0L
++    private var pickerTrace = 0L
++    private fun snapshot(point:String) {
++        if(trace==0L) return
++        runCatching {
++            val audio=getApplication<Application>().getSystemService(android.media.AudioManager::class.java)
++            val levels=listOf(3,2,5,1,4).joinToString(","){ audio.getStreamVolume(it).toString() }
++            step("state",point+",torch="+c.device.torchOn+",ringer="+audio.ringerMode+",levels="+levels)
++        }.onFailure { step("state",point+",unavailable") }
++    }
++    private var capture = 0L
++    private fun step(stage:String, value:String="") = Diagnostics.record(trace,stage,value)
+     private var pendingPermissionCommand: Command? = null
+     private var pendingPermissionFallback: Outcome? = null
+     private var pendingPicker: Pair<Command, PickKind>? = null
+@@ -221,8 +240,9 @@
+         if (!hasMicPermission) { requests.value = UiRequest.MicPermission; return }
+         audioStartedMs = android.os.SystemClock.elapsedRealtime()
+         WakeWordService.hold() // the wake-word listener gives up the microphone first
++        capture=Diagnostics.begin(if(voiceOnlyPopup) "popup" else "mic")
+         val ok = c.speechIn.start(false) { ev -> onSpeechEvent(ev) }
+-        if (!ok) WakeWordService.resume()
++        if (!ok) { Diagnostics.record(capture,"asr_error","start"); WakeWordService.resume() }
+         if (ok) {
+             BilluAudioEffects.playWakeEarcon(getApplication())
+             BilluAudioEffects.pulsePurrHaptic(getApplication(), strong = false)
+@@ -242,6 +262,8 @@
+         c.speechOut.stop()
+         hintJob?.cancel()
+         _state.update { it.copy(phase = Phase.LISTENING, partial = "", pointAt = null) }
++        capture=Diagnostics.consume(u)
++        Diagnostics.record(capture,"wake","accepted")
+         audioStartedMs = u.createdAt
+         retriedOnce = false
+         c.speechIn.startFrom(u, false) { ev -> onSpeechEvent(ev) }
+@@ -282,8 +304,11 @@
+             is SpeechEvent.Level -> _state.update { it.copy(micLevel = ((ev.rms + 2f) / 12f).coerceIn(0f, 1f)) }
+             is SpeechEvent.Final -> { _state.update { it.copy(partial = "", micLevel = 0f) }; WakeWordService.resume()
+                 if (!canUseVoice()) { interruptVoice(); return }
+-                submit(engine.bestHearing(ev.alternatives), fromVoice = true) }
++                val chosen=engine.bestHearing(ev.alternatives)
++                Diagnostics.record(capture,"asr","count=${ev.alternatives.size},choice=${ev.alternatives.indexOf(chosen)}",ev.alternatives)
++                submit(chosen, fromVoice = true) }
+             is SpeechEvent.Error -> {
++                Diagnostics.record(capture,"asr_error",ev.code.name)
+                 val miss = ev.code == app.sahayak.engine.result.ErrorCode.SPEECH_NOT_UNDERSTOOD ||
+                     ev.code == app.sahayak.engine.result.ErrorCode.SPEECH_RECOGNITION_TIMEOUT
+                 val misses = if (miss) _state.value.consecutiveMisses + 1 else _state.value.consecutiveMisses
+@@ -315,6 +340,9 @@
+     // ------------------------------------------------------------------ text pipeline
+     fun submit(text: String, fromVoice: Boolean = false) {
+         cancelVoiceRetry()
++        val attempt=if(fromVoice && capture!=0L) capture else Diagnostics.begin(if(fromVoice) "voice" else "typed")
++        if(fromVoice) capture=0L
++        Diagnostics.record(attempt,"input","pending=${engine.hasPending},popup=$voiceOnlyPopup",listOf(text))
+         val raw = text.trim()
+         if (raw.isEmpty()) return
+         val t = resolveRelativeFollowUp(raw)
+@@ -331,8 +359,10 @@
+         }
+         viewModelScope.launch {
+             pipeline.withLock {
++                trace=attempt
+                 val before = _state.value.transcript
+                 val routed = routeV5(t)
++                step("route",if(routed==null) "handled_or_held" else if(routed==t) "original" else "rewrite")
+                 if (routed == null) {
+                     if (_state.value.transcript === before) {
+                         addUserTurn(raw)
+@@ -340,7 +370,7 @@
+                     }
+                     return@withLock
+                 }
+-                if (handleCatTalk(routed)) return@withLock
++                if (handleCatTalk(routed)) { step("character","handled");return@withLock }
+                 _state.update { it.copy(phase = Phase.PROCESSING, transcript = (it.transcript + Turn(true, raw)).takeLast(40)) }
+                 handle(engine.processStep(routed))
+             }
+@@ -389,9 +419,10 @@
+     fun confirm(yes: Boolean) = submit(if (yes) "हाँ" else "नहीं")
+ 
+     private suspend fun handle(r: EngineResult) {
+-        if (r.duplicate) { _state.update { it.copy(phase = if (it.awaiting == null) Phase.IDLE else Phase.AWAITING_USER) }; return }
++        if (r.duplicate) { step("duplicate"); _state.update { it.copy(phase = if (it.awaiting == null) Phase.IDLE else Phase.AWAITING_USER) }; return }
+         _state.update { it.copy(awaiting = null, options = emptyList()) }
+         for (a in r.actions) {
++            if(a is Action.Say) step("dialogue",a.kind.name)
+             when (a) {
+                 is Action.Say -> if (a.kind == SayKind.NOT_UNDERSTOOD) {
+                     val heard = _state.value.transcript.lastOrNull { it.fromUser }?.text.orEmpty()
+@@ -431,6 +462,9 @@
+ 
+     /** @return false when the flow must wait for the user (choice, permission, picker, confirmation). */
+     private suspend fun execute(cmd: Command): Boolean {
++        if(trace!=0L) with(cmd.entities) {
++            this@AssistantViewModel.step("plan",cmd.intent.name+",confirmed="+cmd.confirmed+",person="+(contactQuery!=null)+",app="+(appQuery!=null)+",time="+(time!=null)+",body="+(text!=null)+",stream="+stream?.name+",step="+step?.name)
++        }
+         if (!cmd.confirmed && cmd.intent in setOf(IntentType.CALL_CONTACT, IntentType.CALL_NUMBER,
+                 IntentType.SEND_SMS, IntentType.SEND_WHATSAPP, IntentType.SEND_EMAIL)) {
+             handleAwait(engine.awaitConfirmation(cmd, "आपने कहा " + cmd.utterance + "। आगे बढ़ूँ? हाँ या नहीं?"))
+@@ -439,7 +473,10 @@
+         if (!executedIds.add(cmd.id)) return true // never execute the same command twice
+         if (executedIds.size > 200) executedIds.remove(executedIds.first())
+         _state.update { it.copy(phase = Phase.EXECUTING) }
++        snapshot("before")
++        step("dispatch",cmd.intent.name)
+         val outcome = c.executor.execute(cmd, settings.value.copy(directCalling = false))
++        step("executor",outcome.javaClass.simpleName)
+         return applyOutcome(cmd, outcome)
+     }
+ 
+@@ -465,6 +502,7 @@
+             }
+             is Outcome.NeedPermission -> {
+                 executedIds.remove(cmd.id)
++                permissionTrace=trace
+                 pendingPermissionCommand = outcome.command; pendingPermissionFallback = outcome.fallback
+                 say(outcome.rationale + " " + GUIDE_PERMISSION_DIALOG, ExecutionStatus.AWAITING_PERMISSION)
+                 requests.value = UiRequest.Permission(outcome.permission); return false
+@@ -476,6 +514,7 @@
+                 report(cmd, ExecutionResult(ExecutionStatus.AWAITING_PERMISSION, guide)); return true
+             }
+             is Outcome.NeedPicker -> {
++                pickerTrace=trace
+                 pendingPicker = outcome.command to outcome.kind
+                 say(outcome.announce, ExecutionStatus.USER_ACTION_REQUIRED)
+                 requests.value = UiRequest.Picker(outcome.kind); return false
+@@ -492,6 +531,7 @@
+     }
+ 
+     private suspend fun handleAwait(r: EngineResult) {
++        step("dialogue","CONFIRM")
+         r.actions.filterIsInstance<Action.Say>().forEach { say(it.text, ExecutionStatus.AWAITING_USER_CONFIRMATION) }
+         _state.update { it.copy(awaiting = r.awaiting, options = r.options, phase = Phase.AWAITING_USER) }
+         if (voiceOnlyPopup || (heardByVoice && settings.value.speakResponses)) listenAgainAfterSpeaking() else scheduleTapHint()
+@@ -509,17 +549,33 @@
+             android.util.Log.i("BilluVoiceQA", "outcome=${r.status.name} elapsedMs=$elapsed")
+         }
+         engine.onExecuted(cmd, r.status.isSuccess)
+-        if (settings.value.keepHistory && cmd.intent != IntentType.STOP_CANCEL) c.history.add(cmd.intent.id, r.status.name, System.currentTimeMillis())
++        snapshot("after")
++        step("outcome",r.status.name)
++        if(cmd.intent!=IntentType.STOP_CANCEL) {
++            try {
++                val stored=withContext(Dispatchers.IO) {
++                    if(c.settings.current().keepHistory) {
++                        c.history.add(cmd.intent.id,r.status.name,System.currentTimeMillis())
++                        true
++                    } else false
++                }
++                step("history",if(stored) "saved" else "off")
++            } catch(e:android.database.SQLException) { step("history","error") }
++              catch(e:java.io.IOException) { step("history","error") }
++        }
+         if (cmd.intent == IntentType.STOP_CANCEL) { _state.update { it.copy(transcript = it.transcript + Turn(false, r.message, r.status)) }; return }
+         say(r.message, r.status)
+     }
+ 
+     fun onPermissionResult(granted: Boolean) {
+         val cmd = pendingPermissionCommand ?: return
++        val savedTrace=permissionTrace
+         val fallback = pendingPermissionFallback
+         pendingPermissionCommand = null; pendingPermissionFallback = null
+         viewModelScope.launch {
+             pipeline.withLock {
++                trace=savedTrace
++                step("permission",if(granted) "allowed" else "denied")
+                 when {
+                     granted -> { if (execute(cmd)) continueQueue() }
+                     fallback != null -> { if (applyOutcome(cmd, fallback)) continueQueue() }
+@@ -537,10 +593,11 @@
+     }
+ 
+     fun onPicked(uri: android.net.Uri?) {
++        val savedTrace=pickerTrace
+         val (cmd, kind) = pendingPicker ?: return
+         pendingPicker = null
+         viewModelScope.launch {
+-            pipeline.withLock { if (applyOutcome(cmd, c.executor.onPicked(cmd, kind, uri))) continueQueue() }
++            pipeline.withLock { trace=savedTrace;step("picker",if(uri==null) "cancelled" else "selected"); if (applyOutcome(cmd, c.executor.onPicked(cmd, kind, uri))) continueQueue() }
+         }
+     }
+ 
+@@ -773,7 +830,7 @@
+ 
+     fun updateSettings(t: (AssistantSettings) -> AssistantSettings) = viewModelScope.launch { c.settings.update(t) }
+     fun clearTranscript() = _state.update { it.copy(transcript = emptyList()) }
+-    fun deleteAllData() = viewModelScope.launch { c.deleteAllData(); clearTranscript(); say("आपका सारा सहेजा हुआ डेटा मिटा दिया है।", ExecutionStatus.COMPLETED_AND_VERIFIED) }
++    fun deleteAllData() = viewModelScope.launch { Diagnostics.log.clear(); c.deleteAllData(); clearTranscript(); say("आपका सारा सहेजा हुआ डेटा मिटा दिया है।", ExecutionStatus.COMPLETED_AND_VERIFIED) }
+     fun container() = c
+ 
+     override fun onCleared() {
+--- a/app/src/main/java/app/sahayak/ui/Home.kt
++++ b/app/src/main/java/app/sahayak/ui/Home.kt
+@@ -308,12 +308,7 @@
+ 
+     if (showHistory) {
+         ModalBottomSheet(onDismissRequest = { showHistory = false }) {
+-            Text("पिछली बातचीत", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 20.dp))
+-            if (st.transcript.isEmpty()) Text("अभी कोई बातचीत नहीं हुई।", modifier = Modifier.padding(20.dp))
+-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+-                reverseLayout = true, contentPadding = PaddingValues(bottom = 24.dp)) {
+-                items(st.transcript.asReversed()) { t -> Bubble(t) }
+-            }
++            SavedPanel(vm, st, settings.keepHistory)
+         }
+     }
+ }
+--- a/app/src/main/java/app/sahayak/ui/NanoV5.java
++++ b/app/src/main/java/app/sahayak/ui/NanoV5.java
+@@ -36,6 +36,7 @@
+    }
+   }
+   int add(float[] x,String s){int id=vocab.optInt(s,0);if(id==0)return 0;float scale=E.scale[id];for(int j=0;j<w;j++)x[j]+=scale*E.map.get(E.at+id*w+j);return 1;}
++  volatile float margin = Float.NaN;
+   String score(String t,Map<String,String> ctx)throws Exception{
+    String[] tokens=Normalizer.normalize(t.toLowerCase(Locale.ROOT),Normalizer.Form.NFKC).replace("़","").replaceAll("[।,?!]"," ").trim().split("\\s+");
+    float[][] u=new float[4][w];int[] cnt=new int[4];
+@@ -58,6 +59,9 @@
+    System.arraycopy(prev,0,z,w,h);float[] out=new float[O.h];O.add(out,z);
+    int k=0,m=labels.length();for(int i=1;i<labels.length();i++)if(out[i]>out[k])k=i;
+    for(int i=labels.length();i<labels.length()+modes.length();i++)if(out[i]>out[m])m=i;
++   float second = -Float.MAX_VALUE;
++   for(int i=0;i<labels.length();i++) if(i!=k) second=Math.max(second,out[i]);
++   margin=out[k]-second;
+    return labels.getString(k)+"/"+modes.getString(m-labels.length());
+   }
+  }
+@@ -71,7 +75,9 @@
+      throw new IOException("V5 self-test");
+    android.util.Log.i("BilluNano","V5 20M ready; 3/3 self-tests passed");
+  }
++ public float intentMargin(){return core.margin;}
+  public String predict(String t)throws Exception {
++   core.margin=Float.NaN;
+    if(t.isEmpty() || t.length()>160)return "UNKNOWN/withhold";
+    return core.score(t,Collections.emptyMap());
+  }
+--- /dev/null
++++ b/app/src/main/java/app/sahayak/ui/Panels.kt
+@@ -0,0 +1,286 @@
++package app.sahayak.ui
++
++import androidx.compose.foundation.layout.*
++import androidx.compose.foundation.lazy.LazyColumn
++import androidx.compose.foundation.lazy.items
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.verticalScroll
++import androidx.compose.material3.*
++import androidx.compose.runtime.*
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.unit.dp
++import androidx.activity.compose.rememberLauncherForActivityResult
++import androidx.activity.result.contract.ActivityResultContracts
++import androidx.compose.ui.window.DialogProperties
++import androidx.compose.ui.window.SecureFlagPolicy
++import app.sahayak.engine.result.ExecutionStatus
++import kotlinx.coroutines.*
++import java.text.DateFormat
++import java.util.Date
++
++@Composable internal fun SavedPanel(vm:AssistantViewModel, state:UiState, enabled:Boolean) {
++    val repo=vm.container().history
++    val changes by repo.revision.collectAsState()
++    var rows by remember { mutableStateOf<List<Triple<String,String,Long>>>(emptyList()) }
++    var failed by remember { mutableStateOf(false) }
++    var confirm by remember { mutableStateOf(false) }
++    val scope=rememberCoroutineScope()
++    LaunchedEffect(changes,enabled) {
++        rows=emptyList()
++        if(enabled) try { rows=withContext(Dispatchers.IO){repo.recent()}; failed=false }
++        catch(e:android.database.SQLException){failed=true}
++    }
++    if(confirm) AlertDialog(onDismissRequest={confirm=false}, title={Text("सहेजे गए सभी काम मिटाएँ?")},
++        confirmButton={TextButton(onClick={confirm=false;scope.launch {
++            try { withContext(Dispatchers.IO){repo.clear()} } catch(e:android.database.SQLException){failed=true}
++        }}) {Text("मिटाएँ")}}, dismissButton={TextButton(onClick={confirm=false}){Text("रहने दें")}})
++    LazyColumn(Modifier.fillMaxWidth().heightIn(max=520.dp).padding(horizontal=16.dp),
++        contentPadding=PaddingValues(bottom=24.dp), verticalArrangement=Arrangement.spacedBy(10.dp)) {
++        item { Row { Text("सहेजे गए काम",Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
++            TextButton(onClick={confirm=true}) {Text("इतिहास मिटाएँ")} } }
++        if(failed) item { Text("इतिहास नहीं खुला या बदलाव नहीं हो पाया।") }
++        if(!enabled) item { Text("इतिहास बंद है। पुराने काम देखने के लिए निजता की सेटिंग में इतिहास चालू करें।") }
++        else if(rows.isEmpty() && !failed) item {Text("अभी कोई काम सहेजा नहीं गया।")}
++        if(enabled) items(rows) { (id,status,at) ->
++            val value=ExecutionStatus.entries.firstOrNull{it.name==status}
++            val outcome=when(status) {
++                "CANCELLED" -> "रद्द हुआ"
++                "PARTIALLY_COMPLETED" -> "कुछ काम हुआ"
++                "AMBIGUOUS_COMMAND" -> "और जानकारी चाहिए"
++                "COMPLETED_UNVERIFIED" -> "पूरी पुष्टि नहीं हुई"
++                else -> statusLabelPublic(value) ?: "नतीजा पता नहीं"
++            }
++            Column { Text(actionTitles[id] ?: "फ़ोन का काम")
++                Text(outcome+" · "+DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(Date(at)),style=MaterialTheme.typography.bodySmall) }
++        }
++        item { Text("अभी की बातचीत",style=MaterialTheme.typography.titleLarge) }
++        items(state.transcript.asReversed()) { Bubble(it) }
++    }
++}
++
++@Composable internal fun TracePanel() {
++    val log=Diagnostics.log
++    val context=LocalContext.current
++    var active by remember { mutableStateOf(log.active()) }
++    var dialog by remember { mutableStateOf(false) }
++    var exact by remember { mutableStateOf(false) }
++    var preview by remember { mutableStateOf(false) }
++    var message by remember { mutableStateOf("") }
++    var snapshot by remember { mutableStateOf("") }
++    val scope=rememberCoroutineScope()
++    val save=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/tab-separated-values")) { uri ->
++        if(uri!=null && log.active() && snapshot.isNotBlank()) {
++            val approved=snapshot
++            scope.launch {
++                val ok=withContext(Dispatchers.IO) { runCatching {
++                    checkNotNull(context.contentResolver.openOutputStream(uri)).use{it.write(approved.toByteArray())}
++                }.isSuccess }
++                message=if(ok) "रिपोर्ट सहेजी गई।" else "रिपोर्ट नहीं सहेजी जा सकी।"
++            }
++        }
++        snapshot="";preview=false
++    }
++    LaunchedEffect(active) { while(active){delay(1000);active=log.active();if(!active){preview=false;snapshot=""}} }
++    TextButton(onClick={dialog=true;exact=false}) {Text(if(active) "जाँच फिर शुरू करें" else "वैकल्पिक जाँच शुरू करें")}
++    if(active) {
++        TextButton(onClick={log.clear();active=false;preview=false;snapshot=""}){Text("जाँच बंद करें और मिटाएँ")}
++        TextButton(onClick={snapshot=log.view();preview=true}){Text("रिपोर्ट देखें")}
++    }
++    if(message.isNotEmpty())Text(message)
++    if(dialog) AlertDialog(onDismissRequest={dialog=false},title={Text("दस मिनट की निजी जाँच")},
++        text={Column {Text("काम का प्रकार, नतीजा और समय सिर्फ़ इस फ़ोन की अस्थायी मेमोरी में रहेंगे। आवाज़ रिकॉर्ड नहीं होगी। दोबारा शुरू करने पर पुरानी जाँच मिटेगी।")
++            Row {Checkbox(exact,{exact=it});Text("मेरे बोले या लिखे शब्द और सुने गए विकल्प भी कुछ देर दिखाएँ। इनमें निजी जानकारी हो सकती है।")}}},
++        confirmButton={TextButton(onClick={snapshot="";Diagnostics.enable(exact);active=true;dialog=false}){Text("सहमति है")}},
++        dismissButton={TextButton(onClick={dialog=false}){Text("रहने दें")}})
++    if(preview && active) AlertDialog(properties=DialogProperties(securePolicy=SecureFlagPolicy.SecureOn),
++        onDismissRequest={preview=false;snapshot=""}, title={Text("जाँच की रिपोर्ट")},
++        text={Column(Modifier.verticalScroll(rememberScrollState())) {
++            Text("नीचे स्थानीय विवरण है। फ़ाइल में बोले गए शब्द नहीं जाएँगे। काम के प्रकार और नतीजे रहेंगे। केवल निजी जगह पर सहेजें।")
++            Text(log.view(true).ifEmpty{"अभी कोई जाँच नहीं हुई।"})
++        }},confirmButton={TextButton(enabled=snapshot.isNotBlank(),onClick={save.launch("Billu-CP04.tsv")}){Text("शब्द हटाकर सहेजें")}},
++        dismissButton={TextButton(onClick={preview=false;snapshot=""}){Text("बंद करें")}})
++}
++private val actionTitles=mapOf(
++"flashlight.on" to "फोन की बत्ती जलाकर अंधेरे में रोशनी करना",
++"flashlight.off" to "जलती टॉर्च बुझाना",
++"flashlight.status" to "बत्ती जल रही है या नहीं बताना",
++"flashlight.brighter" to "टॉर्च की रोशनी बढ़ाना",
++"flashlight.dimmer" to "टॉर्च को मंद करना",
++"audio.volume_up" to "फोन की आवाज ऊंची करना",
++"audio.volume_down" to "शोर घटाकर धीमे बजाना",
++"audio.volume_set" to "आवाज का प्रतिशत तय करना",
++"audio.volume_max" to "आवाज पूरी तेज करना",
++"audio.mute" to "ध्वनि म्यूट करना",
++"audio.unmute" to "म्यूट हटाना",
++"audio.volume_query" to "आवाज का स्तर बताना",
++"audio.ringer_vibrate" to "घंटी के बदले कंपन लगाना",
++"audio.ringer_silent" to "फोन साइलेंट करना",
++"audio.ringer_normal" to "घंटी वापस चालू करना",
++"audio.dnd_on" to "परेशान न करें मोड लगाना",
++"audio.dnd_off" to "डीएनडी हटाना",
++"display.brightness_up" to "स्क्रीन की चमक बढ़ाना",
++"display.brightness_down" to "स्क्रीन की चमक घटाना",
++"display.brightness_set" to "स्क्रीन की रोशनी प्रतिशत पर रखना",
++"display.brightness_query" to "चमक का स्तर बताना",
++"display.auto_brightness_on" to "अपने आप चमक बदलना चालू करना",
++"display.auto_brightness_off" to "ऑटो चमक हटाना",
++"display.rotation_on" to "फोन घुमाने पर पर्दा घूमने देना",
++"display.rotation_off" to "स्क्रीन का घूमना रोकना",
++"device.battery_level" to "बैटरी का बचा चार्ज बताना",
++"device.charging" to "चार्ज लगने की स्थिति जांचना",
++"device.battery_temperature" to "बैटरी का तापमान बताना",
++"device.power_saver" to "बिजली बचत मोड जांचना",
++"device.storage" to "फाइल रखने की खाली जगह बताना",
++"apps.close" to "खुले ऐप से बाहर निकलना",
++"device.phone_slow" to "धीमे या अटकते फोन में मदद",
++"device.memory" to "रैम की जानकारी देना",
++"device.model" to "मोबाइल मॉडल का नाम बताना",
++"device.android_version" to "एंड्रॉयड का संस्करण बताना",
++"device.time" to "घड़ी का अभी का समय सुनाना",
++"device.date" to "आज की तारीख बताना",
++"device.day" to "आज का वार बताना",
++"device.timezone" to "समय क्षेत्र की जानकारी देना",
++"device.internet_status" to "इंटरनेट चल रहा है या नहीं जांचना",
++"device.wifi_status" to "वाईफाई जुड़ाव जांचना",
++"device.bluetooth_status" to "ब्लूटूथ की स्थिति बताना",
++"connectivity.change" to "नेटवर्क कनेक्शन बदलने में मदद",
++"settings.open" to "फोन की सेटिंग खोलना",
++"apps.open" to "नाम से ऐप खोलना",
++"apps.info" to "ऐप की जानकारी दिखाना",
++"apps.notification_settings" to "ऐप की सूचनाएं बदलने का पेज खोलना",
++"apps.store_search" to "प्ले स्टोर में ऐप तलाशना",
++"apps.uninstall" to "फोन से ऐप हटाने का विकल्प दिखाना",
++"calls.contact" to "किसी परिचित का नाम या रिश्ता सुनकर फोन मिलाना",
++"calls.number" to "बोले हुए नंबर पर फोन लगाना",
++"calls.dialer" to "फोन का नंबर पैड दिखाना",
++"contacts.tell_number" to "संपर्क का नंबर पढ़ना",
++"contacts.show" to "संपर्क का कार्ड दिखाना",
++"contacts.add" to "नया संपर्क सहेजना",
++"contacts.set_alias" to "रिश्ते से संपर्क जोड़ना",
++"messages.sms" to "छोटा संदेश एसएमएस लिखना",
++"messages.whatsapp" to "व्हाट्सऐप संदेश तैयार करना",
++"messages.email" to "ईमेल का मसौदा बनाना",
++"messages.share_text" to "लिखे शब्द दूसरे ऐप से साझा करना",
++"alarm.set" to "जगाने का अलार्म रखना",
++"alarm.show" to "लगे अलार्म सुनाना",
++"alarm.dismiss" to "बजती घंटी रोकना",
++"alarm.snooze" to "अलार्म थोड़ी देर टालना",
++"timer.start" to "उल्टी गिनती का टाइमर चलाना",
++"timer.cancel" to "टाइमर रद्द करना",
++"timer.pause" to "टाइमर कुछ देर रोकना",
++"timer.resume" to "रुका टाइमर फिर चलाना",
++"timer.status" to "टाइमर का बचा समय बताना",
++"timer.modify" to "टाइमर की अवधि बदलना",
++"timer.system" to "सिस्टम घड़ी के टाइमर दिखाना",
++"stopwatch.start" to "स्टॉपवॉच से समय नापना शुरू करना",
++"stopwatch.stop" to "स्टॉपवॉच रोकना",
++"stopwatch.status" to "स्टॉपवॉच का समय सुनाना",
++"stopwatch.reset" to "स्टॉपवॉच शून्य पर लाना",
++"reminder.next" to "अगला रिमाइंडर बताना",
++"lists.count" to "बिना खरीदे सामान की गिनती",
++"lists.purchased" to "खरीदा हुआ सामान बताना",
++"lists.snapshot" to "सूची की प्रति नोट में सहेजना",
++"device.uptime" to "फोन चालू हुए बीता वक्त बताना",
++"fun.coin" to "सिक्का उछाल कर चित पट बताना",
++"fun.die" to "पासा फेंकना",
++"calc.table" to "गिनती का पहाड़ा सुनाना",
++"time.world" to "दूसरे शहर की घड़ी का समय बताना",
++"time.after" to "कुछ देर बाद का समय निकालना",
++"calc.shift" to "दिन जोड़कर तारीख निकालना",
++"calc.day" to "किसी तारीख का वार निकालना",
++"calc.age" to "जन्मतिथि से उम्र निकालना",
++"calc.diwali" to "त्योहार तक दिन गिनना",
++"calc.split" to "बिल बराबर बांटना",
++"calc.tip" to "टिप का हिसाब करना",
++"calc.discount" to "छूट के बाद दाम निकालना",
++"calc.area" to "जमीन के माप बदलना",
++"search.weather" to "मौसम की जानकारी खोजना",
++"search.news" to "ताजा खबरें खोजना",
++"media.recorder" to "आवाज रिकॉर्ड करने वाला ऐप खोलना",
++"camera.timed" to "देरी से तस्वीर लेना",
++"camera.slow" to "धीमी गति वीडियो बनाना",
++"camera.lapse" to "टाइम लैप्स वीडियो बनाना",
++"media.forward" to "चलते गाने में आगे बढ़ना",
++"media.rewind" to "चलते गाने में पीछे जाना",
++"media.stop" to "प्लेबैक समाप्त करना",
++"notes.append" to "नोट में और लिखना",
++"notes.replace" to "नोट का लिखा बदलना",
++"reminder.create" to "काम याद दिलाने का समय रखना",
++"reminder.list" to "सभी रिमाइंडर बताना",
++"reminder.delete" to "रिमाइंडर हटाना",
++"calendar.create" to "कैलेंडर में मुलाकात जोड़ना",
++"calendar.open" to "दिन का कार्यक्रम दिखाना",
++"camera.open" to "कैमरा खोलना",
++"camera.photo" to "फोटो खींचना",
++"camera.selfie" to "अपनी सेल्फी लेना",
++"camera.video" to "वीडियो रिकॉर्ड करना",
++"camera.gallery" to "पुरानी तस्वीरों की गैलरी दिखाना",
++"camera.share_photo" to "तस्वीर साझा करना",
++"media.play_search" to "गीत ढूंढ कर बजाना",
++"media.youtube_search" to "यूट्यूब पर वीडियो खोजना",
++"media.pause" to "गाना कुछ देर रोकना",
++"media.resume" to "जहां रोका था वहीं से बजाना",
++"media.next" to "अगला गाना बजाना",
++"media.previous" to "पिछला गाना लगाना",
++"search.web" to "इंटरनेट पर जानकारी तलाशना",
++"search.website" to "वेबसाइट खोलना",
++"search.shopping" to "ऑनलाइन खरीदने के लिए सामान खोजना",
++"maps.navigate" to "मंजिल पहुंचने का रास्ता दिखाना",
++"maps.find_place" to "शहर में जगह तलाशना",
++"maps.nearby" to "आसपास की दुकान या सेवा खोजना",
++"maps.saved_place" to "घर या दफ्तर का रास्ता बताना",
++"notes.create" to "नई बात नोट में लिखना",
++"notes.list" to "पुराने नोटों की सूची दिखाना",
++"notes.read_last" to "सबसे नया नोट पढ़ना",
++"notes.search" to "नोट में शब्द खोजना",
++"notes.delete" to "नोट मिटाना",
++"lists.add" to "सामान को सूची में जोड़ना",
++"lists.show" to "खरीदारी की सूची सुनाना",
++"lists.check" to "खरीदे सामान पर निशान लगाना",
++"lists.clear" to "सूची खाली करना",
++"calc.arithmetic" to "जोड़ घटाव और हिसाब करना",
++"calc.convert" to "माप की इकाइयां बदलना",
++"files.downloads" to "डाउनलोड फोल्डर खोलना",
++"files.picker" to "फाइल चुनना",
++"files.pdf" to "पीडीएफ दस्तावेज खोलना",
++"files.share" to "फाइल साझा करना",
++"assistant.help" to "बिल्लू के काम समझाना",
++"assistant.stop" to "काम रद्द करना",
++"assistant.repeat" to "अभी कही बात दोहराना",
++"assistant.speech_slower" to "धीरे बोलकर बताना",
++"assistant.speech_faster" to "तेज बोलकर बताना",
++"assistant.greeting" to "अभिवादन का जवाब देना",
++"assistant.thanks" to "धन्यवाद का जवाब देना",
++"assistant.identity" to "बिल्लू का परिचय देना",
++"assistant.settings" to "बिल्लू की सेटिंग खोलना",
++"character.dance" to "नाचकर दिखाना",
++"character.run" to "दौड़कर दिखाना",
++"character.meow" to "म्याऊँ करना",
++"character.groom" to "पंजे और फर साफ़ करना",
++"character.sleep" to "सोने का अभिनय करना",
++"character.knock" to "स्क्रीन पर दस्तक देना",
++"character.show" to "बिल्लू को सामने बुलाना",
++"character.hide" to "बिल्लू को छिपाना",
++"social.chat" to "हालचाल पूछना और जवाब देना",
++"social.play" to "हल्का मज़ाक करना",
++"social.praise" to "तारीफ़ या शिकायत समझना",
++"social.feelings" to "भावना पर सहज प्रतिक्रिया देना",
++"social.story" to "छोटी कहानी सुनाना",
++"social.riddle" to "पहेली खेलना",
++"social.name" to "नाम याद रखने की अनुमति लेना",
++"social.forget" to "याद रखी बात हटाना",
++"social.end" to "बातचीत समाप्त करना",
++"calendar.holiday" to "त्योहार की तारीख बताना",
++"camera.first" to "चुनी गैलरी की पहली तस्वीर दिखाना",
++"camera.delete" to "चुनी हुई तस्वीर हटाना",
++"apps.status" to "व्हाट्सऐप स्टेटस दिखाना",
++"apps.compose" to "चुने ऐप में लिखना",
++"device.shutdown" to "फोन बंद करने की सीमा बताना",
++"audio.caller_tune" to "कॉलर ट्यून की सीमा बताना",
++"assistant.clarify" to "एक ज़रूरी सवाल पूछना",
++"assistant.correct" to "पिछला निर्देश सुधारना",
++"assistant.sequence" to "काम क्रम में करना",
++"assistant.ignore" to "दूसरे लोगों की बात पर काम न करना",
++"assistant.restore" to "पिछला सुरक्षित बदलाव वापस लेना",
++)
+--- a/app/src/main/java/app/sahayak/ui/Screens.kt
++++ b/app/src/main/java/app/sahayak/ui/Screens.kt
+@@ -390,6 +390,7 @@
+                             SectionTitle("निजता और डेटा")
+                             run { NavRow("निजता (प्राइवेसी)", "हम क्या रखते हैं, क्या नहीं") { vm.navigate(Screen.PRIVACY) } }
+                             run { ToggleRow("काम का इतिहास रखें", "सिर्फ़ यह कि कौन सा काम कब हुआ। आपकी कही बात, नाम या नंबर कभी नहीं।", s.keepHistory) { v -> vm.updateSettings { it.copy(keepHistory = v) } } }
++                            if (BuildConfig.DEBUG) TracePanel()
+                             if (BuildConfig.DEBUG) run { NavRow("डेवलपर जाँच (क्षमता सूची)", "किस फोन पर क्या उपलब्ध है") { vm.navigate(Screen.DIAGNOSTICS) } }
+                             run { InfoRow("ऐप का वर्जन", BuildConfig.VERSION_NAME) }
+                         }
+--- /dev/null
++++ b/app/src/main/java/app/sahayak/ui/Trace.kt
+@@ -0,0 +1,62 @@
++package app.sahayak.ui
++
++import app.sahayak.BuildConfig
++import android.os.SystemClock
++import android.os.Handler
++import android.os.Looper
++import java.util.Locale
++
++// Process-local, default off. No export of speech, names, digits from input or arbitrary arguments.
++internal class TraceBuffer(private val now: () -> Long) {
++    private var expires = 0L
++    private var speech = false
++    private var sequence = 0L
++    private var generation = 0L
++    private val started = linkedMapOf<Long, Long>()
++    private val events = ArrayDeque<Pair<String,String>>()
++    @Synchronized fun clear() { expires=0; speech=false; events.clear(); started.clear() }
++    @Synchronized fun enable(includeText: Boolean): Long {
++        clear(); speech=includeText; expires=now()+600000; return ++generation
++    }
++    @Synchronized fun expire(id:Long) { if (generation==id) clear() }
++    @Synchronized fun active():Boolean { if(now()>=expires) clear(); return expires>0 }
++    @Synchronized fun begin(kind:String):Long {
++        if(!active()) return 0
++        val id=++sequence
++        if(started.size>=40) started.remove(started.keys.first())
++        started[id]=now(); mark(id,"start",kind); return id
++    }
++    @Synchronized fun mark(id:Long,stage:String,data:String="",privateText:List<String> = emptyList()) {
++        if(!active()) return
++        val start=started[id] ?: return
++        // data is built at call sites exclusively from enums, static flags and model labels.
++        require(stage.matches(Regex("[a-z_]+")))
++        val safe=data.take(300).replace(Regex("[^a-zA-Z0-9_.=, +:-]"),"_")
++        val row="v1\tV5-20M\t$id\t${now()-start}\t$stage\t$safe"
++        if(events.size>=200) events.removeFirst()
++        events.addLast(row to if(speech) privateText.take(4).joinToString(" / "){it.take(160)} else "")
++    }
++    @Synchronized fun view(local:Boolean=false):String {
++        if(!active()) return ""
++        return events.joinToString("\n"){ (row,raw) -> if(local && raw.isNotEmpty()) "$row | $raw" else row }
++    }
++}
++internal object Diagnostics {
++    private val wakes=java.util.WeakHashMap<Any,Long>()
++    @Synchronized fun wake(key:Any) {
++        val id=begin("wake")
++        if(id!=0L){wakes[key]=id;record(id,"wake","detected")}
++    }
++    @Synchronized fun consume(key:Any):Long = wakes.remove(key) ?: begin("popup")
++    @Synchronized fun rejected(key:Any){record(wakes.remove(key) ?: 0L,"wake","screen_or_call_or_paused")}
++    val log = TraceBuffer { SystemClock.elapsedRealtime() }
++    fun enable(text:Boolean) {
++        if(!BuildConfig.DEBUG) return
++        val id=log.enable(text)
++        Handler(Looper.getMainLooper()).postDelayed({log.expire(id)},600000)
++    }
++    fun begin(kind:String)=if(BuildConfig.DEBUG) log.begin(kind) else 0L
++    fun record(id:Long,stage:String,data:String="",local:List<String> = emptyList()) {
++        if(id!=0L) log.mark(id,stage,data,local)
++    }
++}
+--- /dev/null
++++ b/app/src/test/java/app/sahayak/ui/TraceTest.kt
+@@ -0,0 +1,15 @@
++package app.sahayak.ui
++import org.junit.Assert.*
++import org.junit.Test
++
++class TraceTest {
++    private var now=10L
++    private val b=TraceBuffer { now }
++    @Test fun disabled(){assertEquals(0L,b.begin("wake"));assertEquals("",b.view(true))}
++    @Test fun noImplicitSpeech(){b.enable(false);b.mark(b.begin("mic"),"input","",listOf("निजी"));assertFalse(b.view(true).contains("निजी"))}
++    @Test fun localOnly(){b.enable(true);b.mark(b.begin("mic"),"input","",listOf("SECRET123"));assertTrue(b.view(true).contains("SECRET123"));assertFalse(b.view().contains("SECRET123"))}
++    @Test fun expire(){b.enable(true);b.begin("typed");now+=600000;assertEquals("",b.view(true))}
++    @Test fun revoke(){b.enable(true);val id=b.begin("typed");b.clear();b.enable(false);b.mark(id,"model","old");assertEquals("",b.view())}
++    @Test fun capped(){b.enable(false);val id=b.begin("mic");repeat(255){b.mark(id,"input")};assertEquals(200,b.view().lines().size)}
++    @Test fun overlap(){b.enable(false);val a=b.begin("mic");now+=44;val z=b.begin("wake");b.mark(a,"outcome");assertTrue(b.view().contains("\t44\toutcome"));assertNotEquals(a,z)}
++}

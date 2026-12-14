@@ -1,0 +1,14 @@
+v1	V5-20M	1	0	start	wake
+v1	V5-20M	1	12	wake	accepted
+v1	V5-20M	1	350	asr	count=2,choice=0
+v1	V5-20M	1	351	input	pending=false,popup=true
+v1	V5-20M	1	400	model	YOUTUBE_SEARCH,candidate,gap=0.63
+v1	V5-20M	1	405	native	SET_ALARM,known=true,negated=false
+v1	V5-20M	1	407	dispatch	YOUTUBE_SEARCH
+v1	V5-20M	1	530	outcome	DELEGATED_TO_APPLICATION
+v1	V5-20M	2	0	start	mic
+v1	V5-20M	2	502	asr_error	SPEECH_RECOGNITION_TIMEOUT
+v1	V5-20M	3	0	start	typed
+v1	V5-20M	3	130	dispatch	FLASHLIGHT_ON
+v1	V5-20M	3	230	outcome	COMPLETED_AND_VERIFIED
+v1	V5-20M	3	240	history	saved
