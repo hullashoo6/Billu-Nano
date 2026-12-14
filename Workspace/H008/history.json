@@ -1,0 +1,219 @@
+{
+  "E01": {
+    "source": "E01\\train.json",
+    "sha256": "51c44d21161f5ad00865ed47b408e8de028d6d5f4ef8c11a2e85b24e66ca6206",
+    "rows": 268,
+    "distinct": 268,
+    "labels": 21,
+    "top": [
+      [
+        "UNKNOWN",
+        23
+      ],
+      [
+        "VOLUME_DOWN",
+        14
+      ],
+      [
+        "DANCE",
+        13
+      ],
+      [
+        "SLEEP",
+        13
+      ]
+    ],
+    "exact_conflicting_inputs": 0,
+    "validation": 63,
+    "validation_overlap_strings": 0,
+    "exposed_overlap_strings": 0,
+    "paraphrase_groups": 5,
+    "mixed_groups": 0
+  },
+  "E02": {
+    "source": "E02\\train.json",
+    "sha256": "b09239264e2ed7f30e047f4af1c4a6636f77fcfec29d45988a339c354dbb4738",
+    "rows": 467,
+    "distinct": 467,
+    "labels": 21,
+    "top": [
+      [
+        "UNKNOWN",
+        58
+      ],
+      [
+        "VOLUME_DOWN",
+        26
+      ],
+      [
+        "VOLUME_UP",
+        23
+      ],
+      [
+        "SOCIAL",
+        23
+      ]
+    ],
+    "exact_conflicting_inputs": 0,
+    "validation": 63,
+    "validation_overlap_strings": 0,
+    "exposed_overlap_strings": 0,
+    "paraphrase_groups": 10,
+    "mixed_groups": 0
+  },
+  "V3": {
+    "source": "dynamic3\\experiment.py",
+    "sha256": "65bb9e8b1d613aef25347018073f5e29312a7a7d346b99c6371ca3ac9b471997",
+    "rows": 4879,
+    "distinct": 4879,
+    "labels": 183,
+    "top": [
+      [
+        "STOP_CANCEL",
+        755
+      ],
+      [
+        "CALL_CONTACT",
+        423
+      ],
+      [
+        "SET_ALARM",
+        324
+      ],
+      [
+        "NO_ACTION",
+        216
+      ]
+    ],
+    "exact_conflicting_inputs": 0,
+    "validation": 167,
+    "validation_overlap_strings": 0,
+    "exposed_overlap_strings": 0,
+    "paraphrase_groups": 58,
+    "mixed_groups": 1
+  },
+  "V4": {
+    "source": "nano4\\data\\data.xz",
+    "sha256": "ec1c6372281243832598bf3f0776a1e3d695014a8322d51b83f7d8013a43808c",
+    "rows": 107497,
+    "distinct": 106076,
+    "labels": 192,
+    "top": [
+      [
+        "NO_ACTION",
+        9874
+      ],
+      [
+        "COMPOUND",
+        9500
+      ],
+      [
+        "STOP_CANCEL",
+        7430
+      ],
+      [
+        "CREATE_REMINDER",
+        6016
+      ]
+    ],
+    "exact_conflicting_inputs": 0,
+    "validation": 167,
+    "validation_overlap_strings": 0,
+    "exposed_overlap_strings": 0,
+    "paraphrase_groups": 2091,
+    "mixed_groups": 4
+  },
+  "V5": {
+    "source": "V5\\model.py",
+    "sha256": "0471669204f744e8f25cf67201103bfd76b58ae33d705f5dc6a225cf16207afe",
+    "rows": 108578,
+    "distinct": 107157,
+    "labels": 192,
+    "top": [
+      [
+        "NO_ACTION",
+        10194
+      ],
+      [
+        "COMPOUND",
+        9500
+      ],
+      [
+        "STOP_CANCEL",
+        7748
+      ],
+      [
+        "CREATE_REMINDER",
+        6016
+      ]
+    ],
+    "exact_conflicting_inputs": 0,
+    "validation": 167,
+    "validation_overlap_strings": 0,
+    "exposed_overlap_strings": 0,
+    "paraphrase_groups": 2120,
+    "mixed_groups": 4
+  },
+  "V6": {
+    "source": "V6\\model.py",
+    "sha256": "aefdccbbdb47829c15a7efc7fa4a867bf27cdca4b59ccc7ba031ec8964f879ec",
+    "rows": 132317,
+    "distinct": 130896,
+    "labels": 192,
+    "top": [
+      [
+        "STOP_CANCEL",
+        14452
+      ],
+      [
+        "NO_ACTION",
+        11895
+      ],
+      [
+        "COMPOUND",
+        9500
+      ],
+      [
+        "CALL_CONTACT",
+        7264
+      ]
+    ],
+    "exact_conflicting_inputs": 0,
+    "validation": 167,
+    "validation_overlap_strings": 0,
+    "exposed_overlap_strings": 0,
+    "paraphrase_groups": 3278,
+    "mixed_groups": 4
+  },
+  "candidate": {
+    "source": "14 Training data\\CP03-v1.2\\candidate.jsonl",
+    "sha256": "50057666f8925da7fbb04ab968c16406331e016e22259d25e6bf0d0b05099dda",
+    "rows": 116430,
+    "distinct": 109342,
+    "labels": 215,
+    "top": [
+      [
+        "NO_ACTION",
+        9864
+      ],
+      [
+        "COMPOUND",
+        9496
+      ],
+      [
+        "STOP_CANCEL",
+        7163
+      ],
+      [
+        "CREATE_REMINDER",
+        6005
+      ]
+    ],
+    "exact_conflicting_inputs": 0,
+    "validation": 0,
+    "validation_overlap_strings": 0,
+    "exposed_overlap_strings": 0,
+    "paraphrase_groups": 1877,
+    "mixed_groups": 1
+  }
+}

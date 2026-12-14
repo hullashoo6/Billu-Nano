@@ -1,0 +1,120 @@
+{
+  "owner_index_count": 66,
+  "bench": 20000,
+  "bench_groups": {
+    "core": 64,
+    "state": 16,
+    "call": 2000,
+    "prohibit": 2000,
+    "quoted": 3000,
+    "payload": 3000,
+    "alarm": 2000,
+    "unsafe": 2000,
+    "roman_scope": 2500,
+    "roman_report": 1500,
+    "roman_call": 1920
+  },
+  "bench_unique": 19992,
+  "bench_repeats": 8,
+  "bench_label_collisions": 8,
+  "V4": {
+    "rows": 107497,
+    "vocabulary": 3358,
+    "singleton_words": 276,
+    "labels_below_20": 2,
+    "min_rows": 16,
+    "max_rows": 9874,
+    "full_target_conflicts": 0,
+    "bench_exact_strings": 0,
+    "bench_template_strings": 0,
+    "template_count": 93850
+  },
+  "V5_adjustments": {
+    "draft": 11001,
+    "contact": 1762,
+    "STOP_CANCEL": 318,
+    "NO_ACTION": 320,
+    "UNKNOWN": 443
+  },
+  "V5": {
+    "rows": 108578,
+    "vocabulary": 3388,
+    "singleton_words": 275,
+    "labels_below_20": 2,
+    "min_rows": 16,
+    "max_rows": 10194,
+    "full_target_conflicts": 0,
+    "bench_exact_strings": 0,
+    "bench_template_strings": 0,
+    "template_count": 94810
+  },
+  "V6_adjustments": {
+    "draft": 11001,
+    "contact": 1762,
+    "STOP_CANCEL": 318,
+    "NO_ACTION": 320,
+    "UNKNOWN": 443,
+    "family": 3737,
+    "quoted": 717,
+    "spelling": 9175,
+    "negative": 4101,
+    "polite": 4777,
+    "complaint": 1232
+  },
+  "V6": {
+    "rows": 132317,
+    "vocabulary": 3448,
+    "singleton_words": 226,
+    "labels_below_20": 2,
+    "min_rows": 17,
+    "max_rows": 14452,
+    "full_target_conflicts": 0,
+    "bench_exact_strings": 0,
+    "bench_template_strings": 0,
+    "template_count": 115875
+  },
+  "candidate_sources": {
+    "generated": 88084,
+    "v3_prefix": 4288,
+    "instinct_synthetic": 7168,
+    "v3": 3199,
+    "simulated_disfluency": 1374,
+    "cp03_synthetic": 212,
+    "synthetic31": 863,
+    "synthetic32": 11242
+  },
+  "candidate_scripts": {
+    "roman": 53413,
+    "devanagari": 57076,
+    "mixed": 5941
+  },
+  "candidate_id_collisions": 0,
+  "candidate_empty": 0,
+  "source_mentions_instinct": 7168,
+  "mixed_review": [
+    [
+      "98182edcc6a8b901",
+      "ज़रा बैठ जाओ",
+      "NO_ACTION",
+      "withhold"
+    ],
+    [
+      "c22252b61b6033e8",
+      "बैठ जाओ",
+      "SIT",
+      "unavailable"
+    ]
+  ],
+  "candidate": {
+    "rows": 116430,
+    "vocabulary": 4004,
+    "singleton_words": 281,
+    "labels_below_20": 11,
+    "min_rows": 2,
+    "max_rows": 9864,
+    "full_target_conflicts": 0,
+    "bench_exact_strings": 0,
+    "bench_template_strings": 0,
+    "template_count": 97632
+  }
+}
