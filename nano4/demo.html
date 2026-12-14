@@ -1,0 +1,24 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>Billu Nano • V4</title>
+<style>body{margin:6vh auto;padding:16px;max-width:680px;background:#fff7eb;color:#32261c;font:17px/1.6 system-ui}small{letter-spacing:.1em;color:#a03f18}h1{font-size:2em;margin:.4em 0}input,button,select{font:inherit;padding:10px 14px;border-radius:14px;border:1px solid #dac9ba;background:white;color:inherit}input{width:100%;box-sizing:border-box;margin:16px 0}button{margin:4px 2px;cursor:pointer}form button{color:white;background:#953610}pre{background:#2d2825;color:#ffedc9;border-radius:18px;padding:20px;font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}p{font-size:.91em}</style>
+<small>BILLU NANO　/　04　·　OFFLINE</small><h1>बिल्लू ने क्या समझा?</h1>
+<p>यह सिर्फ़ मॉडल की जाँच है। फ़ोन पर कोई काम नहीं होगा।</p>
+<form id="form"><label>पिछली स्थिति　<select id="ctx"><option>कोई नहीं</option><option>गाना रुका है</option><option>गाना नहीं चल रहा</option><option>आवाज़ घटाई थी</option><option>स्क्रीन की चमक घटाई थी</option><option>अलार्म का समय पूछा था</option></select></label>
+<input id="q" maxlength="160" placeholder="हिंदी या Hinglish में लिखें" required><button>जाँचें</button></form><p id="examples"></p><h2 id="label"></h2><pre id="result"></pre><p>Raw predictions only. Scores are logits. Auxiliary predictions can be wrong even when the intent is right. No permissions or execution.</p>
+<script>
+ENCODER_JS
+const b=loadV4(Uint8Array.from(atob('MODEL_BASE64'),x=>x.charCodeAt(0))),el=id=>document.getElementById(id)
+function run(t){
+ if(!t.trim())return
+ el('q').value=t
+ const c=[{},{player:'paused'},{player:'idle'},{last_target:'volume',age_seconds:5},{last_target:'brightness',age_seconds:5},{question:'alarm_time',age_seconds:5}][el('ctx').selectedIndex]
+ const x=b.score(t,c)
+ el('label').textContent=x.intent
+ el('result').textContent=JSON.stringify(x,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v,2)
+}
+for(const t of ['बत्ती जला दो न','नाचो ना','गाना चालू कर दो','थोड़ी और कम कर दे','paune nau baje utha dena','फोन मे आवाज नही','बच्चा स्कूल गया','बिना बताए फोटो खींच दे']){
+ const a=document.createElement('button');a.textContent=t;a.onclick=()=>run(t);el('examples').append(a)
+}
+el('form').onsubmit=e=>{e.preventDefault();run(el('q').value)}
+el('ctx').onchange=()=>run(el('q').value)
+run('बत्ती जला दो न')
+</script></html>

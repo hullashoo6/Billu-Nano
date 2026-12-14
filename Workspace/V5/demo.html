@@ -1,0 +1,27 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>Billu • V5 lab</title>
+<style>body{max-width:740px;margin:6vh auto;padding:0 18px;background:#fff9f0;color:#26231d;font:17px/1.55 system-ui}header{display:flex;justify-content:space-between;border-bottom:1px solid #ccbcac;padding:10px 0}small{font-weight:700;letter-spacing:.08em;color:#924126}input,button,select{background:white;color:inherit;border:1px solid #dfd0c0;border-radius:12px;padding:10px 12px;font:inherit;max-width:100%;box-sizing:border-box}input{width:100%;margin:16px 0}button{cursor:pointer;margin:3px}form button{background:#9d3918;color:white}pre{padding:18px;background:#242923;color:#e6f5df;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}h1{font-size:2em}summary{cursor:pointer}p{font-size:16px}</style>
+<header><small>BILLU NANO　05</small><small id="model">OFFLINE</small></header>
+<h1>बिल्लू ने क्या समझा?</h1><p>सिर्फ़ जाँच के लिए। फ़ोन पर कोई काम नहीं होगा।</p>
+<form id="form"><label>पिछली स्थिति　<select id="ctx"><option>कुछ नहीं</option><option>गाना रुका है</option><option>गाना नहीं चल रहा</option><option>आवाज़ बदली थी</option><option>स्क्रीन की चमक बदली थी</option><option>अलार्म का समय पूछा था</option><option>आवाज़ बंद है</option></select></label>
+<input id="q" required maxlength="160" placeholder="हिंदी या Hinglish में लिखें"><button>जाँचें</button></form>
+<p id="chips"></p><h2 id="label"></h2><pre id="result"></pre>
+<details><summary>Compare another V5 checkpoint</summary><input type="file" id="weights" accept=".bin"><p>Open m10.bin, m20.bin or m28.bin locally. Only use files from this package.</p></details>
+<p>Text-only diagnostic. Raw intent and mode can disagree. Scores are logits. The Android speech harness is separate.</p>
+<script>
+ENCODER_JS
+let b=loadModel(Uint8Array.from(atob('WEIGHTS_HERE'),x=>x.charCodeAt(0)))
+const el=id=>document.getElementById(id)
+function run(t){
+ if(!t.trim())return
+ el('q').value=t;el('model').textContent=(b.params/1e6).toFixed(2)+'M · OFFLINE'
+ const c=[{},{player:'paused'},{player:'idle'},{last_target:'volume',age:'fresh'},{last_target:'brightness',age:'fresh'},{question:'alarm_time',age:'fresh'},{audio:'muted'}][el('ctx').selectedIndex]
+ const r=b.score(t,c);el('label').textContent=r.intent;el('result').textContent=JSON.stringify(r,null,2)
+}
+for(const t of ['गाना चालू कर दो','थोड़ा और कम करो','माँ को फोन मत लगाना','बत्ती जला दे न','meri photo na lena please','बेटी से बात करनी है','बिल्लू नाचो ना','फोन में आवाज नहीं']){
+ const btn=document.createElement('button');btn.textContent=t;btn.onclick=()=>run(t);el('chips').append(btn)
+}
+el('ctx').onchange=()=>run(el('q').value)
+el('form').onsubmit=e=>{e.preventDefault();run(el('q').value)}
+el('weights').onchange=async e=>{const f=e.target.files[0];if(f){b=loadModel(new Uint8Array(await f.arrayBuffer()));run(el('q').value)}}
+run('गाना चालू कर दो')
+</script></html>
