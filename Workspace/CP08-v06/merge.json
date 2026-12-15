@@ -1,0 +1,31 @@
+{
+  "by_source": {
+    "cp03_synthetic": 170,
+    "generated": 87386,
+    "instinct_synthetic": 5215,
+    "simulated_disfluency": 1358,
+    "synthetic31": 831,
+    "v3": 3058,
+    "v3_prefix": 4259
+  },
+  "common_unique_inputs": 0,
+  "exclusions": {
+    "cosine": 343,
+    "linked_session": 2819,
+    "prior_hold": 8735,
+    "reference": 250,
+    "same_visible_input": 1444,
+    "token": 562
+  },
+  "legacy_kept": 102277,
+  "legacy_unique_inputs": 114976,
+  "needed": 47723,
+  "original": 116430,
+  "overlap": {
+    "rows_matching_final_text": 0,
+    "rows_matching_input": 0,
+    "same_id": 0
+  },
+  "previous": 100000,
+  "raw_union": 214976
+}

@@ -1,0 +1,52 @@
+{
+  "distinct_final_prompts": 240978,
+  "legacy_context_review": 6217,
+  "native_approvals": 0,
+  "new_prompts": 48102,
+  "script": {
+    "devanagari": 123452,
+    "mixed": 5931,
+    "roman": 120617
+  },
+  "source": {
+    "CP03-v1.2/cp03_synthetic": 154,
+    "CP03-v1.2/generated": 87386,
+    "CP03-v1.2/instinct_synthetic": 4852,
+    "CP03-v1.2/simulated_disfluency": 1358,
+    "CP03-v1.2/synthetic31": 831,
+    "CP03-v1.2/v3": 3058,
+    "CP03-v1.2/v3_prefix": 4259,
+    "cp08_original_v02": 24291,
+    "original_cp08_synthetic_v04": 10560,
+    "original_cp08_v05": 65149,
+    "original_cp08_v06": 48102
+  },
+  "task": {
+    "dialogue": 123811,
+    "routing": 126189
+  },
+  "total": 250000,
+  "track": {
+    "billu_stories": 8500,
+    "boundaries": 8500,
+    "clock": 5045,
+    "companion_v04": 10560,
+    "consent": 5338,
+    "conversation_play": 4742,
+    "decision": 5257,
+    "emotion_shift": 5945,
+    "emotional_requests": 3200,
+    "legacy": 101898,
+    "offline": 5427,
+    "preferences": 5845,
+    "regional_listening": 5940,
+    "regional_meaning": 6800,
+    "return_to_topic": 7649,
+    "routing": 24291,
+    "shared_experience": 11000,
+    "shopping": 4563,
+    "social_reasoning": 9500,
+    "support_friend": 10000
+  },
+  "unique_user_turn_sequences": 250000
+}

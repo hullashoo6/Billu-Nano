@@ -1,0 +1,15 @@
+{
+  "needed": 48102,
+  "screened_max": 0.8075129985809326,
+  "selected": {
+    "clock": 5045,
+    "consent": 5338,
+    "conversation_play": 4742,
+    "decision": 5257,
+    "emotion_shift": 5945,
+    "offline": 5427,
+    "preferences": 5845,
+    "regional_listening": 5940,
+    "shopping": 4563
+  }
+}
