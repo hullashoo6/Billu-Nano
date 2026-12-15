@@ -1,0 +1,11 @@
+{
+  "rejections": 14,
+  "sha256": {
+    "candidate.jsonl": "50057666f8925da7fbb04ab968c16406331e016e22259d25e6bf0d0b05099dda",
+    "inputs.jsonl": "3638198cd34bb474373b7bad537f36ada89a70b5665b4c3452d65c514b0c690b",
+    "gold.jsonl": "9f884b66cfcd307fbec8832fac884b22a68d87b7bb5d5433b4641a3af9c80415"
+  },
+  "candidate": 116430,
+  "evaluation": 50000,
+  "evaluation_rows_matching_candidate_text": 0
+}

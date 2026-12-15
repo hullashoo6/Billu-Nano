@@ -1,0 +1,78 @@
+{
+  "models": [
+    "V5 head",
+    "V5 nearest",
+    "MiniLM nearest",
+    "muril-base-cased",
+    "Qwen2.5-1.5B-Instruct"
+  ],
+  "scores": {
+    "hindi": [
+      8,
+      6,
+      9,
+      4,
+      2
+    ],
+    "east": [
+      7,
+      6,
+      5,
+      6,
+      2
+    ],
+    "northwest": [
+      8,
+      7,
+      6,
+      6,
+      3
+    ],
+    "roman": [
+      9,
+      9,
+      4,
+      7,
+      4
+    ],
+    "mixed": [
+      7,
+      9,
+      9,
+      4,
+      5
+    ],
+    "all": [
+      39,
+      37,
+      33,
+      27,
+      16
+    ]
+  },
+  "clips": 7,
+  "assets": {
+    "CP06-v02/hi-train.jsonl": [
+      11514,
+      "7c0d8f1a448a6d56efaf71d03c061b8333d8ac470e7b988811d3703099f1658e"
+    ],
+    "CP06-v03-local/dialogue-review.jsonl": [
+      100,
+      "b24133e0ba7ad880e60705240602b252df7f7fb38d48b349ef0652278062e4a4"
+    ],
+    "CP06-v04-local/conversation-review.jsonl": [
+      416,
+      "b4d0816e197724b5277ef3a1860aeae7fcb70132148438f66b3ee9bd0f4214aa"
+    ],
+    "CP06-v02/family-review.jsonl": [
+      72,
+      "3efd1c2a8a7cde44b771d507d7ca4465461599f5df6d758a10854ebd98a2fbed"
+    ]
+  },
+  "sources": 15,
+  "prediction_files": {
+    "results.csv": "3f64e424c0a62d2f664ee64cda89e21b1a8ccd6caa456aec1403f6de21d10aef",
+    "muril-base-cased-results.json": "36a9014ac97fe8adee7149b4b7b0e55fb4263e660623dcc828942647d21406ed",
+    "Qwen2.5-1.5B-Instruct-results.json": "d9df5064c36b544145cb4c8972127dc5f8c6d6ee10678a2ed2c579690b756588"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "negative_tests": 22,
+  "candidate": [
+    116430,
+    9992
+  ],
+  "evaluation": [
+    50000,
+    0
+  ],
+  "sessions": 1250,
+  "null_labels": {
+    "category": 116430,
+    "target": 160869,
+    "polarity": 166430,
+    "correction": 166430,
+    "direction": 163956,
+    "risk": 166430,
+    "response": 140137,
+    "capability": 50000
+  },
+  "review_counts": {
+    "one_token": 147
+  },
+  "review_rows": 147
+}
