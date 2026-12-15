@@ -1,0 +1,16 @@
+{
+ "base": "https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/fdf72ae0827c1cda404aff25b6603abec9e3399b/",
+ "license": "apache-2.0",
+ "files": [
+  {
+   "rfilename": "data/train-00000-of-00001-b42a775f407cee45.parquet",
+   "blobId": "43a49ea628a6d6796a840df5654ad653962f6648",
+   "size": 39516251,
+   "lfs": {
+    "sha256": "bbfadf5ed1278ba2208c837fdcad865adf65f5df55d80abadab2745db13fcb5e",
+    "size": 39516251,
+    "pointerSize": 133
+   }
+  }
+ ]
+}

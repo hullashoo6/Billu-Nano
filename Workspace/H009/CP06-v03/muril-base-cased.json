@@ -1,0 +1,36 @@
+{
+ "base": "https://huggingface.co/google/muril-base-cased/resolve/afd9f36c7923d54e97903922ff1b260d091d202f/",
+ "license": "apache-2.0",
+ "files": [
+  {
+   "rfilename": "config.json",
+   "blobId": "e059df2aaf7b1546fe53057c8bfc886bcec4fd77",
+   "size": 411
+  },
+  {
+   "rfilename": "pytorch_model.bin",
+   "blobId": "ab276100584a4e59866ccb5ca60964904eb1e4a2",
+   "size": 953477430,
+   "lfs": {
+    "sha256": "e65e3b7aaa3ce16d23fc4218783efd0417880655f8f398e6cb1a111a0de0c95f",
+    "size": 953477430,
+    "pointerSize": 134
+   }
+  },
+  {
+   "rfilename": "special_tokens_map.json",
+   "blobId": "dabcdf96f1835f951cdc98d9a7bdfe02d1f94507",
+   "size": 113
+  },
+  {
+   "rfilename": "tokenizer_config.json",
+   "blobId": "6faa6af7e419da960e49b798cf544f1d945b75b2",
+   "size": 206
+  },
+  {
+   "rfilename": "vocab.txt",
+   "blobId": "82598648d51338150187843ae3992243ffe68de5",
+   "size": 3162999
+  }
+ ]
+}

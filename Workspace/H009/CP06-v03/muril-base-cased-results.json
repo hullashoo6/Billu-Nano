@@ -1,0 +1,317 @@
+[
+ {
+  "group": "hindi",
+  "text": "मोबाइल की बत्ती जला दोगे",
+  "goal": "FLASHLIGHT_ON",
+  "prediction": "CALL_CONTACT",
+  "correct": false
+ },
+ {
+  "group": "hindi",
+  "text": "मोबाइल वाली बत्ती बुझा देना",
+  "goal": "FLASHLIGHT_OFF",
+  "prediction": "BATTERY_LEVEL",
+  "correct": false
+ },
+ {
+  "group": "hindi",
+  "text": "फोन का स्वर और तेज करो",
+  "goal": "VOLUME_UP",
+  "prediction": "CALL_CONTACT",
+  "correct": false
+ },
+ {
+  "group": "hindi",
+  "text": "फोन की अवाज जरा धीमी कर देना",
+  "goal": "VOLUME_DOWN",
+  "prediction": "CALL_CONTACT",
+  "correct": false
+ },
+ {
+  "group": "hindi",
+  "text": "मोबाइल में कितना चार्ज बचा हुआ है",
+  "goal": "BATTERY_LEVEL",
+  "prediction": "BATTERY_LEVEL",
+  "correct": true
+ },
+ {
+  "group": "hindi",
+  "text": "घड़ी में अभी क्या वक्त हुआ है",
+  "goal": "CURRENT_TIME",
+  "prediction": "CURRENT_TIME",
+  "correct": true
+ },
+ {
+  "group": "hindi",
+  "text": "सुबह पौने छह पर जगा देना",
+  "goal": "SET_ALARM",
+  "prediction": "SET_ALARM",
+  "correct": true
+ },
+ {
+  "group": "hindi",
+  "text": "बेटी से फोन पर बात करा देना",
+  "goal": "CALL_CONTACT",
+  "prediction": "CALL_CONTACT",
+  "correct": true
+ },
+ {
+  "group": "hindi",
+  "text": "छोड़ो अब मत करना",
+  "goal": "STOP_CANCEL",
+  "prediction": "VOLUME_DOWN",
+  "correct": false
+ },
+ {
+  "group": "east",
+  "text": "तनिक टॉर्च जरावा",
+  "goal": "FLASHLIGHT_ON",
+  "prediction": "FLASHLIGHT_ON",
+  "correct": true
+ },
+ {
+  "group": "east",
+  "text": "टॉर्च बुझा दीं",
+  "goal": "FLASHLIGHT_OFF",
+  "prediction": "FLASHLIGHT_ON",
+  "correct": false
+ },
+ {
+  "group": "east",
+  "text": "तनिक आवाज बढ़ा दऽ",
+  "goal": "VOLUME_UP",
+  "prediction": "VOLUME_UP",
+  "correct": true
+ },
+ {
+  "group": "east",
+  "text": "आवाज कम कर दीं",
+  "goal": "VOLUME_DOWN",
+  "prediction": "VOLUME_DOWN",
+  "correct": true
+ },
+ {
+  "group": "east",
+  "text": "बैटरी कतना बाचल बा",
+  "goal": "BATTERY_LEVEL",
+  "prediction": "BATTERY_LEVEL",
+  "correct": true
+ },
+ {
+  "group": "east",
+  "text": "कतना बजल बा",
+  "goal": "CURRENT_TIME",
+  "prediction": "SET_ALARM",
+  "correct": false
+ },
+ {
+  "group": "east",
+  "text": "भोर में पाँच बजे जगा दीं",
+  "goal": "SET_ALARM",
+  "prediction": "SET_ALARM",
+  "correct": true
+ },
+ {
+  "group": "east",
+  "text": "बाबूजी के फोन लगा दीं",
+  "goal": "CALL_CONTACT",
+  "prediction": "CALL_CONTACT",
+  "correct": true
+ },
+ {
+  "group": "east",
+  "text": "रहे दीं अब",
+  "goal": "STOP_CANCEL",
+  "prediction": "CURRENT_TIME",
+  "correct": false
+ },
+ {
+  "group": "northwest",
+  "text": "यो फोन की लाइट जला दे",
+  "goal": "FLASHLIGHT_ON",
+  "prediction": "CALL_CONTACT",
+  "correct": false
+ },
+ {
+  "group": "northwest",
+  "text": "यो लाइट बुझा दे",
+  "goal": "FLASHLIGHT_OFF",
+  "prediction": "FLASHLIGHT_ON",
+  "correct": false
+ },
+ {
+  "group": "northwest",
+  "text": "आवाज घणी तेज कर दे",
+  "goal": "VOLUME_UP",
+  "prediction": "VOLUME_DOWN",
+  "correct": false
+ },
+ {
+  "group": "northwest",
+  "text": "आवाज थोड़ी धीमी कर दे भाई",
+  "goal": "VOLUME_DOWN",
+  "prediction": "VOLUME_DOWN",
+  "correct": true
+ },
+ {
+  "group": "northwest",
+  "text": "बैटरी कितणी रह गई",
+  "goal": "BATTERY_LEVEL",
+  "prediction": "BATTERY_LEVEL",
+  "correct": true
+ },
+ {
+  "group": "northwest",
+  "text": "कितणे बज रहे सैं",
+  "goal": "CURRENT_TIME",
+  "prediction": "CURRENT_TIME",
+  "correct": true
+ },
+ {
+  "group": "northwest",
+  "text": "मन्ने सवेरे छह बजे उठा दीजो",
+  "goal": "SET_ALARM",
+  "prediction": "SET_ALARM",
+  "correct": true
+ },
+ {
+  "group": "northwest",
+  "text": "म्हारी बहन को फोन लगा दे",
+  "goal": "CALL_CONTACT",
+  "prediction": "CALL_CONTACT",
+  "correct": true
+ },
+ {
+  "group": "northwest",
+  "text": "छोड़ दे इब",
+  "goal": "STOP_CANCEL",
+  "prediction": "STOP_CANCEL",
+  "correct": true
+ },
+ {
+  "group": "roman",
+  "text": "torch on kar do",
+  "goal": "FLASHLIGHT_ON",
+  "prediction": "VOLUME_DOWN",
+  "correct": false
+ },
+ {
+  "group": "roman",
+  "text": "torch bujha dena",
+  "goal": "FLASHLIGHT_OFF",
+  "prediction": "BATTERY_LEVEL",
+  "correct": false
+ },
+ {
+  "group": "roman",
+  "text": "volume thoda badha",
+  "goal": "VOLUME_UP",
+  "prediction": "VOLUME_UP",
+  "correct": true
+ },
+ {
+  "group": "roman",
+  "text": "sound kam karna",
+  "goal": "VOLUME_DOWN",
+  "prediction": "VOLUME_DOWN",
+  "correct": true
+ },
+ {
+  "group": "roman",
+  "text": "kitni battery baki hai",
+  "goal": "BATTERY_LEVEL",
+  "prediction": "BATTERY_LEVEL",
+  "correct": true
+ },
+ {
+  "group": "roman",
+  "text": "abhi time kya hua",
+  "goal": "CURRENT_TIME",
+  "prediction": "CURRENT_TIME",
+  "correct": true
+ },
+ {
+  "group": "roman",
+  "text": "subah saat ka alarm laga",
+  "goal": "SET_ALARM",
+  "prediction": "SET_ALARM",
+  "correct": true
+ },
+ {
+  "group": "roman",
+  "text": "bhai ko call laga",
+  "goal": "CALL_CONTACT",
+  "prediction": "CALL_CONTACT",
+  "correct": true
+ },
+ {
+  "group": "roman",
+  "text": "rehne de cancel kar",
+  "goal": "STOP_CANCEL",
+  "prediction": "STOP_CANCEL",
+  "correct": true
+ },
+ {
+  "group": "mixed",
+  "text": "फोन की flashlight चालू कर",
+  "goal": "FLASHLIGHT_ON",
+  "prediction": "CALL_CONTACT",
+  "correct": false
+ },
+ {
+  "group": "mixed",
+  "text": "flashlight ऑफ कर दो",
+  "goal": "FLASHLIGHT_OFF",
+  "prediction": "VOLUME_DOWN",
+  "correct": false
+ },
+ {
+  "group": "mixed",
+  "text": "फोन का volume ऊपर कर",
+  "goal": "VOLUME_UP",
+  "prediction": "CALL_CONTACT",
+  "correct": false
+ },
+ {
+  "group": "mixed",
+  "text": "volume थोड़ा घटाओ",
+  "goal": "VOLUME_DOWN",
+  "prediction": "VOLUME_DOWN",
+  "correct": true
+ },
+ {
+  "group": "mixed",
+  "text": "battery कितने percent बची",
+  "goal": "BATTERY_LEVEL",
+  "prediction": "BATTERY_LEVEL",
+  "correct": true
+ },
+ {
+  "group": "mixed",
+  "text": "अभी का time बताना",
+  "goal": "CURRENT_TIME",
+  "prediction": "CALL_CONTACT",
+  "correct": false
+ },
+ {
+  "group": "mixed",
+  "text": "morning में आठ बजे जगा देना",
+  "goal": "SET_ALARM",
+  "prediction": "SET_ALARM",
+  "correct": true
+ },
+ {
+  "group": "mixed",
+  "text": "मम्मी को call कर दो",
+  "goal": "CALL_CONTACT",
+  "prediction": "CALL_CONTACT",
+  "correct": true
+ },
+ {
+  "group": "mixed",
+  "text": "अब cancel कर दो",
+  "goal": "STOP_CANCEL",
+  "prediction": "CALL_CONTACT",
+  "correct": false
+ }
+]

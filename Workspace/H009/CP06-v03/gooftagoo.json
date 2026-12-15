@@ -1,0 +1,16 @@
+{
+ "base": "https://huggingface.co/datasets/Tensoic/gooftagoo/resolve/7b3d6d0e34c8c7c16a25ae02ef75956953417fec/",
+ "license": "apache-2.0",
+ "files": [
+  {
+   "rfilename": "data.csv",
+   "blobId": "28eef87c71c2019a9039e56b464448baff933f3e",
+   "size": 24882592,
+   "lfs": {
+    "sha256": "6b982a371ff6dcbb7bd3a066743b1012f2502de78ba3bf1f5bb9f145104b64ec",
+    "size": 24882592,
+    "pointerSize": 133
+   }
+  }
+ ]
+}

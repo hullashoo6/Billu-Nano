@@ -1,0 +1,23 @@
+CP047 automatic recovery evidence
+started boot=34
+bad digest, loader failure, stale trial marker -> previous version
+stopped bytes=204789753
+persisted
+verified boot=35 digest=0c177e83f5924fcf9e94e729038314e1ba80e3e750ada5d379e977d79cd1ba74 failed versions skipped, healthy trial accepted
+
+Fresh install
+Success
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.sahayak/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.sahayak/.ui.MainActivity
+TotalTime: 2723
+WaitTime: 2729
+Complete
+    versionName=0.1.0-v1-nano5-20m-cp047
+total 0

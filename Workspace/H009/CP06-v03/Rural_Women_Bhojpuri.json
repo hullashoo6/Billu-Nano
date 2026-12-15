@@ -1,0 +1,16 @@
+{
+ "base": "https://huggingface.co/datasets/ai4bharat/Rural_Women_Bhojpuri/resolve/b8058d00de0bc4d89beeb568f6ca431848a9fe14/",
+ "license": "cc-by-sa-4.0",
+ "files": [
+  {
+   "rfilename": "data/benchmark-00000-of-00001.parquet",
+   "blobId": "ef499127b6f38573fc4bcc1ce32ffdd63e0ff190",
+   "size": 391187254,
+   "lfs": {
+    "sha256": "3606b62433769295f0df7c24fcdde8f98501af74e2250f6486402b6b94e41e75",
+    "size": 391187254,
+    "pointerSize": 134
+   }
+  }
+ ]
+}
