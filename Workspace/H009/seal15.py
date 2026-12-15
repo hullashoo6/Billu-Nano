@@ -74,4 +74,11 @@ publish(n,'Billu-Nano','master')
 s=read(q/'seal14.py')
 s=s[s.index('base=old'):].replace('H014','H015').replace('H013','H014').replace('CP048','CP049').replace('06/v04','06/v05').replace('seal14.py','seal15.py')
 s=s[:s.index('experiments=')]+"experiments=[('Android JVM',passed,passed),('Conversation JVM subset',6,6)]\n"+s[s.index("with reg.open"):]
+s=s.replace('06/v05/authored.jsonl','06/v05/tests.json')
+if (h/'H015').exists():
+ base=old
+ new=h/'H015'
+ archive=h/'Billu-Transfer-H015.zip'
+ summary=read(new/'CURRENT.md').split('# H014')[0]
+ s=s[s.index('with tempfile.TemporaryDirectory()'):]
 exec(s)
