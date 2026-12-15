@@ -1,0 +1,78 @@
+{
+  "scanned": {
+    "v12": {
+      "scanned": 2102,
+      "passed": 2079,
+      "noise": 1238,
+      "text_reject": 12,
+      "format_duration": 11
+    },
+    "v29": {
+      "scanned": 2101,
+      "passed": 2081,
+      "noise": 1253,
+      "text_reject": 10,
+      "format_duration": 10
+    },
+    "m0": {
+      "scanned": 2297,
+      "passed": 1835,
+      "noise": 0,
+      "text_reject": 199,
+      "not_mixed": 260,
+      "format_duration": 2,
+      "level_reject": 1
+    }
+  },
+  "sources": {
+    "v12": {
+      "source": "https://huggingface.co/datasets/psk/vaani-asr",
+      "revision": "a9b7f3ede2223838ae3633da7b3794bc9249359a",
+      "file": "hindi/train-00012-of-00039.parquet",
+      "sha256": "7ad33ab384ef4475e2c57acdaf2b5c79a187bdc7256cd2218719f2fe7991d75a"
+    },
+    "v29": {
+      "source": "https://huggingface.co/datasets/psk/vaani-asr",
+      "revision": "a9b7f3ede2223838ae3633da7b3794bc9249359a",
+      "file": "hindi/train-00029-of-00039.parquet",
+      "sha256": "002e9132baa75e2168a83253b83ad2a60ac34df9683baeaea098838c9a42b207"
+    },
+    "m0": {
+      "source": "https://huggingface.co/datasets/dianavdavidson/MUCS-Hinglish",
+      "revision": "3c66ee127a7b0e0a746d4df1002858567135edc1",
+      "file": "data/train-00000-of-00023.parquet",
+      "sha256": "d5e6e543288e17604a64efe884667c45ffa97c13798e1ed8879dca3f94480654"
+    }
+  },
+  "benchmark_text_rows": 50000,
+  "prior_excluded": 1086,
+  "buckets": {
+    "hinglish_lecture": 300,
+    "hindi_noise_tag": 300,
+    "hindi_no_noise_tag": 400
+  },
+  "states": {
+    "WestBengal": 42,
+    "Chhattisgarh": 84,
+    "UttarPradesh": 83,
+    "Rajasthan": 34,
+    "Jharkhand": 84,
+    "Bihar": 84,
+    "Uttarakhand": 82,
+    "Goa": 53,
+    "Maharashtra": 84,
+    "AndhraPradesh": 45,
+    "Telangana": 6,
+    "Karnataka": 19
+  },
+  "lecture_speaker_labels": 23,
+  "seconds": 7456.43,
+  "manifest_sha256": "edbb71cf66b74a8c1cc810cf396ab129545a933657c78ff9e46a9a45669b5c0c",
+  "source_counts": {
+    "m0": 300,
+    "v12": 332,
+    "v29": 368
+  },
+  "approved": 0,
+  "verified_pcm": 1000
+}
