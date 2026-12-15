@@ -1,0 +1,3 @@
+speaker_code,version,pair,eligible,outcome
+S1,unknown,1,1,wrong
+S1,unknown,2,1,correct
