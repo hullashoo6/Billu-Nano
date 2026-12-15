@@ -1,0 +1,18 @@
+{
+  "all_reference_forms": 77623,
+  "blocked_ids": 9467,
+  "cosine_skips": 0,
+  "historical_and_modern": 71709,
+  "max_retained_cosine": 0.8075129985809326,
+  "track_counts": {
+    "billu_stories": 8500,
+    "boundaries": 8500,
+    "emotional_requests": 3200,
+    "regional_meaning": 6800,
+    "return_to_topic": 7649,
+    "shared_experience": 11000,
+    "social_reasoning": 9500,
+    "support_friend": 10000
+  },
+  "with_companion": 71740
+}
