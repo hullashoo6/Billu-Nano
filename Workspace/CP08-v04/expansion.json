@@ -1,0 +1,43 @@
+{
+  "generated": 10560,
+  "retained": 10560,
+  "distinct_prompts": 1538,
+  "distinct_replies": 1773,
+  "families": 44,
+  "acts": {
+    "distinguish": 1344,
+    "share_preference": 192,
+    "replace_preference": 1344,
+    "recall_new": 1344,
+    "play": 1344,
+    "recall_old": 1344,
+    "recall": 64,
+    "ask": 64,
+    "listen": 128,
+    "clarify": 1344,
+    "undo": 1344,
+    "no_joke": 128,
+    "privacy": 128,
+    "joke": 128,
+    "follow_detail": 64,
+    "silence": 128,
+    "reflect": 64,
+    "acknowledge": 64
+  },
+  "scripts": {
+    "Roman": 5280,
+    "Devanagari": 5280
+  },
+  "regions": {
+    "hi": 9705,
+    "bundeli": 105,
+    "haryanvi": 105,
+    "rajasthani": 105,
+    "awadhi": 120,
+    "punjabi": 105,
+    "braj": 105,
+    "marathi": 105,
+    "bhojpuri": 105
+  },
+  "sha256": "55691427bd75449cd3b8d828f38ee957b4bea267d3aaea07c133c484b47379cb"
+}

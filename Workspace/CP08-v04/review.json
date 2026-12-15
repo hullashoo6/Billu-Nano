@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "route_match": 199,
+    "joint_match": 197,
+    "after": 199
+  },
+  "edits": {
+    "listen": 1000,
+    "draft_only": 2000,
+    "reported_speech": 1000,
+    "pending_only": 1981,
+    "ambiguous_alias": 168,
+    "temporary_alias": 832,
+    "app_or_content": 13
+  },
+  "native_signoffs": 0,
+  "batch_sha": "1a0b5094dddb517bd388200e25292dce238cbd3ceaf48491cbd3c19852ee8457"
+}
