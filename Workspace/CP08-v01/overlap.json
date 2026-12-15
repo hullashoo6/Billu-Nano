@@ -1,0 +1,28 @@
+{
+  "additional_normalized_matches": 0,
+  "affected_sources": {
+    "generated": 75,
+    "instinct_synthetic": 7
+  },
+  "direct": 82,
+  "evaluation_ids": 147,
+  "excluded": 82,
+  "pairs": 482,
+  "pins": {
+    "candidate.jsonl": "50057666f8925da7fbb04ab968c16406331e016e22259d25e6bf0d0b05099dda",
+    "gold.jsonl": "9f884b66cfcd307fbec8832fac884b22a68d87b7bb5d5433b4641a3af9c80415",
+    "inputs.jsonl": "3638198cd34bb474373b7bad537f36ada89a70b5665b4c3452d65c514b0c690b"
+  },
+  "residual": 0,
+  "sessions": 0,
+  "sources": {
+    "cp03_synthetic": 212,
+    "generated": 88084,
+    "instinct_synthetic": 7168,
+    "simulated_disfluency": 1374,
+    "synthetic31": 863,
+    "synthetic32": 11242,
+    "v3": 3199,
+    "v3_prefix": 4288
+  }
+}

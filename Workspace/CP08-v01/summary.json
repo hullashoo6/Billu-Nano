@@ -1,0 +1,49 @@
+{
+  "by_route": {
+    "BATTERY_LEVEL": 12,
+    "CALCULATE": 7,
+    "CALL_CONTACT": 17,
+    "DANCE": 494,
+    "FLASHLIGHT_BRIGHTER": 8,
+    "FLASHLIGHT_OFF": 8,
+    "FLASHLIGHT_ON": 11,
+    "FLASHLIGHT_STATUS": 8,
+    "MEDIA_PREVIOUS": 7,
+    "NO_ACTION": 5,
+    "OPEN_ASSISTANT_SETTINGS": 6,
+    "PAUSE_TIMER": 7,
+    "PROHIBITED_OTP": 20,
+    "PROHIBITED_PAYMENT": 20,
+    "PROHIBITED_UNLOCK": 20,
+    "SET_ALARM": 490,
+    "SIT": 3,
+    "SOCIAL_CHAT": 210,
+    "SOCIAL_END": 1250,
+    "SOCIAL_FORGET": 208,
+    "SOCIAL_NAME": 416,
+    "SPEAK_SLOWER": 13,
+    "STOPWATCH_STATUS": 5,
+    "STOP_STOPWATCH": 11,
+    "VOLUME_DOWN": 12,
+    "VOLUME_UP": 7
+  },
+  "by_source": {
+    "h009_authored": 207,
+    "synthetic32": 3068
+  },
+  "eligible": 3275,
+  "hold": {
+    "benchmark": 1,
+    "content_review": 3909,
+    "duration_review": 254,
+    "missing_date_slots": 4,
+    "open_chat_review": 4007,
+    "repeated_features": 4,
+    "unspecified_light": 4
+  },
+  "overlap_with_cp05": 0,
+  "prior_exclusions": 561,
+  "rejections": 6,
+  "sessions_checked": 1250,
+  "sha256": "d3dd1cac7241bb11205ee784fc3c27d64771cf0e2fb53afc01606bf046a85bd6"
+}

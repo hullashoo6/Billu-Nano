@@ -1,0 +1,33 @@
+{
+  "default": "deny",
+  "eligible_sha256": "d3dd1cac7241bb11205ee784fc3c27d64771cf0e2fb53afc01606bf046a85bd6",
+  "external": {
+    "AmazonScience/massive": 0,
+    "OpenAssistant/oasst1": 0,
+    "Qwen/Qwen2.5-1.5B-Instruct": 0,
+    "Tensoic/gooftagoo": 0,
+    "ai4bharat/Aksharantar": 0,
+    "ai4bharat/IndicQA": 0,
+    "ai4bharat/IndicVoices": 0,
+    "ai4bharat/Rural_Women_Bhojpuri": 0,
+    "ai4bharat/indic-instruct-data-v0.1": 0,
+    "ai4bharat/naamapadam": 0,
+    "findnitai/english-to-hinglish": 0,
+    "google/fleurs": 0,
+    "google/hinglish_top": 0,
+    "google/muril-base-cased": 0,
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": 0
+  },
+  "internal": {
+    "cp03_synthetic": 0,
+    "generated": 0,
+    "h009_authored": 207,
+    "instinct_synthetic": 0,
+    "simulated_disfluency": 0,
+    "synthetic31": 0,
+    "synthetic32": 3068,
+    "v3": 0,
+    "v3_prefix": 0
+  },
+  "usage": "offline routing pilot only"
+}
