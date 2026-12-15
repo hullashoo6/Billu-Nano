@@ -1,0 +1,222 @@
+{
+  "model": "7cb00656d25b73cdb0bdc3d44e8dbe7bb42a5e8e3a017f6fd7172d2a8dd48ecf",
+  "intent": 16238,
+  "joint": 13888,
+  "by_route": {
+    "OPEN_APP": [
+      660,
+      649,
+      1000
+    ],
+    "SOCIAL_FEELINGS": [
+      0,
+      0,
+      1000
+    ],
+    "NEWS_SEARCH": [
+      555,
+      555,
+      1000
+    ],
+    "SEND_WHATSAPP": [
+      946,
+      4,
+      1000
+    ],
+    "APP_NOTIFICATION_SETTINGS": [
+      731,
+      731,
+      1000
+    ],
+    "CALCULATE": [
+      953,
+      952,
+      1000
+    ],
+    "FIND_APP_IN_STORE": [
+      678,
+      678,
+      1000
+    ],
+    "START_TIMER": [
+      984,
+      984,
+      1000
+    ],
+    "CALENDAR_DAY": [
+      159,
+      155,
+      1000
+    ],
+    "DISCOUNT_PRICE": [
+      998,
+      998,
+      1000
+    ],
+    "SET_ALARM": [
+      1000,
+      1000,
+      1000
+    ],
+    "NO_ACTION": [
+      692,
+      579,
+      1000
+    ],
+    "DATE_SHIFT": [
+      248,
+      190,
+      1000
+    ],
+    "CALL_CONTACT": [
+      910,
+      817,
+      1000
+    ],
+    "TIME_AFTER": [
+      829,
+      829,
+      1000
+    ],
+    "APP_INFO": [
+      776,
+      776,
+      1000
+    ],
+    "BILL_SHARE": [
+      1000,
+      1000,
+      1000
+    ],
+    "CORRECT_TIME": [
+      0,
+      0,
+      1000
+    ],
+    "WEATHER_SEARCH": [
+      688,
+      688,
+      1000
+    ],
+    "SOCIAL_NAME": [
+      0,
+      0,
+      1000
+    ],
+    "CORRECT_CONTACT": [
+      112,
+      16,
+      1000
+    ],
+    "CREATE_REMINDER": [
+      1000,
+      967,
+      1000
+    ],
+    "TIP_AMOUNT": [
+      357,
+      357,
+      1000
+    ],
+    "SHOW_CONTACT": [
+      963,
+      963,
+      1000
+    ],
+    "SEND_SMS": [
+      999,
+      0,
+      1000
+    ]
+  },
+  "missing": [
+    "SOCIAL_FEELINGS",
+    "SOCIAL_NAME"
+  ],
+  "confusions": [
+    [
+      [
+        "CORRECT_TIME",
+        "SET_ALARM"
+      ],
+      958
+    ],
+    [
+      [
+        "SOCIAL_FEELINGS",
+        "NO_ACTION"
+      ],
+      720
+    ],
+    [
+      [
+        "CORRECT_CONTACT",
+        "CALL_CONTACT"
+      ],
+      377
+    ],
+    [
+      [
+        "TIP_AMOUNT",
+        "BILL_SHARE"
+      ],
+      343
+    ],
+    [
+      [
+        "CALENDAR_DAY",
+        "CALL_CONTACT"
+      ],
+      310
+    ],
+    [
+      [
+        "NO_ACTION",
+        "STOP_CANCEL"
+      ],
+      285
+    ],
+    [
+      [
+        "CORRECT_CONTACT",
+        "STOP_CANCEL"
+      ],
+      276
+    ],
+    [
+      [
+        "SOCIAL_NAME",
+        "NEED_HELP"
+      ],
+      272
+    ],
+    [
+      [
+        "FIND_APP_IN_STORE",
+        "OPEN_APP"
+      ],
+      217
+    ],
+    [
+      [
+        "CALENDAR_DAY",
+        "CURRENT_DAY"
+      ],
+      195
+    ],
+    [
+      [
+        "SOCIAL_NAME",
+        "NO_ACTION"
+      ],
+      176
+    ],
+    [
+      [
+        "NEWS_SEARCH",
+        "WEATHER_SEARCH"
+      ],
+      172
+    ]
+  ]
+}

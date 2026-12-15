@@ -1,0 +1,51 @@
+{
+  "v01": {
+    "source_sha": "d3dd1cac7241bb11205ee784fc3c27d64771cf0e2fb53afc01606bf046a85bd6",
+    "hold_sha": "9a1dd9f5d0d783f316d8bbcddceac457a0327ed3c6b5eed5d2496da6788f93e4",
+    "kept": 3261,
+    "held": 14,
+    "status": "offline pilot subset only"
+  },
+  "v02": {
+    "source_sha": "4a6087a237aea8221bdfa4a532a91b9d201742f533dba940cccad554eecada1f",
+    "hold_sha": "7d534b2b4bb6e4475ce6060c92a159d507f54f07957d0dbf635e144d61c17eb8",
+    "kept": 24291,
+    "held": 709,
+    "status": "review only"
+  },
+  "review": {
+    "pattern_script_pairs": 199,
+    "first_pass": 199,
+    "other": 24092,
+    "disagreements": 11083,
+    "native_accepted": 0
+  },
+  "companion_evaluation_only": 26,
+  "v02_counts_after_hold": {
+    "SEND_WHATSAPP": 1000,
+    "CALL_CONTACT": 899,
+    "NO_ACTION": 1000,
+    "SET_ALARM": 998,
+    "START_TIMER": 729,
+    "SOCIAL_NAME": 1000,
+    "SHOW_CONTACT": 996,
+    "OPEN_APP": 990,
+    "CALENDAR_DAY": 1000,
+    "NEWS_SEARCH": 1000,
+    "TIME_AFTER": 870,
+    "DATE_SHIFT": 1000,
+    "BILL_SHARE": 1000,
+    "APP_INFO": 993,
+    "WEATHER_SEARCH": 843,
+    "CALCULATE": 1000,
+    "SEND_SMS": 1000,
+    "APP_NOTIFICATION_SETTINGS": 1000,
+    "SOCIAL_FEELINGS": 1000,
+    "FIND_APP_IN_STORE": 992,
+    "TIP_AMOUNT": 1000,
+    "CREATE_REMINDER": 1000,
+    "CORRECT_CONTACT": 981,
+    "DISCOUNT_PRICE": 1000,
+    "CORRECT_TIME": 1000
+  }
+}

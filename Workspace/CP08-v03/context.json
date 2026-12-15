@@ -1,0 +1,30 @@
+{
+  "CORRECT_TIME/5": {
+    "total": 1000,
+    "text_only": 0,
+    "intent": 505,
+    "revise_mode": 582,
+    "new_request": 99
+  },
+  "CORRECT_TIME/120": {
+    "total": 1000,
+    "text_only": 0,
+    "intent": 175,
+    "revise_mode": 0,
+    "new_request": 825
+  },
+  "CORRECT_CONTACT/5": {
+    "total": 1000,
+    "text_only": 112,
+    "intent": 994,
+    "revise_mode": 995,
+    "new_request": 0
+  },
+  "CORRECT_CONTACT/120": {
+    "total": 1000,
+    "text_only": 112,
+    "intent": 836,
+    "revise_mode": 263,
+    "new_request": 0
+  }
+}

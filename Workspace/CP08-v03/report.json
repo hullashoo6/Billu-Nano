@@ -1,0 +1,37 @@
+{
+  "before": 70624,
+  "current": 71709,
+  "added": {
+    "dev": 152,
+    "held": 261,
+    "valid": 167,
+    "regression": 50,
+    "unseen": 60,
+    "test": 152,
+    "cards": 20,
+    "dialogue": 34,
+    "field": 119,
+    "instinct_eval": 70
+  },
+  "legacy_rebuilt": 71693,
+  "modern_only": 16,
+  "historical_gap": 0,
+  "set_hash": "6c1f5a66af3045bb03e37eb6cad5d181307b407da54492d28ee455916438c253",
+  "historical_hash": "1e176e3541bb0276bdac6f5fea5ff58d36bf434e70935d16e688379d51aa6290",
+  "v02": {
+    "total": 25000,
+    "hold": 709,
+    "reasons": {
+      "one_token": 503,
+      "cosine": 371
+    }
+  },
+  "v01": {
+    "total": 3275,
+    "hold": 14,
+    "reasons": {
+      "cosine": 13,
+      "one_token": 3
+    }
+  }
+}
