@@ -65,5 +65,5 @@ s=s[:s.index('summary=')]+"""summary=report+'\\n'+'\\n'.join(state)+'\\n'
 s=s.replace('shutil.copytree(src,new/', 'shutil.copytree(target,new/').replace('06/v03/hi-train.jsonl','06/v03/comparison.csv')
 s=s[:s.index(" if r[0].startswith('06.")]+""" if r[0].startswith(('04.','05.','06.','12.','13.','25.','31.')):r[-1]+=' | H013 06/v03 '+('CP05 review pending' if r[0].startswith('05.') else 'CP047 family read-only, Lava recovery verified, source and speech audit partial')
 """+s[s.index('assert len({r[0]'):]
-s=s[:s.index(' for task,x,y in')]+""" for task,x,y in measurements"""+s[s.index(':csv.writer(fp).writerow'):]
+s=s[:s.index(' for task,x,y in')]+""" for task,x,y in measurements"""+s[s.index(':csv.writer(fp).writerow(['):]
 exec(compile(s,'pack13','exec'))
