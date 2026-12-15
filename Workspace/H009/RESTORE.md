@@ -12,3 +12,5 @@ H013: extract H008 cleanly and overlay H013-delta.zip directly. Run python pack.
 H014: extract H008 cleanly and overlay H014-delta.zip directly. Run python pack.py. Binary zip preserves line endings. H014 Billu-Transfer-H014.zip Hashes verified 192 SHA256 0fb971f40cb838e787b0fd58e392423e6504f7849cef75b38876e47e4dd80ccf Delta SHA256 e1486a1c294174fda8c525b2ab4397ff57ba5426df9949b4c3c5017b4f2d7f5a
 
 H015: extract H008 cleanly and overlay H015-delta.zip directly. Run python pack.py. Binary zip preserves line endings. H015 Billu-Transfer-H015.zip Hashes verified 196 SHA256 8b939ce130a9567efca27140eadd145599404d10e7fda981162856843677efe3 Delta SHA256 8bfc6c0229018794336825072d5eff397b12131a2948d18b74f1b53383793e9b
+
+H016: extract H008 cleanly and overlay H016-delta.zip directly. Run python pack.py. Binary zip preserves line endings. H016 Billu-Transfer-H016.zip Hashes verified 201 SHA256 f751018231d5a693020bdb9083d74b9143edc94bfe60388489a362c6078a5cef Delta SHA256 df78c098ab0b9da2124b99cac3437963121341f244844845c49fedfe382d01c0
