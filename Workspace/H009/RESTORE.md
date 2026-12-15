@@ -10,3 +10,5 @@ H013 register repair verified. The pack helper accidentally appended 23 full tra
 H013: extract H008 cleanly and overlay H013-delta.zip directly. Run python pack.py. Binary zip preserves line endings. H013 Billu-Transfer-H013.zip Hashes verified 179 SHA256 4569cf1965b33d579d5586e687c44526f7c62a12e1a9beb1ce4f064491e594ad Delta SHA256 3a228d0367fc9a9d72e44eb1dcd6c28b6a047d29df0ad70a095d2822666ebe82
 
 H014: extract H008 cleanly and overlay H014-delta.zip directly. Run python pack.py. Binary zip preserves line endings. H014 Billu-Transfer-H014.zip Hashes verified 192 SHA256 0fb971f40cb838e787b0fd58e392423e6504f7849cef75b38876e47e4dd80ccf Delta SHA256 e1486a1c294174fda8c525b2ab4397ff57ba5426df9949b4c3c5017b4f2d7f5a
+
+H015: extract H008 cleanly and overlay H015-delta.zip directly. Run python pack.py. Binary zip preserves line endings. H015 Billu-Transfer-H015.zip Hashes verified 196 SHA256 8b939ce130a9567efca27140eadd145599404d10e7fda981162856843677efe3 Delta SHA256 8bfc6c0229018794336825072d5eff397b12131a2948d18b74f1b53383793e9b
