@@ -1,0 +1,16 @@
+{
+  "originals": 1000,
+  "priority": 190,
+  "flags": {
+    "quiet_over_35pct": 171,
+    "low_peak_frame": 15,
+    "under_2s": 9,
+    "text_rate": 6
+  },
+  "household_tags": {
+    "tv_sound": 15,
+    "dishes": 13
+  },
+  "original_source_matches": 1000,
+  "human_approved": 0
+}

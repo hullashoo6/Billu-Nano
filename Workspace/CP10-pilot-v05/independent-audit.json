@@ -1,0 +1,11 @@
+{
+  "original_source_audio_text_matches": 1000,
+  "original_acoustic_flags": 188,
+  "unique_audio": 5000,
+  "prior_pcm_matches": 0,
+  "cp02_exact_normalized": 0,
+  "repeat_text_groups": 0,
+  "review_sheet_rows": 5000,
+  "first_1000_unchanged": true,
+  "training_approved": 0
+}
