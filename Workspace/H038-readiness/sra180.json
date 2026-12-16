@@ -1,0 +1,89 @@
+{
+  "groups": {
+    "hindi_no_noise_tag": {
+      "ref_words": 777,
+      "ref_chars": 2696,
+      "word_edits": 206,
+      "char_edits": 548,
+      "exact": 1,
+      "empty": 0,
+      "clips": 30,
+      "wer": 26.51,
+      "cer": 20.33
+    },
+    "all": {
+      "ref_words": 4171,
+      "ref_chars": 15271,
+      "word_edits": 1416,
+      "char_edits": 4188,
+      "exact": 1,
+      "empty": 0,
+      "clips": 180,
+      "wer": 33.95,
+      "cer": 27.42
+    },
+    "hindi_noise_tag": {
+      "ref_words": 886,
+      "ref_chars": 3050,
+      "word_edits": 254,
+      "char_edits": 630,
+      "exact": 0,
+      "empty": 0,
+      "clips": 30,
+      "wer": 28.67,
+      "cer": 20.66
+    },
+    "hinglish_lecture": {
+      "ref_words": 419,
+      "ref_chars": 1728,
+      "word_edits": 258,
+      "char_edits": 1061,
+      "exact": 0,
+      "empty": 0,
+      "clips": 30,
+      "wer": 61.58,
+      "cer": 61.4
+    },
+    "mixed_conversation": {
+      "ref_words": 433,
+      "ref_chars": 1567,
+      "word_edits": 155,
+      "char_edits": 487,
+      "exact": 0,
+      "empty": 0,
+      "clips": 30,
+      "wer": 35.8,
+      "cer": 31.08
+    },
+    "mixed_extempore": {
+      "ref_words": 836,
+      "ref_chars": 3320,
+      "word_edits": 270,
+      "char_edits": 715,
+      "exact": 0,
+      "empty": 0,
+      "clips": 30,
+      "wer": 32.3,
+      "cer": 21.54
+    },
+    "regional_hindi": {
+      "ref_words": 820,
+      "ref_chars": 2910,
+      "word_edits": 273,
+      "char_edits": 747,
+      "exact": 0,
+      "empty": 0,
+      "clips": 30,
+      "wer": 33.29,
+      "cer": 25.67
+    }
+  },
+  "median_ms": 636,
+  "p95_ms": 1348,
+  "comparison": {
+    "tie": 50,
+    "sra_fewer": 100,
+    "indic_fewer": 30
+  },
+  "selection_sha": "dfe4fc9eee3c5e66deda1564a9311e703f0638ebe40bac74a605a05debf03a1d"
+}

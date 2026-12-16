@@ -1,0 +1,17 @@
+test_all_decisions (__main__.Audit.test_all_decisions) ... ok
+test_authoring (__main__.Audit.test_authoring) ... ok
+test_bad_consent (__main__.Audit.test_bad_consent) ... ok
+test_exposed_benchmark (__main__.Audit.test_exposed_benchmark) ... ok
+test_identity (__main__.Audit.test_identity) ... ok
+test_listener (__main__.Audit.test_listener) ... ok
+test_missed_wake (__main__.Audit.test_missed_wake) ... ok
+test_paired (__main__.Audit.test_paired) ... ok
+test_real_queues_no_audio (__main__.Audit.test_real_queues_no_audio) ... ok
+test_revocation (__main__.Audit.test_revocation) ... ok
+test_separation (__main__.Audit.test_separation) ... ok
+test_shape (__main__.Audit.test_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.603s
+
+OK

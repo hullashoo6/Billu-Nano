@@ -1,0 +1,24 @@
+{
+  "flags": {},
+  "received": 0,
+  "missing": 5000,
+  "speakers": 0,
+  "households": 0,
+  "certified": false,
+  "capabilities": 181,
+  "authoring_slots": 3258,
+  "device_trials": 500,
+  "distinct_goals": 20,
+  "variety_targets": {
+    "standard": 500,
+    "urban mixed": 500,
+    "Rajasthani influence": 500,
+    "Haryanvi influence": 500,
+    "Bhojpuri influence": 500,
+    "Awadhi influence": 500,
+    "Braj influence": 500,
+    "Bundeli influence": 500,
+    "Punjabi influence": 500,
+    "Marathi influence": 500
+  }
+}

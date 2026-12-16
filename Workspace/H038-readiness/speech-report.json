@@ -1,0 +1,37 @@
+{
+  "rows": 10000,
+  "pcm_pass": 10000,
+  "shards": {
+    "i3": true,
+    "i21": true,
+    "i46": true,
+    "i9": true,
+    "i27": true,
+    "i51": true,
+    "v5": true,
+    "v12": true,
+    "v22": true,
+    "v29": true,
+    "v35": true,
+    "m0": true
+  },
+  "source_counts": {
+    "v": 4288,
+    "m": 141,
+    "i": 5571
+  },
+  "holds": {
+    "speaker_hint": 4288,
+    "household_code": 10000,
+    "training_authority_unverified": 10000,
+    "speaker_unverified": 10000,
+    "independent_review_pending": 10000,
+    "directed_speech_unverified": 10000,
+    "diagnostic_exposure": 900,
+    "low_similarity": 77
+  },
+  "review_decisions": 0,
+  "eligible": 0,
+  "approved": 0,
+  "source_sha": "89fad9010732aa9259a9ee82b36110e516de1d45459df25b7d80dbc7b305de43"
+}

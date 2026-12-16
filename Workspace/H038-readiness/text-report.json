@@ -1,0 +1,32 @@
+{
+  "cp08_source_tasks": {
+    "dialogue": 123811,
+    "routing": 126189
+  },
+  "ids_matched": 250000,
+  "input_changes": 0,
+  "review_only": {
+    "B": 25152,
+    "A": 187363,
+    "C": 21429,
+    "hold": 16056
+  },
+  "hold_reasons": {
+    "context_rebuild": 6217,
+    "cross_group": 9840,
+    "gold_shape": 2,
+    "device_shape": 3,
+    "previous_finding": 16
+  },
+  "route_conflict_keys": 0,
+  "cross_shapes": 911,
+  "distinct_shapes": 208461,
+  "cp02_prior_hold": 28300,
+  "cp02_union_hold": 28300,
+  "cp02_shape_hits": 73,
+  "device_shape_hits": 20,
+  "blind_text": 338,
+  "cp02_slots": 5000,
+  "cp02_device": 500,
+  "release_eligible": 0
+}

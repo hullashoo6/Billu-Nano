@@ -1,0 +1,175 @@
+{
+  "n": 180,
+  "prior1000": 90,
+  "selection_sha": "dfe4fc9eee3c5e66deda1564a9311e703f0638ebe40bac74a605a05debf03a1d",
+  "models": {
+    "indic": {
+      "groups": {
+        "all": {
+          "ref_words": 4171,
+          "ref_chars": 15271,
+          "word_edits": 1696,
+          "char_edits": 4650,
+          "exact": 0,
+          "empty": 0,
+          "clips": 180,
+          "wer": 40.66,
+          "cer": 30.45
+        },
+        "hindi_no_noise_tag": {
+          "ref_words": 777,
+          "ref_chars": 2696,
+          "word_edits": 308,
+          "char_edits": 732,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 39.64,
+          "cer": 27.15
+        },
+        "hindi_noise_tag": {
+          "ref_words": 886,
+          "ref_chars": 3050,
+          "word_edits": 342,
+          "char_edits": 819,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 38.6,
+          "cer": 26.85
+        },
+        "hinglish_lecture": {
+          "ref_words": 419,
+          "ref_chars": 1728,
+          "word_edits": 254,
+          "char_edits": 983,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 60.62,
+          "cer": 56.89
+        },
+        "mixed_conversation": {
+          "ref_words": 433,
+          "ref_chars": 1567,
+          "word_edits": 174,
+          "char_edits": 506,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 40.18,
+          "cer": 32.29
+        },
+        "mixed_extempore": {
+          "ref_words": 836,
+          "ref_chars": 3320,
+          "word_edits": 319,
+          "char_edits": 777,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 38.16,
+          "cer": 23.4
+        },
+        "regional_hindi": {
+          "ref_words": 820,
+          "ref_chars": 2910,
+          "word_edits": 299,
+          "char_edits": 833,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 36.46,
+          "cer": 28.63
+        }
+      },
+      "median_ms": 732,
+      "p95_ms": 1467
+    },
+    "stream": {
+      "groups": {
+        "all": {
+          "ref_words": 4171,
+          "ref_chars": 15271,
+          "word_edits": 2082,
+          "char_edits": 5656,
+          "exact": 0,
+          "empty": 0,
+          "clips": 180,
+          "wer": 49.92,
+          "cer": 37.04
+        },
+        "hindi_no_noise_tag": {
+          "ref_words": 777,
+          "ref_chars": 2696,
+          "word_edits": 369,
+          "char_edits": 873,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 47.49,
+          "cer": 32.38
+        },
+        "hindi_noise_tag": {
+          "ref_words": 886,
+          "ref_chars": 3050,
+          "word_edits": 437,
+          "char_edits": 1047,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 49.32,
+          "cer": 34.33
+        },
+        "hinglish_lecture": {
+          "ref_words": 419,
+          "ref_chars": 1728,
+          "word_edits": 301,
+          "char_edits": 1078,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 71.84,
+          "cer": 62.38
+        },
+        "mixed_conversation": {
+          "ref_words": 433,
+          "ref_chars": 1567,
+          "word_edits": 238,
+          "char_edits": 677,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 54.97,
+          "cer": 43.2
+        },
+        "mixed_extempore": {
+          "ref_words": 836,
+          "ref_chars": 3320,
+          "word_edits": 357,
+          "char_edits": 933,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 42.7,
+          "cer": 28.1
+        },
+        "regional_hindi": {
+          "ref_words": 820,
+          "ref_chars": 2910,
+          "word_edits": 380,
+          "char_edits": 1048,
+          "exact": 0,
+          "empty": 0,
+          "clips": 30,
+          "wer": 46.34,
+          "cer": 36.01
+        }
+      },
+      "median_ms": 678,
+      "p95_ms": 1331
+    }
+  },
+  "indic_fewer": 129,
+  "stream_fewer": 18
+}
