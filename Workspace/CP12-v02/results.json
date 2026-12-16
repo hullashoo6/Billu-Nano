@@ -1,0 +1,160 @@
+{
+  "diagnostics": {
+    "ref_over_double_length": 0,
+    "ref_tokens": 21479,
+    "ref_triple_trigram": 0,
+    "vosk_over_double_length": 10,
+    "vosk_tokens": 18615,
+    "vosk_triple_trigram": 0,
+    "whisper_over_double_length": 193,
+    "whisper_tokens": 32075,
+    "whisper_triple_trigram": 237
+  },
+  "latin_brace_rows": 487,
+  "lower_word_edits": {
+    "tie": 38,
+    "vosk": 928,
+    "whisper": 34
+  },
+  "normalized_digest": "0db68ca611b8a9342ac7138fc38ca11302517cb0d70a65891bbc8e36f67575dc",
+  "results": {
+    "all/vosk": {
+      "CER_pct": 44.41,
+      "WER_pct": 52.93,
+      "char_edits": 34646,
+      "clips": 1000,
+      "empty": 0,
+      "exact": 6,
+      "ref_chars": 78007,
+      "ref_words": 21479,
+      "word_edits": 11369
+    },
+    "all/whisper_initial": {
+      "CER_pct": 144.52,
+      "WER_pct": 170.25,
+      "char_edits": 112735,
+      "clips": 1000,
+      "empty": 49,
+      "exact": 0,
+      "ref_chars": 78007,
+      "ref_words": 21479,
+      "word_edits": 36569
+    },
+    "all/whisper_recovered": {
+      "CER_pct": 144.76,
+      "WER_pct": 170.95,
+      "char_edits": 112923,
+      "clips": 1000,
+      "empty": 0,
+      "exact": 0,
+      "ref_chars": 78007,
+      "ref_words": 21479,
+      "word_edits": 36718
+    },
+    "hindi_no_noise_tag/vosk": {
+      "CER_pct": 39.78,
+      "WER_pct": 51.43,
+      "char_edits": 13605,
+      "clips": 400,
+      "empty": 0,
+      "exact": 5,
+      "ref_chars": 34202,
+      "ref_words": 9782,
+      "word_edits": 5031
+    },
+    "hindi_no_noise_tag/whisper_initial": {
+      "CER_pct": 153.35,
+      "WER_pct": 168.9,
+      "char_edits": 52448,
+      "clips": 400,
+      "empty": 19,
+      "exact": 0,
+      "ref_chars": 34202,
+      "ref_words": 9782,
+      "word_edits": 16522
+    },
+    "hindi_no_noise_tag/whisper_recovered": {
+      "CER_pct": 153.57,
+      "WER_pct": 169.52,
+      "char_edits": 52525,
+      "clips": 400,
+      "empty": 0,
+      "exact": 0,
+      "ref_chars": 34202,
+      "ref_words": 9782,
+      "word_edits": 16582
+    },
+    "hindi_noise_tag/vosk": {
+      "CER_pct": 42.09,
+      "WER_pct": 52.89,
+      "char_edits": 11656,
+      "clips": 300,
+      "empty": 0,
+      "exact": 1,
+      "ref_chars": 27695,
+      "ref_words": 7881,
+      "word_edits": 4168
+    },
+    "hindi_noise_tag/whisper_initial": {
+      "CER_pct": 142.7,
+      "WER_pct": 167.24,
+      "char_edits": 39520,
+      "clips": 300,
+      "empty": 21,
+      "exact": 0,
+      "ref_chars": 27695,
+      "ref_words": 7881,
+      "word_edits": 13180
+    },
+    "hindi_noise_tag/whisper_recovered": {
+      "CER_pct": 142.99,
+      "WER_pct": 167.78,
+      "char_edits": 39600,
+      "clips": 300,
+      "empty": 0,
+      "exact": 0,
+      "ref_chars": 27695,
+      "ref_words": 7881,
+      "word_edits": 13223
+    },
+    "hinglish_lecture/vosk": {
+      "CER_pct": 58.26,
+      "WER_pct": 56.87,
+      "char_edits": 9385,
+      "clips": 300,
+      "empty": 0,
+      "exact": 0,
+      "ref_chars": 16110,
+      "ref_words": 3816,
+      "word_edits": 2170
+    },
+    "hinglish_lecture/whisper_initial": {
+      "CER_pct": 128.91,
+      "WER_pct": 179.95,
+      "char_edits": 20767,
+      "clips": 300,
+      "empty": 9,
+      "exact": 0,
+      "ref_chars": 16110,
+      "ref_words": 3816,
+      "word_edits": 6867
+    },
+    "hinglish_lecture/whisper_recovered": {
+      "CER_pct": 129.1,
+      "WER_pct": 181.16,
+      "char_edits": 20798,
+      "clips": 300,
+      "empty": 0,
+      "exact": 0,
+      "ref_chars": 16110,
+      "ref_words": 3816,
+      "word_edits": 6913
+    }
+  },
+  "whisper_stage": {
+    "original": 951,
+    "whisper_final": 2,
+    "whisper_padded": 1,
+    "whisper_retry": 46
+  }
+}
