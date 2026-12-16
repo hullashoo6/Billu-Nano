@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' version '9.1.0'; id 'org.jetbrains.kotlin.jvm' version '2.4.21' apply false; id 'org.jetbrains.kotlin.plugin.compose' version '2.4.21' apply false }
+android {
+ namespace 'org.billu.cp12local'
+ compileSdk 36
+ defaultConfig { applicationId 'org.billu.cp12local'; minSdk 33; targetSdk 36; versionCode 1; versionName '1'; ndk { abiFilters 'arm64-v8a' } }
+}
+dependencies { implementation('com.alphacephei:vosk-android:0.3.47'){ exclude group:'net.java.dev.jna' }
+ implementation 'net.java.dev.jna:jna:5.13.0@aar'
+}

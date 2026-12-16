@@ -1,0 +1,9 @@
+{
+  "name": "mobilebytesensei/betterflow-salesken-hindi-streaming",
+  "revision": "561537af9108204ab90be8b45c6a5e59b7879aa0",
+  "created": "2026-08-16T05:28:37.000Z",
+  "files": {
+    "model.int8.onnx": "376b83ebe9b88a5324ca3d525451d76413d969802241c887b048facd6b236b24",
+    "tokens.txt": "28a457e3435be6751c361aa8978b8374be3b14764355e171a69939ed72711c19"
+  }
+}

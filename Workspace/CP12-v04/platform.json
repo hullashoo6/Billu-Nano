@@ -1,0 +1,24 @@
+{
+  "apk": "2ac43b00d9db940b5c9b6171715db65121ee72948804da0250b271d4bbf642ff",
+  "device": "SM-M055F",
+  "api": "36",
+  "smoke37_0": {
+    "n": 2,
+    "nonempty": 2,
+    "segments": true,
+    "paced": false
+  },
+  "cmd37_pipe": {
+    "n": 30,
+    "nonempty": 29,
+    "segments": true,
+    "paced": false
+  },
+  "run37_pipe": {
+    "n": 30,
+    "nonempty": 29,
+    "segments": true,
+    "paced": false
+  },
+  "removed": true
+}

@@ -1,0 +1,31 @@
+{
+  "archive": {
+    "models": [
+      "sra",
+      "indic",
+      "stream",
+      "vaani",
+      "run37_vosk",
+      "run37_vaani",
+      "run37_pipe"
+    ],
+    "agreed": 7,
+    "withheld": 23,
+    "exact": 0,
+    "missing_mat": 0
+  },
+  "generated": {
+    "models": [
+      "sra",
+      "indic",
+      "stream",
+      "vaani",
+      "cmd37_vosk",
+      "cmd37_pipe"
+    ],
+    "agreed": 17,
+    "withheld": 13,
+    "exact": 11,
+    "missing_mat": 0
+  }
+}

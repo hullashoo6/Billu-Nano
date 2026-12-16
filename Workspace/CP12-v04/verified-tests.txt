@@ -1,0 +1,21 @@
+test_bilingual (__main__.Audit.test_bilingual) ... ok
+test_equal_inputs (__main__.Audit.test_equal_inputs) ... ok
+test_files (__main__.Audit.test_files) ... ok
+test_sample (__main__.Audit.test_sample) ... ok
+test_vocabulary_guard (__main__.Audit.test_vocabulary_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.282s
+
+OK
+test_agree (__main__.Checks.test_agree) ... ok
+test_controls (__main__.Checks.test_controls) ... ok
+test_fixed_audio (__main__.Checks.test_fixed_audio) ... ok
+test_pauses (__main__.Checks.test_pauses) ... ok
+test_reject_incomplete (__main__.Checks.test_reject_incomplete) ... ok
+test_totals (__main__.Checks.test_totals) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.483s
+
+OK

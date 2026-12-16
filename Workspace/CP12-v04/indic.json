@@ -1,0 +1,9 @@
+{
+  "name": "ngiftsun/indicconformer-hi-int8-sherpa",
+  "revision": "7c3806fe01eb9b50784f09fe22cfeabf642c218e",
+  "created": "2026-10-12T22:22:39.000Z",
+  "files": {
+    "model.int8-matmul.onnx": "0782be8f731c97cb212d5416390e5c8129afec56ae0b2a785cb641cb13d12575",
+    "tokens.txt": "ee60967630213f31951817ac8b402b92ec18cce80718a24a49b388e56672dfb2"
+  }
+}

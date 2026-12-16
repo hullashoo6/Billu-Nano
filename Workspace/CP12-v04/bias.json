@@ -1,0 +1,8 @@
+{
+  "300ms_internal_gap": 16,
+  "600ms_internal_gap": 10,
+  "900ms_internal_gap": 5,
+  "multi_segments": 44,
+  "reranked_clips": 0,
+  "grammar_output_nonempty": 27
+}

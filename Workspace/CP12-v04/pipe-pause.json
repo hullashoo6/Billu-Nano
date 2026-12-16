@@ -1,0 +1,60 @@
+{
+  "apk": "2ac43b00d9db940b5c9b6171715db65121ee72948804da0250b271d4bbf642ff",
+  "device": "SM-M055F",
+  "api": "36",
+  "short37_pipe": {
+    "n": 10,
+    "wer": 37.5,
+    "cer": 33.33,
+    "exact": 0,
+    "empty": 0,
+    "errors": 0,
+    "words": 40,
+    "edits": 15,
+    "ms_median": 970,
+    "ms_p95": 1111,
+    "max_sampled_pss_kib": null,
+    "suffix": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "negations": 0,
+    "missing_mat": 0
+  },
+  "cmd37_pipe": {
+    "n": 10,
+    "wer": 52.5,
+    "cer": 55.56,
+    "exact": 0,
+    "empty": 0,
+    "errors": 0,
+    "words": 40,
+    "edits": 21,
+    "ms_median": 1118,
+    "ms_p95": 1192,
+    "max_sampled_pss_kib": null,
+    "suffix": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "negations": 0,
+    "missing_mat": 0
+  },
+  "removed": true
+}
