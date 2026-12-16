@@ -1,0 +1,33 @@
+{
+  "device": "SM-M055F",
+  "api": "36",
+  "apk": "720276064280790d46cf1a6fc809683128cb7fb223be4161380406cb2cd478db",
+  "groups": {
+    "generated": {
+      "n": 30,
+      "words": 107,
+      "edits": 40,
+      "wer": 37.38,
+      "median_ms": 788.0,
+      "p95_ms": 1281,
+      "sampled_max_pss_kib": 837718,
+      "same": 27,
+      "exact": 9,
+      "missing_mat": 1
+    },
+    "archive": {
+      "n": 30,
+      "words": 556,
+      "edits": 184,
+      "wer": 33.09,
+      "median_ms": 2127.0,
+      "p95_ms": 4688,
+      "sampled_max_pss_kib": 819479,
+      "same": 28,
+      "exact": 0,
+      "missing_mat": 0
+    }
+  },
+  "load_ms": 7975,
+  "removed": true
+}

@@ -1,0 +1,24 @@
+{
+  "flagged": 16056,
+  "outcomes": {
+    "repaired": 13247,
+    "excluded": 2809
+  },
+  "actions": {
+    "state_restored": 3408,
+    "linked": 9839,
+    "complex_state": 2804,
+    "protected_or_unresolved": 5,
+    "script_recomputed": 16
+  },
+  "folds": {
+    "A": 202985,
+    "C": 19617,
+    "B": 24589
+  },
+  "other_reassigned": 5206,
+  "leakage_hits": 0,
+  "approved": 0,
+  "ledger": "06747560958a6ae1a21f844a066629698ab6445c803546d33a4f64e1e0dc687f",
+  "pool": "bc485f83e321f8eb2b81ffde92722537111b4c0cd656a6000169152b14bb1ed7"
+}
