@@ -1,0 +1,123 @@
+{
+  "total": 10000,
+  "retained": 4273,
+  "excluded": 727,
+  "excluded_original": 190,
+  "added": 5727,
+  "seconds": 78910.24,
+  "buckets": {
+    "hindi_noise_tag": 295,
+    "hindi_no_noise_tag": 374,
+    "hinglish_lecture": 141,
+    "regional_hindi": 3619,
+    "mixed_extempore": 2200,
+    "mixed_conversation": 3371
+  },
+  "states": {
+    "WestBengal": 117,
+    "Chhattisgarh": 741,
+    "UttarPradesh": 3108,
+    "Rajasthan": 716,
+    "Jharkhand": 492,
+    "Bihar": 1511,
+    "Uttarakhand": 293,
+    "Goa": 197,
+    "Maharashtra": 600,
+    "AndhraPradesh": 218,
+    "Telangana": 24,
+    "Karnataka": 37,
+    "MadhyaPradesh": 1800,
+    "Delhi": 5
+  },
+  "ages": {
+    "unknown": 4429,
+    "18-30": 1835,
+    "30-45": 1782,
+    "45-60": 932,
+    "60+": 1022
+  },
+  "older_labels": 160,
+  "older_conversation": 528,
+  "topic_hits": 773,
+  "household_candidates": 33,
+  "noise_candidates": 5756,
+  "labels": 949,
+  "max_per_label": 14,
+  "cp02_rows": 50000,
+  "approved": 0,
+  "manifest_sha256": "89fad9010732aa9259a9ee82b36110e516de1d45459df25b7d80dbc7b305de43",
+  "sources": {
+    "i3": {
+      "source": "https://huggingface.co/datasets/dianavdavidson/indicvoices-hinglish-spontaneous",
+      "revision": "ed131c55109e467bfa079343732577a7ba7e3e71",
+      "file": "data/train-00003-of-00057.parquet",
+      "sha256": "fd0fac758ac281692fcae4303c68abfb9b5ce81e6b3c1d4a803bad951c937c25"
+    },
+    "i21": {
+      "source": "https://huggingface.co/datasets/dianavdavidson/indicvoices-hinglish-spontaneous",
+      "revision": "ed131c55109e467bfa079343732577a7ba7e3e71",
+      "file": "data/train-00021-of-00057.parquet",
+      "sha256": "cb7d36602c037575969b8d85a96622e44c4e5fbe6000c11ee8be70e0e0da608b"
+    },
+    "i46": {
+      "source": "https://huggingface.co/datasets/dianavdavidson/indicvoices-hinglish-spontaneous",
+      "revision": "ed131c55109e467bfa079343732577a7ba7e3e71",
+      "file": "data/train-00046-of-00057.parquet",
+      "sha256": "64a848402f91268c352470271409e1e0823d158fd594e082148c5ad6b5a67678"
+    },
+    "i9": {
+      "source": "https://huggingface.co/datasets/dianavdavidson/indicvoices-hinglish-spontaneous",
+      "revision": "ed131c55109e467bfa079343732577a7ba7e3e71",
+      "file": "data/train-00009-of-00057.parquet",
+      "sha256": "61725d0a1f2b43de89279c701d5e8788ca76d199beef2ab578c4a23f7ec6a99b"
+    },
+    "i27": {
+      "source": "https://huggingface.co/datasets/dianavdavidson/indicvoices-hinglish-spontaneous",
+      "revision": "ed131c55109e467bfa079343732577a7ba7e3e71",
+      "file": "data/train-00027-of-00057.parquet",
+      "sha256": "9c2973cb938b32003a573b2804e32fa987ffa22046d96e4db6f55f45216a616c"
+    },
+    "i51": {
+      "source": "https://huggingface.co/datasets/dianavdavidson/indicvoices-hinglish-spontaneous",
+      "revision": "ed131c55109e467bfa079343732577a7ba7e3e71",
+      "file": "data/train-00051-of-00057.parquet",
+      "sha256": "19dcf31ed56f811c67b1f5c8250d203eb5cb90213b81fed1d2e3749682058729"
+    },
+    "v5": {
+      "source": "https://huggingface.co/datasets/psk/vaani-asr",
+      "revision": "a9b7f3ede2223838ae3633da7b3794bc9249359a",
+      "file": "hindi/train-00005-of-00039.parquet",
+      "sha256": "7c5a51871ad9d55191d8380995a2f754e610857499d232fc4dcecb0052fbad02"
+    },
+    "v12": {
+      "source": "https://huggingface.co/datasets/psk/vaani-asr",
+      "revision": "a9b7f3ede2223838ae3633da7b3794bc9249359a",
+      "file": "hindi/train-00012-of-00039.parquet",
+      "sha256": "7ad33ab384ef4475e2c57acdaf2b5c79a187bdc7256cd2218719f2fe7991d75a"
+    },
+    "v22": {
+      "source": "https://huggingface.co/datasets/psk/vaani-asr",
+      "revision": "a9b7f3ede2223838ae3633da7b3794bc9249359a",
+      "file": "hindi/train-00022-of-00039.parquet",
+      "sha256": "aea9a3b0af9cf0fdd15dce56f7fc9f966beaa3129469416bdbec534d63abc2b1"
+    },
+    "v29": {
+      "source": "https://huggingface.co/datasets/psk/vaani-asr",
+      "revision": "a9b7f3ede2223838ae3633da7b3794bc9249359a",
+      "file": "hindi/train-00029-of-00039.parquet",
+      "sha256": "002e9132baa75e2168a83253b83ad2a60ac34df9683baeaea098838c9a42b207"
+    },
+    "v35": {
+      "source": "https://huggingface.co/datasets/psk/vaani-asr",
+      "revision": "a9b7f3ede2223838ae3633da7b3794bc9249359a",
+      "file": "hindi/train-00035-of-00039.parquet",
+      "sha256": "d1354f32414cf66b9ab7a3a61bbe95b439464744e3e50fa25c017b364b786d32"
+    },
+    "m0": {
+      "source": "https://huggingface.co/datasets/dianavdavidson/MUCS-Hinglish",
+      "revision": "3c66ee127a7b0e0a746d4df1002858567135edc1",
+      "file": "data/train-00000-of-00023.parquet",
+      "sha256": "d5e6e543288e17604a64efe884667c45ffa97c13798e1ed8879dca3f94480654"
+    }
+  }
+}

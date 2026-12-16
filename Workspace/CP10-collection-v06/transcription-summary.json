@@ -1,0 +1,26 @@
+{
+  "original": 1000,
+  "whisper_files": 1000,
+  "vosk_files": 1000,
+  "buckets": {
+    "hinglish_lecture": 300,
+    "hindi_noise_tag": 300,
+    "hindi_no_noise_tag": 400
+  },
+  "classifications": {
+    "intermediate_similarity": 650,
+    "high_similarity": 246,
+    "low_similarity": 99,
+    "exact_match_one_or_more": 5
+  },
+  "issues": {
+    "both_usable": 1000,
+    "at_least_one_usable": 1000,
+    "blind-asr-v05_encoding": 48,
+    "whisper_recovered": 46,
+    "last_retry_recovered": 2,
+    "padded_recovered": 1
+  },
+  "human_reviewed": 0,
+  "low_in_collection": 77
+}

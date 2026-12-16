@@ -1,0 +1,11 @@
+{
+  "old_flags_held": 190,
+  "additional_held": 537,
+  "unique_replacements": 727,
+  "unique_pcm": 10000,
+  "unique_normalized_transcripts": 10000,
+  "exact_cp02_text_matches": 0,
+  "diagnostic_pcm_matches": 0,
+  "training_approved": 0,
+  "blind_sheet_rows": 10000
+}
